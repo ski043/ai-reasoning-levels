@@ -1,0 +1,17 @@
+# Keeps Jan's personal Codex setup out of the test rooms.
+[skills]
+include_instructions = false
+
+[features]
+plugins = false
+apps = false
+memories = false
+
+[mcp_servers.insforge]
+enabled = false
+[mcp_servers.node_repl]
+enabled = false
+[mcp_servers.computer-use]
+enabled = false
+[mcp_servers.aws-mcp]
+enabled = false

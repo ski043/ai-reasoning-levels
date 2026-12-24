@@ -1,0 +1,19 @@
+{
+  "enabledPlugins": {
+    "frontend-design@claude-plugins-official": false,
+    "neon@claude-plugins-official": false,
+    "vercel@claude-plugins-official": false,
+    "pstack@pstack-claude": false,
+    "linear@anthropic-plugin-directory": false
+  },
+  "claudeMdExcludes": [
+    "/Users/janmarshal/.claude/CLAUDE.md",
+    "/Users/janmarshal/.claude/pstack-models.md"
+  ],
+  "permissions": {
+    "deny": [
+      "Bash(pkill:*)",
+      "Bash(killall:*)"
+    ]
+  }
+}
