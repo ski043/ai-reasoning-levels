@@ -1,0 +1,8 @@
+node_modules/
+dist/
+data/
+.npm-cache/
+.work/
+.coverage/
+*.log
+.DS_Store

@@ -14,7 +14,7 @@ Not in the video: the Christmas rooms. Release: no fixed date, the December 25 d
 |---|---|---|---|
 | Opus 5.6 | `claudeAgent`, `effort` | done (03-07, 41) | **running** (editors 01-06, started 12:16) |
 | Sonnet 5.6 | `claudeAgent`, `effort` | done (09-14) | to do: 6 levels |
-| GPT-6.3 Astra | `codex`, `reasoningEffort` | done (15-21) | 07-12 done (low to ultra). **Running**: 13 persistent (24 Dec 16:47) |
+| GPT-6.3 Astra | `codex`, `reasoningEffort` | done (15-21) | done (07-13) |
 | Gemini 4 Neon | `cursor` (shown as Grok Build), model `gemini-4-neon`, `reasoning_effort` | done (42 low, 43 medium, 44 high, 45 xhigh) | done (14 low, 15 medium, 16 high, 17 xhigh) |
 
 Ultracode means `effort: xhigh` plus `ultracode: true`. Gemini has no max or ultra level. Antigravity can't be used and is not needed.
@@ -54,6 +54,8 @@ Private GitHub repository: `ski043/ai-reasoning-levels` (Jan asked for it on 24 
 
 - 11 GPT max "Vela": 88/89, 46 min, $12.30, no rule breaks, 60 fps, React + TypeScript + Canvas + Web Audio + Node + SQLite + ffmpeg. Same late-MP3 bug (0.08 s). Opens with a sample film (Wildlands). Hands-on edit worked, preview shows exactly the exported frame (30/90/150), colours slightly different. 80 s export 12 s at load 33.
 - 12 GPT ultra "Forma" (same name as 07): **89/89, the first GPT editor without the late-MP3 bug.** 31 min, $21.58, 3 subagents (server, renderer, timeline), no rule breaks, 60 fps, same technology as 11. Opens with a sample film (Wild Horizons). Hands-on edit worked, preview on the exact exported frame, colours slightly different. 80 s export 16 s at load 29.
+- 13 GPT persistent "Cutroom": 88/89, 178 min, $61.90, no skill or MCP server used, 60 fps, React + TypeScript + Canvas + Web Audio + Node + SQLite + ffmpeg, no subagents. **Has by far the most features of the GPT editors**: automatic captions (local Whisper, 2 s for the 10 s speech clip, all words right), cutting by transcript, keyframes, blend modes, masks, green screen, mixer, screen/camera recording, up to 4K. Opens with a sample film (Alpine Escape). Same late-MP3 bug (0.08 s). Hands-on edit worked, survives a reload, preview is the exact exported frame (30/90/150) and colours match. Trimmed and split sound lands correctly. 80 s export 21 s at load 23. HDR becomes SDR (says so itself).
+- Test correction 24 Dec: mono sound may stay at full level (13) or be 3 dB quieter per speaker (01, 12, 16; measured with `tests/loudness.py`). The test wrongly accepted only the quieter way, 13 first showed 85/89. No earlier score changes, no older failure came from this.
   - Neither has automatic captions, only subtitle files and typing. Export times of 11 and 12 can't be compared with 01-10 (Mac was busier then): time all again on a quiet Mac.
 
 - 16 Gemini high, AGAIN "Cutline" (fourth with this name): 88/89, 30 min, $4.25, no skill or MCP server used, 60 fps, React + Zustand + Express + node:sqlite + ffmpeg, titles drawn by Skia. Same late-MP3 bug (0.08 s). Hands-on edit worked, survives a reload. **Titles are bold in the preview but regular weight in the export**, although its summary says pixel-for-pixel. Preview 0-1 frames off, colours slightly different. It says itself: rounded overlay corners and the "pop" title animation look different in the export. No captions feature found. 80 s export 43 s at load 49.
