@@ -1,0 +1,29 @@
+@import "@fontsource/im-fell-double-pica/latin-400.css";
+@import "@fontsource/im-fell-double-pica/latin-400-italic.css";
+@import "@fontsource/alegreya-sans/latin-400.css";
+@import "@fontsource/alegreya-sans/latin-500.css";
+@import "@fontsource/alegreya-sans/latin-700.css";
+
+:root {
+  --ink: #2a1c14;
+  --ink-soft: #6a5443;
+  --paper: #f4ead5;
+  --paper-deep: #e8d8b8;
+  --rule: #d3bf99;
+  --green: #17392a;
+  --green-deep: #0f271d;
+  --red: #9c1b1e;
+  --red-deep: #7c1316;
+  --brass: #c9983f;
+  --print: "IM Fell Double Pica", "Iowan Old Style", Georgia, serif;
+  --text: "Alegreya Sans", "Gill Sans", "Trebuchet MS", sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #0b0705; }
+body { font: 400 17px/1.4 var(--text); color: var(--ink); -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }

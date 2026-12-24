@@ -1,0 +1,58 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="bath_brush.js"></script>
+<style>body{width:2048px;height:2048px}</style><div id="out"></div>
+<script>
+// The painting around the teacup, 4096 wide, cut into two strips (rows 0-900 and 900-1800). Rows 1800-2048 are plain glaze.
+const W = 4096, TAU = Math.PI * 2;
+const hill = (base, amp, ph) => x => base - amp * (.5 + .5 * Math.sin(x / W * TAU * 3 + ph)) - amp * .45 * Math.sin(x / W * TAU * 7 + ph * 2.3);
+const h1 = hill(470, 46, .6), h2 = hill(545, 26, 2.4);
+const ground = (h, c1, seed) => { let d = `M-20 700L-20 ${h(-20)}`; for (let x = 0; x <= W + 20; x += 32) d += `L${x} ${h(x).toFixed(1)}`; return `<path d="${d}L${W + 20} 700Z" fill="url(#${c1})"/>`; };
+let sky = "", mid = "", front = "", garl = "";
+// snow in the sky
+const woods = [130, 760, 1180, 1790, 2420, 2980, 3560], homes = [1500, 3290];
+const busy = (x, y, r) => y + r > 250 && ([...woods, 130 + W].some(c => Math.abs(x - c) < 235 + r) || homes.some(c => Math.abs(x - c) < 80 + r));
+const spots = [];
+for (let i = 0; i < 900 && spots.length < 150; i++) { const x = ran(0, W), y = ran(185, 455), r = spots.length < 34 ? ran(22, 38) : spots.length < 70 ? ran(9, 15) : ran(2.500, 5); if (!busy(x, y, r) && spots.every(([a, b, c]) => Math.hypot(Math.min(Math.abs(a - x), W - Math.abs(a - x)), b - y) > r + c + 24)) spots.push([x, y, r]); }
+for (const [x, y, r] of spots) for (const k of [0, -W, W]) if (x + k > -60 && x + k < W + 60) sky += r > 20 ? G(x + k, y, 1, flake(r, Math.floor(r * 7) % 3, r > 30 ? DEEP : MID, r > 30 ? 3 : 2.600), r * 11 % 60) : r > 8 ? G(x + k, y, 1, flake(r, 0, SOFT, 2.200), r * 17 % 60) : `<circle cx="${x + k}" cy="${y}" r="${r}" fill="${SOFT}"/>`;
+// woods: groups of trees on the far hill
+for (const c of woods) {
+  const far = [], near = [];
+  for (let i = 0; i < 6; i++) far.push([c + ran(-170, 170), ran(70, 120)]);
+  for (let i = 0; i < 4; i++) near.push([c + (i - 1.500) * 74 + ran(-18, 18), ran(120, 205)]);
+  for (const [x, h] of far) mid += G(x, h1(x) + 14, 1, tree(h, 0));
+  for (const [x, h] of near.sort((a, b) => h1(a[0]) - h1(b[0]))) mid += G(x, h1(x) + 34, 1, tree(h, 1));
+}
+// a cottage with a smoking chimney, twice around
+for (const x of homes) mid += G(x, h1(x) + 30, 1.250, `<path d="M-44 0V-34H44V0Z" fill="#eef3fb" stroke="${DEEP}" stroke-width="3"/><path d="M-58 -32L-30 -72H32L58 -32Q0 -26 -58 -32Z" fill="${SOFT}" stroke="${DEEP}" stroke-width="3"/><path d="M-50 -34L-26 -68M-34 -32L-14 -70M-16 -30L0 -70M2 -30L14 -70M20 -30L26 -70M38 -32L34 -68" stroke="${MID}" stroke-width="2"/><path d="M16 -70V-92H32V-70" fill="${MID}" stroke="${DEEP}" stroke-width="3"/><path d="M24 -98C10 -116 42 -124 24 -146C14 -160 36 -166 30 -178" fill="none" stroke="${SOFT}" stroke-width="5" stroke-linecap="round"/><path d="M-8 0V-18Q0 -28 8 -18V0Z" fill="${DEEP}"/><path d="M-32 -24H-18V-10H-32ZM18 -24H32V-10H18Z" fill="${MID}" stroke="${DEEP}" stroke-width="2"/>`);
+// the mice
+const run = [[140, 0, 0], [410, 2, 1], [680, 1, 0], [1240, 3, 0], [1570, 0, 1], [1850, 1, 0], [2150, 2, 0], [2430, 0, 1], [2980, 3, 0], [3270, 1, 1], [3540, 0, 0], [3830, 2, 1]];
+for (const [x, k, g] of run) {
+  const y = h2(x) + 24, s = 1.080, a = Math.atan2(h2(x + 40) - h2(x - 40), 80) * 57;
+  front += `<ellipse cx="${x}" cy="${y + 3}" rx="80" ry="6" fill="${SOFT}" opacity=".55"/>` + G(x, y, s, mouse(k, g), a);
+  if (k === 3) { const xs = x - 215, ys = h2(xs) + 24; front += G(xs, ys, 1.080, sledge + G(-10, -26, 1, `<g transform="rotate(78)">${tree(130, 1)}</g>`, 0).replace("rotate(0)", "rotate(0) translate(-62 -14)") + G(28, -30, .62, mouse(0, 1)), a); }
+  for (let i = 0; i < 4; i++) front += dab(x - 100 - i * 13, y + ran(-4, 6), Math.PI + ran(-.2, .4), ran(8, 16), 2, SOFT, .9);
+}
+// little tufts and tracks in the snow
+for (let i = 0; i < 120; i++) { const x = ran(0, W), y = h2(x) + ran(38, 92); front += `<ellipse cx="${x}" cy="${y}" rx="${ran(2, 9)}" ry="${ran(1.200, 2.400)}" fill="${SOFT}" opacity="${ran(.35, .8)}"/>`; }
+// garland under the rim
+const N = 14, S = W / N;
+for (let i = -1; i <= N; i++) {
+  const x0 = i * S, f = t => [x0 + 10 + t * (S - 20), 62 + 66 * 4 * t * (1 - t) + 4 * Math.sin(t * 9 + i)];
+  garl += twig(f, 46, 27, 2.800) + berries(x0 + S / 2, 134, 7) + berries(x0 + S * .24, 108, 5.500) + berries(x0 + S * .76, 108, 5.500);
+  garl += G(x0 + S / 2, 172, 1, flake(12, 0, MID, 2.200));
+}
+for (let i = 0; i <= N; i++) garl += G(i * S, 58, 1.050, bow(1));
+// the lower border: leaf strokes between double lines
+let low = "";
+for (let i = 0; i < 128; i++) { const x = i * 32; low += dab(x, 716, -.62, 30, 6, i % 2 ? MID : DEEP, .95) + dab(x, 716, .62, 30, 6, i % 2 ? DEEP : MID, .95) + `<circle cx="${x + 27}" cy="716" r="3.200" fill="${DEEP}"/>`; }
+const lines = [[24, 6], [36, 2.400], [678, 5], [690, 2], [742, 2], [755, 5], [838, 9], [856, 3]].map(([y, w]) => `<path d="M-10 ${y}H${W + 10}" stroke="${MID}" stroke-width="${w}"/><path d="M-10 ${y + w * .3}H${W + 10}" stroke="${DEEP}" stroke-width="${w * .45}"/>`).join("");
+const art = `<g filter="url(#wash)">${sky}${ground(h1, "g1")}${mid}${ground(h2, "g2")}${front}${garl}${lines}${low}</g>`;
+document.getElementById("out").innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048" style="display:block"><defs>
+<linearGradient id="g1" x1="0" y1="420" x2="0" y2="600" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cfdbf0"/><stop offset=".5" stop-color="#e6ecf4"/><stop offset="1" stop-color="#f3f1ea"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="510" x2="0" y2="670" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#bccdea"/><stop offset=".35" stop-color="#e3eaf4"/><stop offset="1" stop-color="#f4f1e9"/></linearGradient>
+<filter id="wash" x="0" y="0" width="100%" height="100%" filterUnits="objectBoundingBox"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" result="d"/><feGaussianBlur in="d" stdDeviation=".7" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".018 .03" numOctaves="3" seed="8"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.1 .46" result="m"/><feComposite in="b" in2="m" operator="in" result="t"/><feGaussianBlur in="d" stdDeviation="7"/><feComponentTransfer><feFuncA type="linear" slope=".16"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="t"/></feMerge></filter>
+<filter id="glaze" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004" numOctaves="3" seed="21"/><feColorMatrix values="0 0 0 0 .72  0 0 0 0 .66  0 0 0 0 .50  0 0 0 .7 -.29"/></filter>
+<filter id="speck" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="33"/><feColorMatrix values="0 0 0 0 .34  0 0 0 0 .25  0 0 0 0 .15  0 0 0 26 -21.200"/></filter>
+<clipPath id="a"><rect width="2048" height="900"/></clipPath><clipPath id="b"><rect y="900" width="2048" height="900"/></clipPath></defs>
+<rect width="2048" height="2048" fill="#f5f2ea"/><g clip-path="url(#a)">${art}</g><g clip-path="url(#b)"><g transform="translate(-2048 900)">${art}</g></g>
+<rect width="2048" height="2048" filter="url(#glaze)"/><rect width="2048" height="1798" filter="url(#speck)" opacity=".5"/></svg>`;
+</script>

@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{width:2048px;height:810px;position:relative}
+.s{position:absolute;left:0;width:2048px;height:270px;background:url(../out/birch_c.png);background-size:1117px 1117px;overflow:hidden}
+.t{position:absolute;inset:0;background:#d6c4aa;mix-blend-mode:multiply}
+.r{letter-spacing:.005em;position:absolute;left:0;right:0;text-align:center;font-family:Fell;color:#6b3517;mix-blend-mode:multiply;opacity:.62;filter:url(#w)}
+svg{position:absolute;inset:0;mix-blend-mode:multiply}
+</style><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="w"><feTurbulence type="fractalNoise" baseFrequency=".05 .4" numOctaves="3" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -4 2.9" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+<filter id="b" x="-20%" y="-60%" width="140%" height="220%"><feTurbulence type="fractalNoise" baseFrequency=".004 .03" numOctaves="4" seed="9"/><feDisplacementMap in="SourceGraphic" scale="150"/><feGaussianBlur stdDeviation="9 3"/></filter>
+<filter id="b2" x="-20%" y="-60%" width="140%" height="220%"><feTurbulence type="fractalNoise" baseFrequency=".005 .04" numOctaves="4" seed="31"/><feDisplacementMap in="SourceGraphic" scale="130"/><feGaussianBlur stdDeviation="6 2"/></filter>
+</defs></svg>
+<div class="s" style="top:0"><div class="t"></div>
+  <div class="r" style="top:44px;font-size:78px">What is grey, has four legs and a trunk?</div>
+  <div class="r" style="top:146px;font-size:58px;font-style:italic">A mouse going on holiday.</div></div>
+<div class="s" style="top:270px;background-position:-300px -420px"><div class="t"></div>
+  <svg width="2048" height="270"><g filter="url(#b)" fill="#f0527f"><rect x="-80" y="-30" width="930" height="330" opacity=".32"/><rect x="-80" y="-30" width="680" height="330" opacity=".16"/><ellipse cx="960" cy="150" rx="120" ry="60" opacity=".4"/></g>
+  <g filter="url(#b2)" fill="none" stroke="#a82452" stroke-width="13" opacity=".24"><path d="M846,-20 V290"/><path d="M596,-20 V290"/></g></svg></div>
+<div class="s" style="top:540px;background-position:-700px -90px"><div class="t"></div>
+  <svg width="2048" height="270"><g filter="url(#b2)" fill="#f0527f"><rect x="1330" y="-30" width="800" height="330" opacity=".34"/><rect x="1620" y="-30" width="520" height="330" opacity=".20"/></g>
+  <g filter="url(#b)" fill="none" stroke="#a82452" stroke-width="12" opacity=".22"><path d="M1330,-20 V290"/></g></svg></div>

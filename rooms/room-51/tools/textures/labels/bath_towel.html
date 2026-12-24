@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>body{width:1024px;height:1024px}</style><div id="out"></div>
+<script>
+// Linen towel; 1024 px = 0.6 units, laid over one repeat of the linen tile so that linen_n still fits. The hem is at the bottom.
+const RED = "#a61f27";
+const cross = (rows, x0, y0, s, c) => rows.map((row, j) => [...row].map((ch, i) => ch === "x" ? `<path d="M${x0 + i * s + 1} ${y0 + j * s + 1}l${s - 2} ${s - 2}m0 ${2 - s}l${2 - s} ${s - 2}" stroke="${c}" stroke-width="${s * .36}" stroke-linecap="round"/>` : "").join("")).join("");
+const flake = ["....x....", ".x..x..x.", "..x.x.x..", "...xxx...", "xxxxxxxxx", "...xxx...", "..x.x.x..", ".x..x..x.", "....x...."];
+const digits = `<text x="512" y="742" text-anchor="middle" font-family="Fell Double" font-size="1" />`;
+const five = "M-128 -150L-10 -158L-18 -118L-98 -112L-106 -70C-60 -92 -2 -66 0 -8C2 58 -58 96 -132 78C-150 72 -152 44 -130 40C-112 38 -108 56 -92 58C-62 60 -44 32 -46 -4C-48 -40 -84 -56 -118 -34L-138 -42Z";
+const one = "M44 -118C72 -124 92 -138 104 -160L128 -160L128 38C128 58 138 64 160 66V82H60V66C82 64 90 58 90 38V-84C76 -80 62 -80 46 -84Z";
+document.getElementById("out").innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024" style="display:block"><defs>
+<pattern id="st" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="7" height="7" fill="#a91f28"/><rect width="7" height="2.200" fill="#6f0f18"/><rect y="3.600" width="7" height="1.800" fill="#d0525a"/></pattern>
+<filter id="soft"><feGaussianBlur stdDeviation="4"/></filter></defs>
+<image href="../out/linen_c.png" width="1024" height="1024"/><rect width="1024" height="1024" fill="#fff6e6" opacity=".25"/>
+<g style="mix-blend-mode:multiply"><rect y="846" width="1024" height="60" fill="${RED}"/><rect y="826" width="1024" height="9" fill="${RED}"/><rect y="917" width="1024" height="9" fill="${RED}"/><rect y="1002" width="1024" height="22" fill="#cdbf9f"/></g>
+<path d="M0 996H1024" stroke="#8d7c5a" stroke-width="3" stroke-dasharray="13 7"/><path d="M0 994H1024" stroke="#fffaf0" stroke-width="3" stroke-dasharray="13 7"/>
+<g transform="translate(503 690) scale(.96)"><path d="${five}${one}" fill="#5a3a1c" opacity=".4" filter="url(#soft)" transform="translate(4 7)"/><path d="${five}${one}" fill="url(#st)" stroke="#8c1620" stroke-width="7" stroke-linejoin="round"/></g>
+${cross(flake, 232, 610, 12, RED)}${cross(flake, 684, 610, 12, RED)}</svg>`;
+</script>

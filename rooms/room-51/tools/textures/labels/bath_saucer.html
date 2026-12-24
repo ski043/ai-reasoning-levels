@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="bath_brush.js"></script>
+<style>body{width:1536px;height:1536px}</style><div id="out"></div>
+<script>
+// The saucer from above, 2.44 units across the picture.
+const U = 1536 / 2.44, ringTwig = (r, a0, a1, n, len, w) => twig(t => { const a = a0 + (a1 - a0) * t; return [Math.cos(a) * r * U, Math.sin(a) * r * U]; }, n, len, w);
+let g = "";
+for (const [r, w] of [[1.150, 7], [1.128, 2.400], [.775, 2.400], [.755, 6], [.56, 2.400]]) g += `<circle r="${r * U}" fill="none" stroke="${MID}" stroke-width="${w}"/><circle r="${r * U + w * .3}" fill="none" stroke="${DEEP}" stroke-width="${w * .45}"/>`;
+const N = 8;
+for (let i = 0; i < N; i++) {
+  const a0 = i / N * Math.PI * 2 + .1, a1 = (i + 1) / N * Math.PI * 2 - .1;
+  g += ringTwig(1.010, a0, (a0 + a1) / 2 - .02, 24, 25, 2.700) + ringTwig(1.010, a1, (a0 + a1) / 2 + .02, 24, 25, 2.700);
+  const at = (a, r, b, s = 1, rot = 0) => G(Math.cos(a) * r * U, Math.sin(a) * r * U, s, b, a * 57.296 + 90 + rot);
+  g += at((a0 + a1) / 2, 1.010, berries(0, 0, 8)) + at(a0 - .1, 1.030, bow(.95)) + at(a0 + .16, 1.010, berries(0, 0, 5.500)) + at(a1 - .16, 1.010, berries(0, 0, 5.500));
+  g += at((a0 + a1) / 2, .875, flake(20, i % 3, DEEP, 2.600)) + at(a0 - .1, .855, flake(12, 0, MID, 2.200));
+  for (const d of [.19, -.19]) g += at((a0 + a1) / 2 + d, .872, `<circle r="3.600" fill="${SOFT}"/>`);
+}
+// mouse tracks once around the well, and out over the rim
+const step = (x, y, a, k) => G(x, y, .62, `<g fill="${MID}"><ellipse cx="0" cy="0" rx="6.500" ry="5"/><ellipse cx="9" cy="-7" rx="3" ry="4.500" transform="rotate(50 9 -7)"/><ellipse cx="12" cy="0" rx="4.500" ry="2.800"/><ellipse cx="9" cy="7" rx="3" ry="4.500" transform="rotate(-50 9 7)"/></g>`, a * 57.296);
+let px, py, side = 1;
+for (let t = 0; t < 1; t += .0085) { const a = -.6 + t * 6.1, r = (.66 + .018 * Math.sin(a * 5)) * U; const x = Math.cos(a) * r, y = Math.sin(a) * r; if (px !== undefined) { const h = Math.atan2(y - py, x - px); g += step(x - Math.sin(h) * 7 * side, y + Math.cos(h) * 7 * side, h, 0); side *= -1; } px = x; py = y; }
+document.getElementById("out").innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1536" viewBox="-768 -768 1536 1536" style="display:block"><defs>
+<filter id="wash" x="-768" y="-768" width="1536" height="1536" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" result="d"/><feGaussianBlur in="d" stdDeviation=".7" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".018 .03" numOctaves="3" seed="8"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.1 .46" result="m"/><feComposite in="b" in2="m" operator="in" result="t"/><feGaussianBlur in="d" stdDeviation="7"/><feComponentTransfer><feFuncA type="linear" slope=".16"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="t"/></feMerge></filter>
+<filter id="glaze" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004" numOctaves="3" seed="5"/><feColorMatrix values="0 0 0 0 .72  0 0 0 0 .66  0 0 0 0 .50  0 0 0 .7 -.29"/></filter>
+<filter id="speck" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="13"/><feColorMatrix values="0 0 0 0 .34  0 0 0 0 .25  0 0 0 0 .15  0 0 0 26 -21.200"/></filter></defs>
+<rect x="-768" y="-768" width="1536" height="1536" fill="#f5f2ea"/><g filter="url(#wash)">${g}</g>
+<path d="M-250 385A460 460 0 0 1 -455 -65" fill="none" stroke="#8a5a2a" stroke-width="5" opacity=".13"/><path d="M-250 385A460 460 0 0 1 -455 -65" fill="none" stroke="#8a5a2a" stroke-width="16" opacity=".05"/>
+<rect x="-768" y="-768" width="1536" height="1536" filter="url(#glaze)"/><rect x="-768" y="-768" width="1536" height="1536" filter="url(#speck)" opacity=".5"/></svg>`;
+</script>

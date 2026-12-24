@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><body><script src="reception_lib.js"></script>
+<script>
+// Height map of our own coin, one crumb: white is high. make_reception.py turns it into colour, roughness and normals.
+const N = 512, c = 256; let d = "";
+for (let i = 0; i < 72; i++) { const a = (i / 72) * 360; d += `<rect x="253.500" y="19" width="5" height="13" rx="2.500" transform="rotate(${a} 256 256)"/>`; }
+const body = '<path d="M112 316c-4-66 46-122 122-124 26-1 46 3 62 12-6-34 14-60 42-60 30 0 48 24 42 52-3 15-13 25-26 30 30 10 52 34 62 58-10 20-40 28-72 30-6 12-12 18-26 18H150c-24 0-37-6-38-16z"/>';
+const wheat = (s) => `<g transform="translate(256 0) scale(${s} 1)">` + Array.from({ length: 7 }, (_, i) => `<ellipse cx="${30 + i * 15}" cy="${392 - i * 5 - i * i * 0.9}" rx="12" ry="5.500" transform="rotate(${-38 - i * 3} ${30 + i * 15} ${392 - i * 5 - i * i * 0.9})"/><ellipse cx="${34 + i * 15}" cy="${404 - i * 5 - i * i * 0.9}" rx="12" ry="5.500" transform="rotate(${14 - i * 6} ${34 + i * 15} ${404 - i * 5 - i * i * 0.9})"/>`).join("") + "</g>";
+document.body.innerHTML = `<svg width="${N}" height="${N}" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><filter id="a"><feGaussianBlur stdDeviation="13"/></filter><filter id="b"><feGaussianBlur stdDeviation="1.300"/></filter><path id="up" d="M72 262a184 184 0 0 1 368 0"/><path id="dn" d="M44 256a212 212 0 0 0 424 0"/><clipPath id="cb">${body}</clipPath></defs>
+<rect width="512" height="512" fill="#4a4a4a"/><circle cx="256" cy="256" r="248" fill="none" stroke="#e8e8e8" stroke-width="17" filter="url(#b)"/><g fill="#a8a8a8" filter="url(#b)">${d}</g>
+<g fill="#8c8c8c" filter="url(#b)">${body}</g><g clip-path="url(#cb)"><g fill="#ffffff" filter="url(#a)" opacity=".85" transform="translate(6 4) scale(.975)">${body}</g></g>
+<g filter="url(#b)"><circle cx="336" cy="180" r="21" fill="#7a7a7a"/><circle cx="336" cy="180" r="14" fill="#5a5a5a"/><circle cx="382" cy="256" r="6" fill="#303030"/><circle cx="415" cy="288" r="6" fill="#f0f0f0"/><path d="M116 322c-34 10-44 34-14 40 40 8 90-14 148-4" fill="none" stroke="#c4c4c4" stroke-width="9" stroke-linecap="round"/><path d="M168 332c-10-34 14-66 48-66M262 334c10-4 22-3 30 4M330 334c10-4 20-3 28 3" fill="none" stroke="#6a6a6a" stroke-width="5" stroke-linecap="round"/><g fill="#d0d0d0">${wheat(1)}${wheat(-1)}<circle cx="256" cy="396" r="8"/></g>
+<g fill="#d8d8d8" font-family="Fell Double" font-size="37" letter-spacing="2"><text text-anchor="middle"><textPath href="#up" startOffset="50%">HOTEL OF LOST THINGS</textPath></text><text text-anchor="middle" font-size="40" letter-spacing="5"><textPath href="#dn" startOffset="50%">ONE CRUMB</textPath></text></g></g></svg>`;
+</script>

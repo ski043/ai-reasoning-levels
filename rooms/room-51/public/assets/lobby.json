@@ -1,0 +1,70 @@
+{
+ "center": [
+  0.0,
+  3.7,
+  1.7
+ ],
+ "lon": [
+  -90.0,
+  90.0
+ ],
+ "lat": [
+  -50.0,
+  60.0
+ ],
+ "scale": {
+  "tree": 6.5,
+  "fire": 6.5,
+  "night": 4.0
+ },
+ "cat": {
+  "uv": [
+   0.44726562,
+   0.32281262,
+   0.61108398,
+   0.5864962
+  ],
+  "scale": 6.5,
+  "center": [
+   2.3,
+   44.6,
+   3.75
+  ],
+  "distance": 41.02,
+  "eyes": [
+   -0.7,
+   41.3,
+   7.75
+  ],
+  "files": {
+   "asleep": "lobby_cat_asleep.webp",
+   "awake": "lobby_cat_awake.webp"
+  },
+  "clean": {
+   "asleep": "lobby_clean_cat_asleep.webp",
+   "awake": "lobby_clean_cat_awake.webp"
+  }
+ },
+ "near": {
+  "uv": [
+   0.26660156,
+   0.32281262,
+   0.64990234,
+   0.61805833
+  ],
+  "meshes": [
+   "near_presents",
+   "near_bauble"
+  ],
+  "clean": {
+   "tree": "lobby_clean_tree.webp",
+   "fire": "lobby_clean_fire.webp",
+   "night": "lobby_clean_night.webp"
+  },
+  "layer": {
+   "tree": "lobby_near_tree.webp",
+   "fire": "lobby_near_fire.webp",
+   "night": "lobby_near_night.webp"
+  }
+ }
+}

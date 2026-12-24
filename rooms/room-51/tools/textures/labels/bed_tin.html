@@ -1,0 +1,57 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<!-- Lithographed tin of the sardine-tin bed, 2048 x 1024: the side band (tiles in x), the lid's inside with the brand, the lid's outside (fish pattern), colour chips. -->
+<style>body{background:#c9983f} svg{position:absolute;left:0;top:0} text{font-family:"Fell Double"} .s{font-family:"Alegreya Sans";font-weight:700} .i{font-family:"Fell";font-style:italic}</style>
+<svg id="a" width="2048" height="1024" viewBox="0 0 2048 1024"></svg>
+<script>
+const rnd = (s) => () => ((s = (s * 48271) % 2147483647) / 2147483647);
+const red = "#a51c20", dkred = "#6d0f14", blue = "#173a66", dkblue = "#0e2442", gold = "#dfab4a", lt = "#f7dc93", cr = "#f8ecc9", dk = "#7a4d14";
+const defs = [`<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c868"/><stop offset=".5" stop-color="#dda845"/><stop offset="1" stop-color="#c58d30"/></linearGradient><linearGradient id="fish" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5a86"/><stop offset=".42" stop-color="#7fa7bd"/><stop offset=".6" stop-color="#e7eadf"/><stop offset="1" stop-color="#f9f1da"/></linearGradient><radialGradient id="sea" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#3f719c"/><stop offset="1" stop-color="#12305a"/></radialGradient>`];
+const out = [];
+const star = (x, y, r, c, k = 0.2) => `<path d="M ${x} ${y - r} L ${x + r * k} ${y - r * k} L ${x + r} ${y} L ${x + r * k} ${y + r * k} L ${x} ${y + r} L ${x - r * k} ${y + r * k} L ${x - r} ${y} L ${x - r * k} ${y - r * k} Z" fill="${c}"/>`;
+// A brisling 100 long, facing left, asleep; cap = a nightcap.
+let n = 0;
+const fish = (x, y, k, { fill = "url(#fish)", line = dkblue, cap = false, rot = 0, detail = true } = {}) => { const id = "f" + n++; let s = `<g transform="translate(${x},${y}) rotate(${rot}) scale(${k})" stroke-linecap="round" stroke-linejoin="round">`;
+  const body = "M -50 2 C -42 -10 -20 -17 4 -14 C 20 -12 32 -6 38 -2 C 44 -8 50 -13 57 -15 C 54 -7 53 -3 53 1 C 54 6 56 11 59 17 C 51 15 44 9 38 4 C 28 10 14 14 -4 14 C -24 14 -42 11 -50 2 Z";
+  s += `<path d="M -4 -14 C 2 -24 12 -24 18 -22 C 15 -17 15 -14 16 -11 Z M -2 13 C 2 20 8 21 13 20 C 11 16 11 14 12 11 Z" fill="${fill === "url(#fish)" ? "#4d7f9f" : fill}" stroke="${line}" stroke-width="1.6"/><path d="${body}" fill="${fill}" stroke="${line}" stroke-width="2"/>`;
+  if (detail) { defs.push(`<clipPath id="${id}"><path d="${body}"/></clipPath>`); s += `<g clip-path="url(#${id})" fill="none" stroke="${line}" stroke-width=".9" opacity=".55">`; for (let i = 0; i < 9; i++) for (let j = 0; j < 5; j++) s += `<path d="M ${-18 + i * 6.4 + (j % 2) * 3.2} ${-13 + j * 5} q 4 2.6 0 5.2"/>`; s += `</g>`; }
+  s += `<path d="M -27 -11 C -22 -4 -22 5 -27 11" fill="none" stroke="${line}" stroke-width="1.7"/><path d="M -40 -2 q 4 3.6 8 .4" fill="none" stroke="${line}" stroke-width="2"/><path d="M -49 3 q 4 2.4 8 1.2" fill="none" stroke="${line}" stroke-width="1.5"/>`;
+  if (cap) s += `<path d="M -42 -7 C -40 -22 -22 -32 -6 -30 C -14 -26 -17 -20 -21 -12 C -28 -13 -36 -11 -42 -7 Z" fill="${red}" stroke="${dkred}" stroke-width="1.6"/><path d="M -43 -5 C -36 -11 -28 -13 -20 -12" fill="none" stroke="${cr}" stroke-width="5"/><circle cx="-4" cy="-29" r="4.6" fill="${cr}" stroke="${dkred}" stroke-width="1.2"/>`;
+  return s + "</g>"; };
+const crown = (x, y, k, c = gold, l = dk) => `<g transform="translate(${x},${y}) scale(${k})"><path d="M -22 8 L -27 -14 L -14 -4 L 0 -20 L 14 -4 L 27 -14 L 22 8 Z" fill="${c}" stroke="${l}" stroke-width="2.4" stroke-linejoin="round"/><path d="M -22 12 H 22" stroke="${l}" stroke-width="4"/>${[[-27, -16], [0, -23], [27, -16]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="4" fill="${c}" stroke="${l}" stroke-width="2"/>`).join("")}</g>`;
+const sprig = (x, y, k, flip, c) => `<g transform="translate(${x},${y}) scale(${flip ? -k : k},${k})" fill="${c}"><path d="M 0 0 C 16 -4 32 -14 44 -30" fill="none" stroke="${c}" stroke-width="2.6"/>${[[10, -3, 20], [20, -8, 5], [30, -16, -10], [39, -25, -30]].map(([a, b, r]) => `<ellipse cx="${a}" cy="${b - 7}" rx="3.6" ry="8" transform="rotate(${r - 20} ${a} ${b})"/><ellipse cx="${a}" cy="${b + 7}" rx="3.6" ry="8" transform="rotate(${r + 40} ${a} ${b})"/>`).join("")}<circle cx="47" cy="-33" r="4.4"/></g>`;
+
+// Side band: y 0..256, three panels over the full width (half the tin's circumference)
+{ const H = 256, P = 2048 / 3; let s = `<rect width="2048" height="${H}" fill="url(#g)"/><rect width="2048" height="30" fill="${red}"/><rect y="226" width="2048" height="30" fill="${red}"/><path d="M0 34 H2048 M0 222 H2048" stroke="${cr}" stroke-width="4"/><path d="M0 39 H2048 M0 217 H2048" stroke="${blue}" stroke-width="3"/>`;
+  for (let x = 8; x < 2048; x += 16) s += `<circle cx="${x}" cy="23" r="3.2" fill="${lt}"/><circle cx="${x}" cy="233" r="3.2" fill="${lt}"/>`;
+  const small = ["BRISLING IN PURE OLIVE OIL", "TUCKED IN HEAD TO TAIL", "ONE TIN SLEEPS TWELVE"];
+  for (let i = 0; i < 3; i++) { const x = i * P;
+    s += `<rect x="${x + 180}" y="56" width="${P - 192}" height="144" rx="20" fill="${blue}" stroke="${dkblue}" stroke-width="3"/><rect x="${x + 187}" y="63" width="${P - 206}" height="130" rx="14" fill="none" stroke="${gold}" stroke-width="2.4"/>`;
+    s += `<text x="${x + 186 + (P - 196) / 2}" y="132" text-anchor="middle" font-size="52" letter-spacing="1" fill="${dkblue}">SLUMBERSUND</text><text x="${x + 184 + (P - 196) / 2}" y="129" text-anchor="middle" font-size="52" letter-spacing="1" fill="${lt}">SLUMBERSUND</text><path d="M ${x + 220} 146 H ${x + P - 64}" stroke="${red}" stroke-width="3.4"/><text class="s" x="${x + 186 + (P - 196) / 2}" y="177" text-anchor="middle" font-size="26" letter-spacing="2.2" fill="${cr}">${small[i]}</text>`;
+    s += `<circle cx="${x + 92}" cy="128" r="80" fill="${red}" stroke="${dkred}" stroke-width="3"/><circle cx="${x + 92}" cy="128" r="72" fill="url(#sea)" stroke="${lt}" stroke-width="3.4"/>` + fish(x + 91, 142, 1.16, { cap: true }) + `<path d="M ${x + 114} 80 a 15 15 0 1 0 12 24 a 13 13 0 1 1 -12 -24" fill="${lt}"/>` + star(x + 60, 92, 7, lt) + star(x + 84, 78, 5, lt) + `<path d="M ${x + 34} 172 q 14 -9 29 0 t 29 0 t 29 0 t 29 0" stroke="${lt}" stroke-width="2.6" fill="none" opacity=".85"/>`; }
+  out.push(`<svg x="0" y="0" width="2048" height="${H}" viewBox="0 0 2048 ${H}">${s}</svg>`); }
+
+// Inside of the lid (reads from the room): 940 x 740 at (0, 270)
+{ const W = 940, H = 740; let s = `<rect width="${W}" height="${H}" fill="url(#g)"/>`;
+  defs.push(`<clipPath id="arch"><path d="M 150 430 V 372 H 790 V 700 H 150 Z"/></clipPath><path id="cv" d="M 84 222 Q 470 88 856 222"/>`);
+  s += `<rect x="16" y="16" width="${W - 32}" height="${H + 40}" rx="46" fill="none" stroke="${red}" stroke-width="20"/><rect x="33" y="33" width="${W - 66}" height="${H + 40}" rx="34" fill="none" stroke="${blue}" stroke-width="5"/><rect x="42" y="42" width="${W - 84}" height="${H + 40}" rx="28" fill="none" stroke="${cr}" stroke-width="3"/>`;
+  for (let i = 0; i < 60; i++) { const a = Math.PI + (i / 59) * Math.PI, x = 470, y = 420; s += `<path d="M ${x + Math.cos(a) * 60} ${y + Math.sin(a) * 60} L ${x + Math.cos(a - 0.012) * 372} ${y + Math.sin(a - 0.012) * 350} L ${x + Math.cos(a + 0.012) * 372} ${y + Math.sin(a + 0.012) * 350} Z" fill="${lt}" opacity=".55"/>`; }
+  s += `<g transform="translate(0 -28)">`;
+  s += `<path d="M 60 150 Q 470 6 880 150 L 862 268 Q 470 128 78 268 Z" fill="${red}" stroke="${dkred}" stroke-width="5"/><path d="M 73 158 Q 470 20 867 158 L 851 252 Q 470 114 89 252 Z" fill="none" stroke="${lt}" stroke-width="3.4"/><text font-size="86" letter-spacing="1" text-anchor="middle" fill="${dkred}" transform="translate(4 5)"><textPath href="#cv" startOffset="50%">SLUMBERSUND</textPath></text><text font-size="86" letter-spacing="1" text-anchor="middle" fill="${cr}"><textPath href="#cv" startOffset="50%">SLUMBERSUND</textPath></text>`;
+  s += `<text x="470" y="266" text-anchor="middle" font-size="62" letter-spacing="6" fill="${dkblue}">BRISLING</text><text class="i" x="470" y="312" text-anchor="middle" font-size="42" fill="${dkred}">in pure olive oil</text>` + fish(196, 306, 1.75, { cap: true }) + `<g transform="translate(1488 0) scale(-1 1)">` + fish(744, 306, 1.75, { cap: true }) + `</g>`;
+  s += `</g>`;
+  // the picture: twelve brisling in bed under the moon
+  s += `<rect x="146" y="346" width="648" height="350" rx="24" fill="url(#sea)" stroke="${dkblue}" stroke-width="5"/><rect x="156" y="356" width="628" height="330" rx="18" fill="none" stroke="${lt}" stroke-width="3"/>`;
+  s += `<path d="M 690 384 a 34 34 0 1 0 26 54 a 30 30 0 1 1 -26 -54" fill="${lt}"/>${[[220, 396, 10], [300, 380, 6], [410, 392, 8], [560, 384, 7], [628, 414, 6], [252, 432, 5]].map(([a, b, c]) => star(a, b, c, lt)).join("")}`;
+  for (let i = 0; i < 6; i++) s += fish(330 + (i % 2) * 290 + (i > 1 && i < 4 ? 20 : -10), 470 + Math.floor(i / 2) * 76, 2.2, { cap: true, rot: i % 2 ? 1 : -2 });
+  for (const x of [78, 862]) s += `<g>${[380, 460, 540, 620].map((y, i) => (i % 2 ? star(x, y, 20, red, 0.3) : `<circle cx="${x}" cy="${y}" r="9" fill="${blue}"/>`)).join("")}</g>`;
+  out.push(`<svg x="0" y="270" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${s}</svg>`); }
+
+// Outside of the lid: rows of brisling, 940 x 740 at (960, 270)
+{ const W = 940, H = 740; let s = `<rect width="${W}" height="${H}" fill="${red}"/>`;
+  for (let j = 0; j < 12; j++) { const y = 34 + j * 62; s += `<path d="M 0 ${y + 31} H ${W}" stroke="${gold}" stroke-width="3"/><path d="M 0 ${y + 31} H ${W}" stroke="${lt}" stroke-width="7" stroke-dasharray="0 22" stroke-linecap="round"/>`; for (let i = -1; i < 8; i++) s += fish(70 + i * 134 + (j % 2) * 67, y, 0.92 * (j % 2 ? 1 : 1), { fill: gold, line: dkred, detail: false }); }
+  s += `<rect x="0" y="0" width="26" height="${H}" fill="${blue}"/><rect x="${W - 26}" y="0" width="26" height="${H}" fill="${blue}"/><path d="M 32 0 V ${H} M ${W - 32} 0 V ${H}" stroke="${lt}" stroke-width="5"/>`;
+  out.push(`<svg x="960" y="270" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${s}</svg>`); }
+// Colour chips for glass and pearl pin heads: 128 wide at x = 1920, 120 tall each from y = 270
+["#f4ead8", "#c0201f", "#1f5fae", "#1f7a48", "#e7ae3c", "#241712"].forEach((c, i) => out.push(`<rect x="1910" y="${270 + i * 122}" width="138" height="122" fill="${c}"/>`));
+document.getElementById("a").innerHTML = `<defs>${defs.join("")}</defs>${out.join("")}`;
+</script>

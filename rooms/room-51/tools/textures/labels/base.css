@@ -1,0 +1,9 @@
+@font-face { font-family: "Fell"; src: url("../../../node_modules/@fontsource/im-fell-dw-pica/files/im-fell-dw-pica-latin-400-normal.woff2"); }
+@font-face { font-family: "Fell"; font-style: italic; src: url("../../../node_modules/@fontsource/im-fell-dw-pica/files/im-fell-dw-pica-latin-400-italic.woff2"); }
+@font-face { font-family: "Fell Double"; src: url("../../../node_modules/@fontsource/im-fell-double-pica/files/im-fell-double-pica-latin-400-normal.woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 400; src: url("../../../node_modules/@fontsource/alegreya-sans/files/alegreya-sans-latin-400-normal.woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; src: url("../../../node_modules/@fontsource/alegreya-sans/files/alegreya-sans-latin-700-normal.woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 900; src: url("../../../node_modules/@fontsource/alegreya-sans/files/alegreya-sans-latin-900-normal.woff2"); }
+:root { --green: #1f4a35; --red: #9c1b1e; --cream: #efe3cb; --brass: #c9983f; --ink: #2a1c14; }
+* { margin: 0; box-sizing: border-box; }
+html, body { background: transparent; overflow: hidden; }

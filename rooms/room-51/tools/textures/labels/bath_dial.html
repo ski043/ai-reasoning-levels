@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>body{width:1024px;height:1024px}</style><div id="out"></div>
+<script>
+// Enamel dial of the pocket watch. Radius 512 px = 0.41 units; the small dial sits 231 px below the middle, radius 122 px.
+const I = "#241a17", SX = 0, SY = 231, SR = 122;
+const pol = (a, r) => `${(Math.sin(a) * r).toFixed(2)} ${(-Math.cos(a) * r).toFixed(2)}`, D = Math.PI / 180;
+let g = "";
+for (const [r, w] of [[474, 2.6], [446, 2.6]]) g += `<circle r="${r}" fill="none" stroke="${I}" stroke-width="${w}"/>`;
+for (let i = 0; i < 60; i++) g += `<path d="M${pol(i * 6 * D, 446)}L${pol(i * 6 * D, 474)}" stroke="${I}" stroke-width="${i % 5 ? 2.4 : 6.5}"/>`;
+for (let i = 0; i < 12; i++) g += `<path d="M0 -497L6 -488L0 -479L-6 -488Z" transform="rotate(${i * 30})" fill="${i % 3 ? I : "#9c1b1e"}"/>`;
+["XII", "I", "II", "III", "IIII", "V", "", "VII", "VIII", "IX", "X", "XI"].forEach((n, i) => { if (n) g += `<g transform="rotate(${i * 30}) translate(0 -374)"><text text-anchor="middle" y="33" font-family="Fell Double" font-size="112" fill="${I}" stroke="${I}" stroke-width="2.6" transform="scale(${n.length > 3 ? .80 : .92} 1.08)">${n}</text></g>`; });
+g += `<text y="-158" text-anchor="middle" font-family="Fell Double" font-size="52" fill="${I}">Pell &amp; Whisker</text><path d="M-92 -138Q-46 -130 0 -138T92 -138" fill="none" stroke="${I}" stroke-width="2"/><circle cy="-137" r="4" fill="${I}"/><text y="-104" text-anchor="middle" font-family="Fell" font-style="italic" font-size="28" fill="${I}">Watchmakers behind the Wall</text>
+ <text y="78" text-anchor="middle" font-family="Fell" font-style="italic" font-size="25" fill="#5b2520">stopped once, in 1911</text>`;
+let s = `<circle r="${SR + 5}" fill="url(#sub)"/><circle r="${SR + 5}" fill="none" stroke="#8d7a5c" stroke-width="2.500" opacity=".8"/><circle r="${SR - 4}" fill="none" stroke="${I}" stroke-width="2"/><circle r="${SR - 18}" fill="none" stroke="${I}" stroke-width="1.600"/>`;
+for (let i = 0; i < 60; i++) s += `<path d="M${pol(i * 6 * D, SR - 18)}L${pol(i * 6 * D, SR - (i % 5 ? 4 : 0))}" stroke="${I}" stroke-width="${i % 5 ? 1.500 : 3.600}"/>`;
+[60, 10, 20, 30, 40, 50].forEach((n, i) => { const [x, y] = pol(i * 60 * D, SR - 40).split(" "); s += `<text x="${x}" y="${+y + 9}" text-anchor="middle" font-family="Alegreya Sans" font-weight="700" font-size="27" fill="${I}">${n}</text>`; });
+g += `<g transform="translate(${SX} ${SY})">${s}</g>`;
+const crack = d => `<path d="${d}" fill="none" stroke="#6b4a2a" stroke-width="1.700" opacity=".6"/><path d="${d}" fill="none" stroke="#6b4a2a" stroke-width="7" opacity=".07"/>`;
+document.getElementById("out").innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="-512 -512 1024 1024" style="display:block"><defs>
+<radialGradient id="e" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="520"><stop offset="0" stop-color="#faf3e2"/><stop offset=".8" stop-color="#f6ecd6"/><stop offset=".95" stop-color="#ecdcbb"/><stop offset="1" stop-color="#cfb98d"/></radialGradient>
+<radialGradient id="sub" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f8f0de"/><stop offset=".86" stop-color="#f3e8d0"/><stop offset=".97" stop-color="#d9c7a2"/><stop offset="1" stop-color="#b59f78"/></radialGradient>
+<filter id="age" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006" numOctaves="4" seed="7"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .38  0 0 0 0 .16  0 0 0 .8 -.36"/></filter></defs>
+<rect x="-512" y="-512" width="1024" height="1024" fill="url(#e)"/><rect x="-512" y="-512" width="1024" height="1024" filter="url(#age)"/>${g}
+${crack("M-512 -96C-430 -80 -392 -30 -330 -36S-240 30 -196 24S-150 2 -128 14")}${crack("M-330 -36C-318 10 -346 48 -322 92")}${crack("M300 420C286 372 306 340 280 300S262 250 236 232")}</svg>`;
+</script>

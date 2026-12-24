@@ -1,0 +1,64 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<!-- Atlas, 1024 x 672, about 1150 pixels per world unit.
+     Night-porter sign 504 x 480 at (0,0), its back at (512,0), LIGHT tag 480 x 183 at (0,486). -->
+<style>
+body { width: 1024px; height: 672px; position: relative; background: #2b2320; }
+section { position: absolute; overflow: hidden; text-align: center; }
+.sign { width: 504px; height: 480px; top: 0; }
+#front { left: 0; background: #f1e6cb; color: #14402d; }
+#front::before, #front::after { border-color: #9c1b1e; }
+#back { left: 512px; background: #a01418; color: #f7ecd5; }
+.sign::before { content: ""; position: absolute; inset: 17px; border: 4px solid currentColor; border-radius: 22px; opacity: .95; }
+.sign::after { content: ""; position: absolute; inset: 26px; border: 1.5px solid currentColor; border-radius: 15px; opacity: .8; }
+.sign h1, .sign p, .sign svg:not(.chips) { margin-top: 13px; }
+.sign h1 { position: absolute; left: 0; right: 0; font: 400 104px/1 "Fell Double"; }
+.sign p { position: absolute; left: 0; right: 0; font: italic 400 55px/1 "Fell"; }
+#tag { left: 0; top: 486px; width: 480px; height: 183px; background: #f1e6cb; color: #1a1512; }
+#tag::before { content: ""; position: absolute; inset: 13px; border: 4.5px solid #9c1b1e; border-radius: 18px; }
+#tag h1 { position: absolute; left: 5px; right: 0; top: 43px; font: 400 102px/1 "Fell Double"; letter-spacing: 11px; }
+svg { position: absolute; left: 0; top: 0; }
+</style>
+<section class="sign" id="front">
+  <h1 style="top:64px; letter-spacing:13px; text-indent:13px; font-size:94px">NIGHT</h1>
+  <h1 style="top:171px; letter-spacing:5px; text-indent:5px; font-size:88px">PORTER</h1>
+  <p style="top:338px; font-size:64px">ring once</p>
+  <svg width="504" height="480" fill="none" stroke="#9c1b1e" stroke-width="3" stroke-linecap="round">
+    <path d="M70 305 H200 M304 305 H434"/><path d="M252 296 l9 9 l-9 9 l-9 -9z" fill="#9c1b1e" stroke="none"/>
+    <circle cx="222" cy="305" r="3.5" fill="#9c1b1e" stroke="none"/><circle cx="282" cy="305" r="3.5" fill="#9c1b1e" stroke="none"/></svg>
+  <svg class="chips" width="504" height="480"></svg>
+</section>
+<section class="sign" id="back">
+  <h1 style="top:64px; letter-spacing:12px; text-indent:12px; font-size:94px">HE IS</h1>
+  <h1 style="top:171px; letter-spacing:4px; text-indent:4px; font-size:84px">COMING</h1>
+  <p style="top:342px; font-size:53px">he is rather large</p>
+  <svg width="504" height="480" fill="none" stroke="#f7ecd5" stroke-width="3" stroke-linecap="round">
+    <path d="M70 305 H200 M304 305 H434"/><path d="M252 296 l9 9 l-9 9 l-9 -9z" fill="#f7ecd5" stroke="none"/>
+    <circle cx="222" cy="305" r="3.5" fill="#f7ecd5" stroke="none"/><circle cx="282" cy="305" r="3.5" fill="#f7ecd5" stroke="none"/></svg>
+  <svg class="chips" width="504" height="480"></svg>
+</section>
+<section id="tag">
+  <h1>LIGHT</h1>
+  <svg class="chips" width="480" height="183"></svg>
+</section>
+<script>
+// Chipped enamel, mostly along the rim: a pale edge of ground coat around dark, slightly rusty steel.
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const flake = (x, y, r, k, fill) => {
+  const n = 26, p = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * 6.2832;
+    const q = r * (1 + 0.22 * Math.sin(a * 2 + k) + 0.13 * Math.sin(a * 3 + k * 2.3) + 0.06 * Math.sin(a * 7 + k * 5));
+    p.push(`${(x + Math.cos(a + k) * q * 1.35).toFixed(1)} ${(y + Math.sin(a + k) * q * 0.85).toFixed(1)}`);
+  }
+  return `<path d="M${p.join("L")}Z" fill="${fill}"/>`;
+};
+for (const s of document.querySelectorAll(".chips")) {
+  const w = +s.getAttribute("width"), h = +s.getAttribute("height");
+  const spots = h > 300 ? [[0, 70, 7], [0, 402, 11], [w, 104, 10], [w - 3, 420, 6], [168, h, 5], [402, 0, 6], [w - 40, h, 8]] : [[0, 140, 7], [w, 40, 6], [330, h, 6]];
+  s.innerHTML = spots.map(([x, y, r]) => {
+    const k = rnd() * 6, q = r * (0.8 + rnd() * 0.5), yy = y > 8 && y < h - 8 ? y + rnd() * 30 - 15 : y;
+    return flake(x, yy, q * 1.12, k, "#cdbfa6") + flake(x + 0.8, yy + 0.8, q * 1.06, k, "#1d1411") + flake(x, yy, q * 0.62, k + 1, "#6a3a22");
+  }).join("");
+}
+</script>

@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<!-- Crocheted lace edge, tiles in x: 512 x 256 px for two scallops. Transparent between the threads. -->
+<svg id="a" width="512" height="256" viewBox="0 0 512 256" style="position:absolute;left:0;top:0"></svg>
+<script>
+const c = "#f4ead6", d = "#b9a684"; let p = "";
+const T = (path, w) => (p += `<path d="${path}" stroke="${d}" stroke-width="${w + 4}"/><path d="${path}" stroke="${c}" stroke-width="${w}"/><path d="${path}" stroke="#fffaf0" stroke-width="${w * 0.35}" stroke-dasharray="7 5" opacity=".9"/>`);
+T("M -10 14 H 522", 24); T("M -10 58 H 522", 9);
+for (let x = 0; x <= 512; x += 32) T(`M ${x} 20 V 58`, 8);
+for (const o of [-256, 0, 256, 512]) { const x = o + 128;
+  for (let i = 0; i < 9; i++) { const a = Math.PI * (i / 8); T(`M ${x + Math.cos(a) * 26} ${66 + Math.sin(a) * 26} L ${x + Math.cos(a) * 92} ${62 + Math.sin(a) * 104}`, 8); }
+  T(`M ${x - 30} 62 A 30 32 0 0 0 ${x + 30} 62`, 10); T(`M ${x - 62} 62 A 62 68 0 0 0 ${x + 62} 62`, 8);
+  T(`M ${x - 116} 60 C ${x - 110} 150 ${x - 60} 186 ${x} 186 C ${x + 60} 186 ${x + 110} 150 ${x + 116} 60`, 15);
+  for (let i = 0; i < 9; i++) { const a = Math.PI * (0.06 + 0.88 * (i / 8)), q = x + Math.cos(a) * 124, y = 70 + Math.sin(a) * 140; p += `<circle cx="${q}" cy="${y}" r="16" stroke="${d}" stroke-width="13"/><circle cx="${q}" cy="${y}" r="16" stroke="${c}" stroke-width="9"/>`; } }
+document.getElementById("a").innerHTML = `<g fill="none" stroke-linecap="round">${p}</g>`;
+</script>

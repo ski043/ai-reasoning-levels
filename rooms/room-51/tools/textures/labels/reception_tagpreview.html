@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><body><script>
+// Sample dates for previews only (the runtime draws the real ones): 4 columns x 7 rows, 256 x 100 each.
+let s = '<svg width="1024" height="700" viewBox="0 0 1024 700">';
+for (let i = 0; i < 28; i++) { const x = (i % 4) * 256, y = Math.floor(i / 4) * 100, d = 24 + i; s += `<rect x="${x}" y="${y}" width="256" height="100" fill="#f1e4c6"/><text x="${x + 128}" y="${y + 70}" text-anchor="middle" font-family="Fell Double" font-size="66" fill="#2a1c14">${d > 31 ? d - 31 + " Jan" : d + " Dec"}</text>`; }
+document.body.innerHTML = s + "</svg>";
+</script>
