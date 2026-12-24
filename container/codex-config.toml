@@ -1,0 +1,9 @@
+cli_auth_credentials_store = "file"
+
+[skills.bundled]
+enabled = false
+
+[features]
+plugins = false
+apps = false
+memories = false
