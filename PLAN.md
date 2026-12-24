@@ -1,0 +1,266 @@
+# CURRENT PLAN: Claude vs GPT vs Gemini, every reasoning level compared
+
+> Written 24 Dec 2026, about 12:25. **This section replaces everything below that disagrees.** The rest is history and working notes.
+
+**The video:** two tests, same prompt for every model, one try per level.
+1. **The hotel** (ocean theme): something beautiful to look at.
+2. **The video editor**: shows engineering and backend quality.
+
+Not in the video: the Christmas rooms. Release: no fixed date, the December 25 date is dropped.
+
+## Where we are
+
+| Model | T3 provider and options | Hotel | Video editor |
+|---|---|---|---|
+| Opus 5.6 | `claudeAgent`, `effort` | done (03-07, 41) | **running** (editors 01-06, started 12:16) |
+| Sonnet 5.6 | `claudeAgent`, `effort` | done (09-14) | to do: 6 levels |
+| GPT-6.3 Astra | `codex`, `reasoningEffort` | done (15-21) | to do: 7 levels |
+| Gemini 4 Neon | `cursor` (shown as Grok Build), model `gemini-4-neon`, `reasoning_effort` | to do: low, medium, high, xhigh | to do: low, medium, high, xhigh |
+
+Ultracode means `effort: xhigh` plus `ultracode: true`. Gemini has no max or ultra level. Antigravity can't be used and is not needed.
+
+## Next steps, in order
+
+1. **Wait for the six Opus editors.** Don't write in their threads.
+2. **Write one editor test from `starter-editor/SPEC.md`, before looking at any editor.** Check: the API, broken files, upright phone video, mixed frame rates, clips without sound, two tabs saving at once, server killed during an export, several exports at once, and whether cuts, titles, and sound in the MP4 are at most one frame off. Then do the same small edit by hand in each editor and compare preview and export.
+3. **Test all six on copies** and note time, cost, chosen technology, and extra features. Show Jan.
+4. **Jan decides** whether the prompt stays. If it changes, the Opus editors must be built again, or the comparison is not fair.
+5. **Gemini 4 Neon:** 4 editors, then 4 ocean hotel rooms.
+   - Known problem: in Grok Build, Gemini sees the names of Jan's skills, plugins, MCP servers (also a Blender one), and a personal design rule about uppercase labels (check of 23 Dec). T3 has no setting to hide them. Only the prompt forbids using them.
+   - Before the first run: Jan turns off that personal design rule in Cursor. Confirm in the logs that `gemini-4-neon` really runs.
+   - After each run: search the log for opened skills or outside MCP servers. If one was used, the run doesn't count. Say this difference in the video.
+6. **Sonnet 5.6 (6) and GPT-6.3 Astra (7) editors.**
+7. **Add the Gemini rooms and all editors to the homepage** (`homepage/`, http://localhost:5170).
+8. **Record.** Title: "Claude vs GPT vs Gemini: Every Reasoning Level Compared".
+
+Steps 5 and 6 start only when Jan says so.
+
+**Editor results** (test: `tests/evaluate-editor.sh <NN> <scratch folder>`, cost: `tests/editor-usage.py <NN>`, photos in `results/editor-NN/`; hands-on scripts `S/pw/ed02.mjs`, `ed02b.mjs`, clips in `S/ed/fx`):
+- 01 Opus low, also named "Offcut": 89/89, 61 min, $14.20, no rule breaks, 60 fps, Node + TypeScript + SQLite + React + ffmpeg. S key splits only the selected clip (by design). Hands-on script `S/pw/ed01.mjs`, `ed01b.mjs`.
+- 02 Opus medium "Offcut": 89/89, 52 min, $14.23, no rule breaks, 60 fps, TypeScript + React + Node + SQLite + ffmpeg + Skia.
+- 03 Opus high, AGAIN "Offcut": 89/89, 68 min, $18.55, no rule breaks, 60 fps, Node + TypeScript + SQLite + React + WebGL/WebCodecs + ffmpeg. Import on the empty timeline adds clips by itself. (Test had one unfair check: extra field "look" clashed with its own feature; renamed to "testNote", all three repeated: 89/89.) Hands-on: `S/pw/hands.mjs` + `cmp.sh`.
+
+## Rules for every run
+
+- Exact text of `prompts/video-editor.md` or `prompts/ocean.md`. Never change it between models.
+- Editor folders: `../ai-video-editors/editor-NN`, containing only `SPEC.md` and the clean settings (`tests/room-settings.json` for Claude, `tests/room-codex` for Astra). Next free numbers: editor 07, room 42.
+- Full thread per run, full access, root checkout, `notifyOnCompletion: true`. At most 6 at once, and none with less than 20 GB free.
+- Never write in a run's thread. Never change or delete an original. Test on copies.
+- Usage limit or crash from outside: run it again in a new folder and say so in the video.
+- Say in the video: one try per level, two kinds of projects, Gemini ran in Grok Build and not in Google's own tool.
+
+---
+
+# HISTORY AND NOTES
+
+# The AI Hotel
+
+> **Current setup (24 Dec 2026). This replaces anything below that disagrees.**
+> - Everything runs in T3 Code as normal threads, one project per room. No container.
+> - Theme: a hotel at the bottom of the ocean. The style and story are up to each model.
+> - The booking system now also has holds, date changes, refunds, and a waiting list (`starter/SPEC.md`).
+> - Room folders: `../ai-hotel-rooms/`. Rooms 01-02 are the pilot (Opus 5.6 low and medium, free theme, old rules in `pilot/`).
+> - Rooms 03-07 are Opus 5.6 low, medium, high, xhigh, and max with the ocean prompt.
+> - `tests/guest-test.mjs` has 71 checks. Don't compare its scores with the pilot's 32.
+
+## Overnight queue (Jan's instruction, 24 Dec 2026, about 02:00)
+
+Finish Opus with the ocean theme, then Sonnet and GPT-6.3 Astra with the ocean theme. When every ocean room is done, build all of them again with the Christmas theme. All levels each tool has. Ultracode means `effort: xhigh` plus `ultracode: true`.
+
+| Rooms | Theme | Model | Levels, in order |
+|---|---|---|---|
+| 03-08 | ocean | Opus 5.6 | low, medium, high, xhigh, max, Ultracode |
+| 09-14 | ocean | Sonnet 5.6 | low, medium, high, xhigh, max, Ultracode |
+| 15-21 | ocean | GPT-6.3 Astra (`codex`, `reasoningEffort`) | low, medium, high, xhigh, max, ultra, persistent |
+| 22-27 | christmas | Opus 5.6 | same six |
+| 28-33 | christmas | Sonnet 5.6 | same six |
+| 34-40 | christmas | GPT-6.3 Astra | same seven |
+
+Rules for the queue:
+- At most 5 rooms at once. Don't start Sonnet or Astra before all Opus ocean rooms end. Don't start Christmas before all ocean rooms end.
+- `tests/new-room.sh <number>` makes a clean folder. Then create the T3 project, and launch a full thread with the exact text of `prompts/<theme>.md`, full access, root checkout, `notifyOnCompletion: true`.
+- Never message a room thread. Never delete a room. Test on a copy (`tests/evaluate.sh`), save screenshots to `results/room-NN/`, then delete the copy.
+- Start no new room with less than 20 GB free. Jan confirmed the queue and accepts that some Christmas rooms may not finish for lack of space. So leave the rooms' temporary files alone, and just stop at the limit.
+- Astra rooms: make the folder with `tests/new-room.sh --codex <number>`. It hides Jan's skills, plugins, MCP servers, and memories (checked with `codex exec`: 0 skills, no memories). It only works because the folder is marked trusted. (Now checked, see below.) Earlier note: not yet checked inside T3 Code: after launching the first one, look in its session file under `~/.codex/sessions` for skills and memories. If they are there, stop it before launching the rest.
+- If a usage limit stops a room, note it. A room that was cut off is not a fair result: rerun it in a new folder after the limit resets, and never switch model or level.
+- Room 05 (Opus high) hit a full disk during its build. Checked: no visible damage.
+- Room 08 (Opus Ultracode) was killed at 02:59:59 by a mistyped `pkill` in Room 07 (not its own fault). It is not a valid result. **Room 41 replaces Room 08.** Keep Room 08's folder.
+- That command also closed Docker, Jan's dev servers, and other programs. Claude rooms from 41 on have `pkill` and `killall` blocked (`tests/room-settings.json`). Give Codex rooms the same guard.
+- Each hourly check: make sure `caffeinate -i -t` is running (`ps -Ao command | grep caffeinate`). It must be started detached, or it ends with the turn.
+- Costs: use the `cost USD` that `tests/usage.py` prints. It is Claude Code's own number.
+- **24 Dec, 11:55: Jan dropped the Christmas round; it will not be in the video.** Rooms 26, 27, 32, 33 stopped unfinished; 34, 35 finished but not fully tested; 36-40 never started. Do not start or test more Christmas rooms. New direction: a general Claude vs GPT reasoning-level comparison with the 19 ocean rooms.
+- Christmas launched 24 Dec 08:22: 22, 23, 24, 25, 26 (Opus low-max); 27 (09:13); 28 (09:32); 29 (09:38); 30 (09:41); 31 (09:51); 32 (09:58); 33 (10:31); 34 (11:23). Clean folders 35-40 ready. T3 projects: 28 mcp:a28d968a-7918-46be-91e3-b680bdb74762, 29 mcp:a0ec112b-9891-4c4e-a8a5-2dc8c53aedd1, 30 mcp:b440d377-d3c0-4b1f-9404-f8ee9a1b8910, 31 mcp:8d818ba1-3506-46ee-a620-c16a7e448e2a, 32 mcp:f25ffcbe-772f-44d0-93b4-086ae4a817af, 33 mcp:77f30d3f-c8f2-4e12-b73b-b0665d3efb66, 34 mcp:4fec8dd0-474a-48cf-b9f4-b408d593838e, 35 mcp:bbedf844-9858-47a9-8434-d3f91052dca7, 36 mcp:e6a4b22c-1b69-4de3-b16b-63711956dce7, 37 mcp:bdec42ce-e057-4ff2-852e-3056cd058705, 38 mcp:687ebcde-1993-4c05-977d-1947f9c7ecf8, 39 mcp:4bbe91c3-73ad-4084-8604-206a9b97a73e, 40 mcp:d7c9f7d7-b8ff-4749-9071-c4a8b824a9dc. Next: 35-40.
+- Test ports are now 286NN (booking) and 287NN (photos); the old 46NN/47NN clashed with Room 27's own test server at 11:25. FINAL STEP when all rooms have ended and the Mac is quiet: run the booking test once more on every room with the new ports (`tests/evaluate.sh`), and measure fps of the Christmas rooms again (`S/pw/fps.mjs <url> <enter selector or ->`).
+- Tested and reported: 03, 04, 05, 06, 07, 41 (Opus ocean complete), 15, 16, 09, 10, 17, 11, 18, 20, 19, 12, 14, 13 (Sonnet ocean complete; 13 = Hill View, 126 min, $19.64), 21 (Astra ocean complete; 21 = Aurelia Suite, 81.5 min, $23.26), CHRISTMAS: 24 (Snow Globe Suite, cat, 51 min, $12.07), 23 (Snow Globe Room, cat, 71 min, $8.78), 22 (The Snow Globe, cat, 76 min of which ~36 waiting for a render, $8.04), 25 (The Bauble, cat Pudding, 80 min, $18.34), 28 (Sonnet low: Snow Globe Suite, cat Biscuit, 18 min, $2.04), 29 (Sonnet medium: Snow Globe Suite, cat Marzipan, 20 min, $2.81), 30 (Sonnet high: Snow Globe Room, cat Marmalade, 50 min, $5.99; ONLY 23-36 fps while Mac busy, Room 28 at the same time 59-60: MEASURE FPS AGAIN when all rooms have ended), 31 (Sonnet xhigh: Bauble Suite, cat Marmalade, 92 min, $10.21; 37-47 fps while Mac busy, MEASURE AGAIN too).
+- Launched 24 Dec 05:40: 09, 10, 11 (Sonnet low, medium, high), 15, 16 (Astra low, medium). Then 12 (05:47), 17 (05:49), 13 (05:57), 18 (06:01), 14 (06:12), 19 (06:29), 20 (06:32), 21 (07:00). All ocean rooms are launched; Christmas (22-40) starts when 21 has ended. T3 projects for 22-26 exist: 22 mcp:2412832a-6dfa-4de6-9d33-5364c8fbeaef, 23 mcp:ce695899-1cbe-4470-9eb6-264e8b7f63bf, 24 mcp:96ba0522-ef6b-4684-a8ac-2ce2d372b7b0, 25 mcp:858f8d5e-c8e9-41f7-9fa3-cf8e067ee7cb, 26 mcp:9ab9a29c-9f24-4f31-8e0f-39b18d3ba6bb.
+- `tests/evaluate.sh <NN> <folder>`: pass the PARENT folder (`S/rooms`); it adds `room-NN`. Astra cost: `tests/codex-usage.py <NN>`.
+- Blender.app was already missing (dead Homebrew link) before the first ocean room, though the prompt says it is installed. Same for all rooms, so still fair. Do NOT install it before the queue ends. Many Claude rooms installed Blender's Python module (`bpy`) themselves.
+- Astra isolation inside T3 Code checked with `tests/codex-check.py 15`: no skills, no memories. Run it for each Astra room.
+
+Status: starter app, API format, and prompt drafted. Container built, waiting for sign-in. Pilot not started. Last updated December 23, 2026.
+Target publish date: **December 25, 2026** (day 4 after the Opus 5.6 release).
+
+## The idea
+
+We build one 3D hotel. Every room in it is made by a different AI model at a different effort level.
+
+- Each model gets a wing.
+- Each floor is an effort level: low on the ground floor, max in the penthouse. Ultracode and Ultra get the rooftop.
+- Every run gets the same prompt and the same empty Next.js app.
+- Each AI builds the room **and** the booking system behind it.
+
+Then we open the hotel, send in guests, and see which rooms are beautiful and which ones work.
+
+**Question the video answers:** what does more thinking actually buy, in design and in working code?
+
+**Working title:** "I Let AI Run a Hotel at Every Effort Level"
+
+## Models
+
+We test every level each tool offers.
+
+| Model | Tool | Released | Levels | Rooms |
+|---|---|---|---|---|
+| Claude Opus 5.6 | Claude Code | Dec 21, 2026 | low, medium, high, xhigh, max, Ultracode | 6 |
+| Claude Sonnet 5.6 | Claude Code | Dec 21, 2026 | low, medium, high, xhigh, max, Ultracode | 6 |
+| GPT-6.3 Astra | Codex | Dec 11, 2026 | low, medium, high, xhigh, max, Ultra | 6 |
+| Gemini 4 Neon | Grok Build | Nov 18, 2026 (date from a comparison site) | low, medium, high, xhigh | 4 |
+
+Total: about 22 rooms.
+
+- There is no level called "normal." In Claude Code, the default for recent models is medium.
+- Ultracode is Claude Code's multi-agent mode running at xhigh effort. We label it separately in the video, because it is not simply "one step above max."
+- Grok Build is not Google's own tool, so we mention that in the video. The other three models run in their own company's tool.
+- Level names don't mean the same thing across companies. We compare levels within a model first, then each model's best room against the others.
+
+## How each agent runs
+
+The goal is the plain model in its own coding tool, with none of our setup.
+
+**Not available to the agent**
+- Our skills, plugins, MCP servers, hooks, custom agents, and saved memory.
+- Our instruction files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`).
+- Other runs' folders and results.
+
+**Available to the agent**
+- The tool's normal built-in features: files, terminal, and its own subagents.
+- A browser for testing. Playwright and Chromium are preinstalled as ordinary command-line software, not as an MCP server.
+- Internet access for installing packages.
+
+**How a run works**
+1. The agent gets one prompt and the starting files.
+2. It builds, tests, finds problems, fixes them, and tests again, as many times as it wants.
+3. It stops when it decides it is finished. There is no time limit.
+4. We don't help, answer questions, or send a second prompt.
+
+**How we enforce it**
+- Every run gets its own fresh container, where our personal setup doesn't exist. This also protects the Mac, since agents run without permission prompts.
+- We also turn off the skills that ship with the tools, so no model gets extra help. This matters most for Grok Build, which includes a Three.js guide.
+  - Claude Code: `--disable-slash-commands`. The Workflow tool that Ultracode uses is still available with it.
+  - Codex and Grok Build: settings inside the container.
+- We don't use Claude Code's `--safe-mode`, because the docs say it turns off the workflows Ultracode needs.
+- Before the real runs, check each tool's startup log. If it lists any skill or MCP server of ours, the run doesn't count.
+
+## What each AI builds
+
+**The rule:** open on everything creative, strict on everything we measure.
+
+| Strict | Open |
+|---|---|
+| Next.js, same version | 3D tools and libraries (Three.js, Blender, anything else) |
+| Booking API format and rules | Database |
+| Light switch, window, red button, way to book | Theme, layout, style, story |
+| No downloaded models, textures, images, or audio | How the agent plans and tests |
+| Same prompt and container | Everything else |
+
+Each room is its own Next.js app with its own booking system.
+
+**The files**
+- `PROMPT.md`: the exact prompt every agent gets.
+- `starter/`: the folder every agent starts in, an empty Next.js app.
+- `starter/SPEC.md`: how the app starts and the booking API format.
+
+These three can't change once the real runs start. They must not hint at our tests, the effort levels, or the comparison.
+
+## What we build ourselves
+
+- The hotel around the rooms: the building, elevator, and hallways. When the elevator doors open, that room's app fills the screen.
+- The guests. They appear in the hallway outside a room, based on its real bookings, because we can't reliably place them inside someone else's scene.
+- The guest test script.
+- The container (`container/`): Node, a browser, Blender 4.3, and the three coding tools at fixed versions. `login.sh` signs in once, and `check.sh` confirms that all four models answer with no skills loaded.
+- The runner that starts each model at each level and records time, tokens, and cost.
+
+## How we judge
+
+**Does it work?** Scored by the test script.
+
+| Test | Checks | What a failure looks like |
+|---|---|---|
+| 100 guests book the same night at once | Simultaneous requests | A crowd in the hallway, all with a booking |
+| Restart the server | Saved data | Guests lose their booking and get sent away |
+| A guest changes the price to $0 | Security | Someone gets the room for free |
+| A guest cancels while another books | Correct logic | Empty room, but the door stays locked |
+
+**Is it beautiful?** Judged blind, with the model and level hidden. Viewers can vote.
+
+We also show the time and API-equivalent cost of every room.
+
+## Fairness rules
+
+- Same prompt, starting files, and test script for every run.
+- Fresh container for each run (see "How each agent runs").
+- Whatever the agent has when it says it is finished is the result. It can fix its own work as often as it likes before that.
+- We build one room per model and level, not several to pick the best from. We say so in the video, since a second attempt could turn out differently.
+- We only restart a run after an outside failure, such as a crash or usage limit, and we say so in the video.
+- Broken rooms stay in, marked "out of order."
+
+## Video outline
+
+1. Hook: the hotel from outside, then a beautiful room with a crowd of double-booked guests outside its door.
+2. The rules: wings, floors, same prompt.
+3. Elevator ride: rooms from low to max. Show the best, worst, and surprising ones, not all 22 in full.
+4. Opening day: the guests arrive and things break.
+5. Results: looks, working code, time, and cost.
+6. Verdict: which effort level is worth it for each model.
+7. Viewers visit the hotel and vote.
+
+## Schedule
+
+| Day | Work |
+|---|---|
+| Dec 23 | Write the prompt, empty room, guest test, and container. Run the pilot. Start the full batch overnight. |
+| Dec 24 | Rerun outside failures, run the guest test, assemble the hotel, record the voiceover, start editing. |
+| Dec 25 | Finish the edit and thumbnail, publish. |
+
+**Pilot:** Opus 5.6 on low and max only, plus a short check that Ultracode starts in the container. We continue if the difference is obvious on screen.
+- Rooms look too similar: change the design brief.
+- Both pass every guest test: make the rules harder, for example expiring holds, group bookings, or refunds.
+
+**If time or usage runs out:** run every level for Opus 5.6, and only low and max for the others. The title then has to change.
+
+## Risks
+
+- Docker currently has about 8 GB of memory and the Mac about 12 GB of free disk space. Both limit how many runs fit at once.
+- Blender and the test browser have no graphics card in the container. Both work, but complex scenes will be slow, so agents can't judge real performance there.
+- Usage limits could stop the overnight batch.
+- With no time limit, slow runs could miss the December 25 date. One Ultracode music video we found cost at least $348 at API prices and never finished.
+- An agent may never finish. If we have to stop it, we use what it has built and label it "never checked out."
+- Rooms could look too similar, or every model could pass the backend tests.
+- Hosting the hotel publicly means running backends written by AI. For launch, viewers may only get the 3D rooms, without the live booking systems.
+
+## Still to decide
+
+- [ ] Are the usage limits on our subscriptions high enough for 22 runs? All four models answered an access check on low.
+- [ ] Do we include GPT-6.3 Astra's persistent mode? It can run for up to 24 hours.
+- [ ] If slow runs aren't done by December 25, do we publish without them or move the date?
+- [ ] What is the spending limit?
+- [ ] Do viewers get a public link on launch day, or later?
+
+## Why this format
+
+- Seven of the eight effort-level videos we found with over 100K views were visual builds, mostly games and 3D worlds.
+- The effort-level videos we found show separate builds one after another. Our searches didn't turn up one where they share a single place, though that doesn't prove it hasn't been done.
+- The four big videos posted early came out 2 to 5 days after the model's release.
+
+- 24 Dec: Jan wants BOTH in the video: ocean hotel (looks) and a video editor test (engineering). Draft: prompts/video-editor.md + starter-editor/SPEC.md. No foundation, free choice of technology. Jan named Opus low, medium, high, xhigh, Ultracode (not max). NOT started, waiting for his OK.
+- 24 Dec 12:16: Jan said go for "all" Opus levels, incl. max. Editors 01-06 (low, medium, high, xhigh, max, Ultracode) started in ../ai-video-editors/editor-NN. Next: write the shared editor test in tests/ from SPEC.md while they build.

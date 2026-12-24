@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+# original photos, 1.3 GB; the repository has JPEG versions in photos/
+results/**/*.png
+# running copies for the homepage; the source is in rooms/
+homepage/rooms/
+homepage/data/
+homepage/logs/
