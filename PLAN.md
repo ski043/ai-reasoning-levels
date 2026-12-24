@@ -6,7 +6,7 @@
 1. **The hotel** (ocean theme): something beautiful to look at.
 2. **The video editor**: shows engineering and backend quality.
 
-Not in the video: the Christmas rooms. Release: no fixed date, the December 25 date is dropped.
+Christmas rooms: dropped on 24 Dec at 11:55, but at 20:15 Jan asked for Gemini's Christmas rooms too (46-49). Whether they go in the video is open. Release: no fixed date, the December 25 date is dropped.
 
 ## Where we are
 
@@ -69,6 +69,7 @@ Private GitHub repository: `ski043/ai-reasoning-levels` (Jan asked for it on 24 
 - 45 xhigh "Suite 45: The Bathysphere Observatory": 71/71, 28.5 min, $4.17, 60 fps, no skill or MCP server used (the "dynamic tool" is Cursor's own AwaitShell). Most detailed Gemini room: wood and brass cabin, round window, desk, shelves, door with wheel, six viewpoints. Red button: sonar ring, then a long whale-like leviathan with glowing spots. **Film it from the "Abyssal Window" viewpoint**; from the start view it is small and easy to miss. Wall switch, red button and repeat press work (locked for about 11 s).
 - After photos: `tests/room-sheet.sh NN`, `tests/save-room.sh NN S`.
 - Homepage: Gemini column added 24 Dec (23 rooms).
+- **Gemini Christmas, launched 24 Dec 20:16** with the unchanged `prompts/christmas.md`: 46 low (thread 0e2bc570), 47 medium (16ed2e56), 48 high (41658a6a), 49 xhigh (8a9d6b9a). Finished Christmas rooms to compare with: Opus 22-25 (low-xhigh), Sonnet 28-31 (low-xhigh), GPT 34 low and 35 medium (not fully tested).
 
 ## Rules for every run
 
