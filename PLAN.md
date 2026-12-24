@@ -41,6 +41,7 @@ Private GitHub repository: `ski043/ai-reasoning-levels` (Jan asked for it on 24 
 - 01 Opus low, also named "Offcut": 89/89, 61 min, $14.20, no rule breaks, 60 fps, Node + TypeScript + SQLite + React + ffmpeg. S key splits only the selected clip (by design). Hands-on script `S/pw/ed01.mjs`, `ed01b.mjs`.
 - 02 Opus medium "Offcut": 89/89, 52 min, $14.23, no rule breaks, 60 fps, TypeScript + React + Node + SQLite + ffmpeg + Skia.
 - 03 Opus high, AGAIN "Offcut": 89/89, 68 min, $18.55, no rule breaks, 60 fps, Node + TypeScript + SQLite + React + WebGL/WebCodecs + ffmpeg. Import on the empty timeline adds clips by itself. (Test had one unfair check: extra field "look" clashed with its own feature; renamed to "testNote", all three repeated: 89/89.) Hands-on: `S/pw/hands.mjs` + `cmp.sh`.
+- 04 Opus xhigh "Kerf": 89/89, 144 min, $39.38, no rule breaks, 60 fps, Node + TypeScript + SQLite + React + ffmpeg, local speech model. First one with automatic captions from speech: tested, about 6 s for a 10 s clip, all words right, also in the export. ROUND 2 idea: same speech clip (`S/ed/fx/talk.mp4`) in all six.
 
 ## Rules for every run
 

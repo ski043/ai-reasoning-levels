@@ -1,0 +1,35 @@
+{
+  "name": "kerf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "npm run build:kernel && npm run build:web",
+    "build:kernel": "asc kernel/pixels.ts -o build/pixels.wasm -O3 --enable simd --runtime minimal --noAssert",
+    "build:web": "vite build web",
+    "start": "node server/index.ts",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test --test-concurrency=4 'tests/*.test.ts'"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@napi-rs/canvas": "^1.2.1",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "assemblyscript": "^0.28.21",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
