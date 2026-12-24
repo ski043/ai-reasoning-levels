@@ -1,0 +1,4 @@
+.card { flex: none; margin: var(--s-2) var(--edge); padding: var(--s-2) var(--s-3); border-radius: var(--r-control); background: var(--raised); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.floating { position: fixed; top: calc(var(--h-topbar) + var(--s-2)); left: calc(var(--w-rail) + var(--s-2)); z-index: var(--z-splitter); width: 280px; margin: 0; box-shadow: var(--shadow-float); }
+.detail { font: var(--type-label); color: var(--ink-3); }
+.buttons { display: flex; gap: var(--s-1); padding-top: var(--s-2); }

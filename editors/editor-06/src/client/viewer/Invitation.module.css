@@ -1,0 +1,21 @@
+/* Stands on the bench itself; the empty picture behind it is hidden. */
+.invitation { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-1); padding: var(--s-3); text-align: center; pointer-events: none; }
+.invitation button { pointer-events: auto; }
+/* Something is held over the stage: now the frame it goes into matters. */
+[data-dropping] ~ .invitation { opacity: 0.2; }
+.title { font: var(--type-heading); color: var(--ink); }
+.text { font: var(--type-dialog); color: var(--ink-2); text-wrap: balance; }
+.buttons { display: flex; gap: var(--s-2); margin-top: var(--s-3); }
+
+.formats { display: flex; align-items: flex-end; gap: var(--s-05); margin-top: var(--s-6); }
+.format { display: flex; flex-direction: column; align-items: center; gap: var(--s-15); width: 56px; padding: var(--s-15) 0 var(--s-1); border-radius: var(--r-control); color: var(--ink-2); font: var(--type-number); }
+.box { display: grid; place-items: center; height: 36px; }
+.frame { border: 1px solid var(--ink-off); border-radius: 2px; }
+.format:hover { color: var(--ink); background: var(--raised); }
+.format:hover .frame { border-color: var(--ink-2); }
+.format[aria-pressed='true'] { color: var(--ink); }
+.format[aria-pressed='true'] .frame { border: 2px solid var(--ink); }
+
+.tight .formats { margin-top: var(--s-2); }
+.tight .buttons { margin-top: var(--s-2); }
+.tight .text { display: none; }

@@ -1,0 +1,38 @@
+{
+  "name": "rushes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A complete video editor that runs in the browser, with its server.",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:server": "node scripts/build.mjs --server",
+    "build:client": "node scripts/build.mjs --client",
+    "start": "node dist/server/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "lucide-react": "^1.96.0",
+    "onnxruntime-node": "^1.31.1",
+    "radix-ui": "^1.9.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

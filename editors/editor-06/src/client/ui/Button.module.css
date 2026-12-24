@@ -1,0 +1,45 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  border-radius: var(--r-control);
+  white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.button > * { pointer-events: none; }
+.label { overflow: hidden; text-overflow: ellipsis; }
+.wide { width: 100%; }
+
+.s { height: var(--h-s); padding: 0 8px; font: var(--type-label); font-weight: 550; gap: 5px; }
+.m { height: var(--h-m); padding: 0 10px; font: var(--type-body); font-weight: 550; }
+.l { height: var(--h-l); padding: 0 14px; font: var(--type-dialog); font-weight: 550; gap: 8px; }
+
+.primary { background: var(--signal); color: var(--on-signal); font-weight: 650; }
+.primary:hover { background: var(--signal-hover); }
+.primary:active { background: var(--signal-press); }
+
+.secondary { background: var(--control); color: var(--ink); }
+.secondary:hover, .secondary[aria-expanded='true'] { background: var(--control-hover); }
+.secondary:active { background: var(--control-press); }
+
+.quiet { color: var(--ink-2); }
+.quiet:hover, .quiet[aria-expanded='true'] { background: var(--control); color: var(--ink); }
+.quiet:active { background: var(--control-hover); }
+
+.danger { background: var(--danger-fill); color: #fff; }
+.danger:hover { background: var(--danger-fill-hover); }
+.danger:active { background: var(--danger-fill); }
+
+/* The accent never touches its own focus ring. */
+.primary:focus-visible, .danger:focus-visible { outline-offset: 2px; }
+
+.button[aria-disabled='true']:not(.busy) { background: var(--control); color: var(--ink-off); }
+.quiet[aria-disabled='true']:not(.busy) { background: none; }
+
+/* Not seen, but still the name of the button for screen readers. */
+.busy > :not(.spinner) { opacity: 0; }
+.spinner { position: absolute; }
+.spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

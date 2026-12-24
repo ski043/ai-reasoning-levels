@@ -1,0 +1,43 @@
+.scrim { position: fixed; inset: 0; z-index: var(--z-dialog); background: var(--scrim); }
+.palette {
+  position: fixed;
+  left: 50%;
+  top: 12vh;
+  z-index: var(--z-dialog);
+  display: flex;
+  flex-direction: column;
+  width: min(640px, calc(100vw - 48px));
+  max-height: min(520px, 76vh);
+  transform: translateX(-50%);
+  border-radius: var(--r-float);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--line-strong), var(--shadow-dialog);
+}
+.palette:focus-visible { outline: none; }
+.palette[data-state='open'] { animation: rise var(--t-fast) var(--ease); }
+@keyframes rise { from { opacity: 0; transform: translate(-50%, 6px); } }
+
+.head { display: flex; align-items: center; gap: var(--s-3); flex: none; height: 48px; padding: 0 var(--s-4); border-bottom: 1px solid var(--line); color: var(--ink-3); }
+.head input { flex: 1; min-width: 0; height: 100%; font: 450 15px/20px var(--font-ui); color: var(--ink); }
+.head input:focus { outline: none; }
+.head input::placeholder { color: var(--ink-3); }
+
+.list { min-height: 0; padding: var(--s-15); overflow-y: auto; }
+.group { padding: var(--s-2) var(--s-2) var(--s-1); font: var(--type-label-strong); color: var(--ink-3); }
+.line { display: flex; align-items: center; gap: var(--s-2); height: 30px; padding: 0 var(--s-2); border-radius: var(--r-control); cursor: default; }
+.active { background: var(--control-hover); }
+.icon { display: grid; place-items: center; flex: none; width: 20px; color: var(--ink-2); }
+.active .icon { color: var(--ink); }
+.label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.label b { font-weight: 650; color: var(--ink); }
+.label:has(b) { color: var(--ink-2); }
+.active .label:has(b) { color: var(--ink); }
+.detail { flex: none; font: var(--type-label); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.active .detail { color: var(--ink-2); }
+.check { flex: none; color: var(--ink); }
+.keys { display: flex; justify-content: flex-end; flex: none; min-width: 56px; color: var(--ink-3); text-align: right; }
+.active .keys { color: var(--ink-2); }
+.line.off .label, .line.off .label b, .off .icon, .off .keys { color: var(--ink-off); }
+.line.off .label:has(b) { color: var(--ink-off); }
+.none { padding: var(--s-6) var(--s-4); color: var(--ink-2); text-align: center; }
+.spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

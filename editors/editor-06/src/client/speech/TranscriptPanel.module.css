@@ -1,0 +1,16 @@
+.body { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.view { flex: 1; min-height: 0; overflow-y: auto; }
+.start { display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-6) var(--edge) var(--s-4); }
+.lead { font: var(--type-dialog); font-weight: 600; color: var(--ink); }
+.explain { margin-top: calc(-1 * var(--s-3)); color: var(--ink-2); text-wrap: pretty; }
+.unheard { display: flex; align-items: center; gap: var(--s-2); flex: none; margin: 0 var(--edge) var(--s-2); padding: var(--s-15) var(--s-15) var(--s-15) var(--s-3); border-radius: var(--r-control); background: var(--raised); color: var(--ink-2); }
+.unheard span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+.text { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.find { display: flex; align-items: center; gap: 2px; flex: none; padding: 0 var(--edge) var(--s-2); }
+.find > :first-child { flex: 1; min-width: 0; }
+.hits { padding: 0 var(--s-1) 0 var(--s-2); font: var(--type-label); font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+.tools { display: flex; flex-wrap: wrap; gap: var(--s-1); flex: none; padding: 0 var(--edge) var(--s-2); border-bottom: 1px solid var(--line); }
+.flow { flex: 1; min-height: 0; }
+.foot { display: flex; align-items: center; gap: var(--s-1); flex: none; height: 32px; padding: 0 var(--s-1) 0 var(--edge); border-top: 1px solid var(--line); }
+.count { flex: 1; font: var(--type-label); color: var(--ink-3); }

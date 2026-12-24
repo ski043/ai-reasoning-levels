@@ -1,0 +1,20 @@
+/* A line of its own above everything, so it hides nothing: the editor and the list of projects move down, windows leave this much room. */
+.banner {
+  position: relative;
+  z-index: calc(var(--z-dialog) + 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  flex: none;
+  height: var(--h-notice);
+  padding: 0 var(--s-1) 0 var(--s-3);
+  background: var(--raised);
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--ink-2);
+  pointer-events: auto;
+}
+:root:has(.banner) { --h-notice: var(--h-m); }
+.banner p { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.banner strong { color: var(--ink); font-weight: 600; }
+.icon { flex: none; color: var(--warn); }

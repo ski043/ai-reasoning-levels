@@ -1,0 +1,38 @@
+.viewport {
+  position: fixed;
+  right: var(--s-4);
+  /* Something else may stand in this corner, such as the list of uploads. */
+  bottom: calc(var(--s-4) + var(--toast-lift, 0px));
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  pointer-events: none;
+}
+/* A dialog in front switches the mouse off for everything else. */
+.viewport > * { pointer-events: auto; }
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  padding: 8px 8px 8px 12px;
+  border-radius: var(--r-float);
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px var(--line-strong), var(--shadow-float);
+}
+.toast[data-state='open'] { animation: arrive 160ms var(--ease); }
+.toast[data-state='closed'] { animation: leave 100ms ease-out forwards; }
+@keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
+@keyframes leave { to { opacity: 0; } }
+.icon { margin-top: 4px; color: var(--ink-2); }
+.success .icon { color: var(--ok); }
+.warning .icon { color: var(--warn); }
+.error .icon { color: var(--danger); }
+.words { flex: 1; min-width: 0; padding: 4px 0; }
+.title { font: var(--type-strong); overflow-wrap: anywhere; }
+.detail { margin-top: 1px; color: var(--ink-2); overflow-wrap: anywhere; }
+.progress { margin-top: 8px; }
+.action { flex: none; }
+.close { margin-left: -4px; }

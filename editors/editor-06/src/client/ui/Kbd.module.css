@@ -1,0 +1,14 @@
+.plain { font: var(--type-label); color: var(--ink-3); letter-spacing: 0.04em; white-space: nowrap; }
+.group { display: inline-flex; gap: 3px; }
+.key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--r-item);
+  background: var(--control);
+  border-bottom: 1px solid var(--bench);
+  font: var(--type-label);
+  color: var(--ink);
+}

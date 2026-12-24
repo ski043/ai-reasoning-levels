@@ -1,0 +1,13 @@
+.row { position: relative; display: flex; align-items: stretch; height: 100%; padding: 0 var(--s-1) 0 var(--edge); border-bottom: 1px solid var(--line); }
+.row:hover { background: var(--raised); }
+.selected { background: var(--raised); }
+.active::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--signal); }
+.times { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; flex: none; margin-left: calc(-1 * var(--s-15)); }
+.from { display: flex; align-items: center; color: var(--ink-3); }
+.text { flex: 1; min-width: 0; height: 40px; padding: 3px var(--s-15); border: 0; border-radius: var(--r-control); background: none; color: var(--ink); font: var(--type-body); line-height: 17px; resize: none; overflow-y: auto; }
+.text:hover { background: var(--well); }
+.text:focus { background: var(--well); outline: 1px solid var(--signal); outline-offset: 0; }
+.end { display: flex; flex-direction: column; align-items: center; flex: none; width: 24px; }
+.remove { opacity: 0; }
+.row:hover .remove, .remove:focus-visible { opacity: 1; }
+.warn { display: grid; place-items: center; height: 16px; color: var(--warn); }

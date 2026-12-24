@@ -1,0 +1,15 @@
+.tile { position: relative; min-width: 0; }
+.picture { display: grid; place-items: center; border-radius: var(--r-control); background: var(--well); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-2); }
+.words { display: flex; flex-direction: column; min-width: 0; }
+.name, .state { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--type-label); }
+.name { color: var(--ink-2); }
+.state { color: var(--ink-3); }
+
+.buttons { position: absolute; display: flex; gap: 2px; }
+
+.grid .picture { aspect-ratio: 16 / 9; }
+.grid .words { padding: 3px 2px 0; }
+.grid .buttons { top: 4px; right: 4px; }
+.list { display: flex; align-items: center; gap: var(--s-2); height: 40px; padding: 0 36px 0 4px; }
+.list .picture { flex: none; width: 57px; height: 32px; }
+.list .buttons { top: 8px; right: 8px; }

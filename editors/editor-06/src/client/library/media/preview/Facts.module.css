@@ -1,0 +1,4 @@
+.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--s-2) var(--s-5); margin: 0; padding: var(--s-4) var(--s-6); }
+.fact { display: flex; gap: var(--s-2); min-width: 0; }
+.fact dt { flex: none; width: 76px; color: var(--ink-3); }
+.fact dd { min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }

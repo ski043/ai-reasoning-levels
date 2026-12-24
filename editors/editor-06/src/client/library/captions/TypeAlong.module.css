@@ -1,0 +1,12 @@
+.along { display: flex; flex-direction: column; gap: var(--s-2); padding: 0 var(--edge) var(--s-4); }
+.written { display: flex; flex-direction: column; justify-content: flex-end; min-height: 120px; margin: 0; padding: 0; list-style: none; }
+.written li { display: flex; gap: var(--s-2); padding: 2px 0; color: var(--ink-3); }
+.written li:last-child { color: var(--ink-2); }
+.written span { flex: none; width: 52px; font: var(--type-number); }
+.written p { min-width: 0; white-space: pre-wrap; }
+.buttons { display: flex; align-items: center; gap: var(--s-1); }
+.space { flex: 1; }
+.keys { display: flex; flex-direction: column; gap: 2px; margin: var(--s-2) 0 0; font: var(--type-label); color: var(--ink-3); }
+.keys div { display: flex; gap: var(--s-2); }
+.keys dt { width: 72px; color: var(--ink-2); }
+.keys dd { margin: 0; }

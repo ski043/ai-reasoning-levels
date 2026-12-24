@@ -1,0 +1,45 @@
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 var(--edge) 0 var(--gutter);
+}
+.top { align-items: flex-start; }
+.top .labelCell { height: 28px; }
+
+.labelCell { display: flex; align-items: center; flex: none; width: var(--w-label); margin-right: var(--s-2); }
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--type-label);
+  color: var(--ink-2);
+  transition: color var(--t-fast) var(--ease);
+}
+.changed { color: var(--ink); }
+.scrub { flex: 1; line-height: 28px; cursor: ew-resize; touch-action: pan-y; }
+.scrub:hover { color: var(--ink); }
+.off .label { color: var(--ink-off); cursor: default; }
+
+/* The dot sits in the gutter; its hit area reaches to the edge of the panel. */
+.dot { position: absolute; left: 0; top: 0; width: var(--gutter); height: 28px; display: grid; place-items: center; }
+.dot::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-2);
+  transition: transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+.dot:hover::before { background: var(--ink); transform: scale(1.7); }
+.dot:focus-visible { outline-offset: -3px; }
+
+.control { display: flex; align-items: center; gap: var(--s-15); flex: 1; min-width: 0; min-height: 28px; }
+.key { flex: none; width: 24px; margin-left: 2px; margin-right: -4px; }
+.steps { width: 52px; margin-right: -7px; }
+
+.field { display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; }
+.fieldLabel { font: var(--type-label); color: var(--ink-2); }
+.note { font: var(--type-label); color: var(--ink-3); }
+.error { color: var(--danger); }

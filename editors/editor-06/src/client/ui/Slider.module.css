@@ -1,0 +1,48 @@
+/* The thumb is a fader needle: its centre line is the exact value. */
+.slider {
+  position: relative;
+  flex: 1;
+  min-width: 40px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 3px;
+  border-radius: var(--r-control);
+  touch-action: pan-y;
+}
+.track { position: relative; height: 100%; }
+.rail, .fill { position: absolute; top: 11px; height: 2px; border-radius: 1px; }
+.rail { left: -3px; right: -3px; background: var(--line-strong); }
+.fill { background: var(--ink-2); }
+.zero { position: absolute; top: 8px; width: 1px; height: 8px; margin-left: -0.5px; background: var(--ink-off); }
+.thumb {
+  position: absolute;
+  top: 5px;
+  width: 5px;
+  height: 14px;
+  margin-left: -2.5px;
+  border-radius: 2px;
+  background: var(--ink);
+  /* A gap in the colour of the panel separates the needle from the bar. */
+  box-shadow: 0 0 0 1.5px var(--slider-ground, var(--panel));
+}
+.slider:not([aria-disabled]):hover .rail { background: var(--ink-off); }
+.slider:not([aria-disabled]):hover .fill { background: var(--ink); }
+.slider[aria-disabled] .thumb { background: var(--ink-off); }
+.slider[aria-disabled] .fill { background: var(--ink-off); }
+.slider[aria-disabled] .rail { background: var(--line); }
+
+.bubble {
+  position: absolute;
+  bottom: 19px;
+  left: 50%;
+  z-index: 1;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  border-radius: var(--r-item);
+  background: var(--ink);
+  color: var(--bench);
+  font: var(--type-number);
+  font-weight: 550;
+  white-space: nowrap;
+  pointer-events: none;
+}

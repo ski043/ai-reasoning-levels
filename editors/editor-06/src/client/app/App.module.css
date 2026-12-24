@@ -1,0 +1,10 @@
+.app { display: flex; flex-direction: column; height: 100%; }
+.stage { position: relative; flex: 1; min-height: 0; }
+.editor { position: relative; height: 100%; }
+.editor[data-covered] { visibility: hidden; }
+.side { display: flex; flex-direction: column; height: 100%; }
+.grow { flex: 1; min-height: 0; }
+
+/* Only when it takes long enough to wonder. */
+.loading { position: absolute; top: calc(var(--h-topbar) - 1px); left: 0; right: 0; height: 2px; border-radius: 0; background: none; animation: late 0.01s 0.5s both; }
+@keyframes late { from { opacity: 0; } to { opacity: 1; } }

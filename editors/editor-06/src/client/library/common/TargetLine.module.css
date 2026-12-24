@@ -1,0 +1,6 @@
+.line { display: flex; align-items: center; gap: var(--s-2); min-height: var(--s-8); }
+.words { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.title, .detail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--type-label); }
+.title { color: var(--ink); }
+.detail { color: var(--ink-3); }
+.actions { display: flex; align-items: center; flex: none; gap: 2px; }

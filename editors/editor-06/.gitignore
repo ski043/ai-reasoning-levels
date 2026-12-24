@@ -1,0 +1,9 @@
+node_modules/
+/dist/
+/data/
+/.tmp/
+test/.fixtures/
+test/.out/
+*.log
+.DS_Store
+.rushes-dev/

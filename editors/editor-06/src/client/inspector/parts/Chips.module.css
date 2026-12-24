@@ -1,0 +1,5 @@
+.chips { display: grid; gap: var(--s-1); padding: var(--s-1) var(--edge) var(--s-1) var(--gutter); }
+.chip { height: var(--h-s); text-align: center; min-width: 0; padding: 0 var(--s-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: var(--r-control); background: var(--control); color: var(--ink-2); font: var(--type-label); }
+.chip:hover { background: var(--control-hover); color: var(--ink); }
+.chip:active { background: var(--control-press); }
+.on, .on:hover { background: var(--ink); color: var(--bench); font: var(--type-label-strong); }

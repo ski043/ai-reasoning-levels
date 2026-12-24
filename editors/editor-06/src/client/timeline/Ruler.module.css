@@ -1,0 +1,21 @@
+.scale { position: absolute; top: 0; font-family: var(--font-mono); pointer-events: none; }
+
+.range { position: absolute; top: 0; height: 100%; }
+.bar { position: absolute; inset: 0 0 auto; height: 7px; background: var(--ink-2); cursor: grab; }
+.in, .out { position: absolute; top: 0; width: 7px; height: 17px; background: var(--ink); cursor: ew-resize; }
+.in { left: 0; border-radius: 0 0 3px 0; }
+.out { right: 0; border-radius: 0 0 0 3px; }
+/* Easier to catch than they look. The handles reach outwards, so both can be taken when they are close together. */
+.bar::before { content: ''; position: absolute; inset: 0 0 -5px; }
+.in::before { content: ''; position: absolute; inset: 0 -2px -4px -8px; }
+.out::before { content: ''; position: absolute; inset: 0 -8px -4px -2px; }
+
+.marker { position: absolute; top: 23px; height: 14px; display: flex; align-items: center; gap: var(--s-1); margin-left: -4px; outline: none; cursor: default; font: var(--type-label); line-height: 14px; color: var(--ink-2); }
+.flag { flex: none; width: 9px; height: 11px; background: var(--mark); clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%); }
+/* A chapter is a stretch of the video, so its sign is a pennant that points along. */
+.chapter > .flag { margin-left: 4px; width: 9px; height: 12px; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.markerName { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.marker:hover, .marker.chosen { color: var(--ink); }
+.chosen > .flag { background: var(--ink); }
+.marker:focus-visible { border-radius: 2px; box-shadow: 0 0 0 2px var(--signal); }
+.rename { width: 160px; margin-top: -5px; z-index: 4; }

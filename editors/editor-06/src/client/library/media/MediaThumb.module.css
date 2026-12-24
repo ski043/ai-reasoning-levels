@@ -1,0 +1,24 @@
+.thumb { position: absolute; inset: 0; display: grid; place-items: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.icon { color: var(--ink-3); }
+.frame { position: absolute; inset: 0; width: 100%; height: 100%; background: var(--well); visibility: hidden; }
+.thumb[data-skims][data-drawn] .frame { visibility: visible; }
+
+.line { position: absolute; top: 0; bottom: 0; width: 1px; margin-left: -0.5px; background: var(--signal); visibility: hidden; pointer-events: none; }
+.time { position: absolute; left: 4px; bottom: 13px; z-index: 1; padding: 0 4px; border-radius: 2px; background: var(--on-picture); color: var(--ink); font: 450 10px/14px var(--font-mono); visibility: hidden; pointer-events: none; }
+.thumb[data-skims] .line, .thumb[data-skims] .time { visibility: visible; }
+.small .time { left: 1px; bottom: 1px; padding: 0 2px; font-size: 9px; line-height: 12px; }
+
+/* Above the area of the tile that takes clicks. */
+.part { position: absolute; left: 6px; right: 6px; bottom: 0; z-index: 2; height: 20px; visibility: hidden; pointer-events: none; }
+.thumb[data-skims] .part, .part:hover, .part.set, .part:active { visibility: visible; }
+.small .part { left: 0; right: 0; }
+.small .part:not(.set) { display: none; }
+.range { position: absolute; bottom: 0; height: 3px; background: var(--ink-2); }
+.set .range { background: var(--signal); }
+.handle { position: absolute; bottom: 0; width: 12px; height: 14px; margin-left: -6px; cursor: ew-resize; pointer-events: auto; touch-action: none; }
+.handle::before { content: ''; position: absolute; bottom: 0; left: 4px; width: 4px; height: 10px; border-radius: 1px; background: var(--ink-2); }
+.handle:hover::before, .set .handle::before { background: var(--ink); }
+.set .handle:hover::before { background: var(--signal); }
+.in::before { left: 5px; }
+.out::before { left: 3px; }

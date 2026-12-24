@@ -1,0 +1,11 @@
+.wrap { display: block; }
+.diamond.off { color: var(--ink-3); }
+.diamond.off:hover { color: var(--ink); }
+.diamond.on { color: var(--ink); }
+.diamond.here { color: var(--signal); }
+.diamond.here svg { fill: currentColor; }
+.nav { display: inline-flex; align-items: center; color: var(--ink-3); }
+.nav > button { width: 20px; }
+.steps { display: grid; grid-template-columns: 15px 22px 15px; justify-items: center; }
+.steps > button:not(.diamond) { width: 15px; }
+.steps .diamond { width: 22px; }

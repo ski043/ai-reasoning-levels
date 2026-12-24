@@ -1,0 +1,20 @@
+.wrap { padding: var(--s-2) var(--edge) var(--s-1) var(--gutter); }
+.box { position: relative; height: 176px; background: var(--well); box-shadow: inset 0 0 0 1px var(--line); border-radius: var(--r-item); cursor: crosshair; touch-action: none; }
+.box, .other { --of: var(--ink); }
+/* The colours of light, as on the wheels. */
+.box[data-channel='r'], .other[data-channel='r'] { --of: #e0675f; }
+.box[data-channel='g'], .other[data-channel='g'] { --of: #67b466; }
+.box[data-channel='b'], .other[data-channel='b'] { --of: #6b86e6; }
+.lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; }
+.lines path { fill: none; vector-effect: non-scaling-stroke; }
+.grid { stroke: var(--line); }
+.curve { stroke: var(--of); stroke-width: 1.5; }
+.other { stroke: var(--of); opacity: 0.45; }
+.mixed { stroke-dasharray: 3 4; }
+.point { position: absolute; width: 22px; height: 22px; margin: -11px; cursor: grab; outline: none; }
+.point::before { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: var(--panel); border: 2px solid var(--of); }
+.point:hover::before { inset: 5px; }
+.chosen::before { background: var(--of); }
+.ring::before { outline: 2px solid var(--signal); outline-offset: 1px; }
+.says { display: flex; justify-content: space-between; margin-top: var(--s-1); font: var(--type-label); color: var(--ink-3); }
+.value { font: var(--type-number); color: var(--ink-2); }

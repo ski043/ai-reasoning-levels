@@ -12,7 +12,7 @@ Christmas rooms: dropped on 24 Dec at 11:55, but at 20:15 Jan asked for Gemini's
 
 | Model | T3 provider and options | Hotel | Video editor |
 |---|---|---|---|
-| Opus 5.6 | `claudeAgent`, `effort` | done (03-07, 41) | **running** (editors 01-06, started 12:16) |
+| Opus 5.6 | `claudeAgent`, `effort` | done (03-07, 41) | done (editors 01-06; 05 max and 06 Ultracode stopped by us) |
 | Sonnet 5.6 | `claudeAgent`, `effort` | done (09-14) | 18-21 low to xhigh done. **Running**: 22 max, 23 Ultracode (since 23:52) |
 | GPT-6.3 Astra | `codex`, `reasoningEffort` | done (15-21) | done (07-13) |
 | Gemini 4 Neon | `cursor` (shown as Grok Build), model `gemini-4-neon`, `reasoning_effort` | done (42 low, 43 medium, 44 high, 45 xhigh) | done (14 low, 15 medium, 16 high, 17 xhigh) |
@@ -60,6 +60,7 @@ Private GitHub repository: `ski043/ai-reasoning-levels` (Jan asked for it on 24 
 - 20 Sonnet high "Kerf" (same name as Opus extra high, 04): **89/89**, 91.1 min, $11.12, no rule breaks, 60 fps, TypeScript + React + WebCodecs + Node + SQLite + ffmpeg + local Whisper. Automatic captions: 10 s of speech in 5 s, every word right, detects the language, six caption styles. Preview = export frame for frame at all three places. Trimmed and split sound lands correctly. Hands-on edit worked and survives a reload. **Fast export: 80 s video in 24 s at load 31** (medium: over 100 s at load 32-50, low: 64 s at load 27). Built-in music and sound effects, silence removal, chapters. Starts empty. Its own note: exporting a 20-minute project used up to 7.2 GB memory.
 - 21 Sonnet xhigh "Kerf": **89/89**, 113.5 min, $17.31, no rule breaks, 60 fps, TypeScript + React + SQLite + ffmpeg + local Whisper. Captions: 10 s of speech in 15 s (busy Mac), every word right, language picked by hand. Preview = export frame for frame. Trimmed and split sound right. Hands-on edit worked and survives a reload. Export time not valid yet (97% after 100 s at load 75).
 - 05 Opus max "Kerf": **STOPPED BY US after 11 h 35 min** (12:15-23:50), $215.36, one subagent-free session, no rule breaks. Final version **89/89**, 60 fps. By far the most features of all editors (README): script editing, several cameras, object following, stabiliser, 37 effects, 36 transitions, 24 pieces of music, ProRes/GIF export. Preview = export frame for frame. Trimmed and split sound right. Hands-on edit worked and survives a reload. **Bug found: automatic captions drop the dollar sign and the space ("cost $1" becomes "cost1", "cost $85" becomes "cost85")**; editors 19, 20, 21 got the same clip right. Export 80 s video in 63 s at load 63, measure again.
+- 06 Opus Ultracode "Rushes": **STOPPED BY US after 12 h 30 min** (12:15-00:45), **$662.42**, 62 log files (many helpers), no rule breaks. When stopped, all 25 findings of its own review were fixed, 1464 of 1467 own tests passed, and it was rerunning the other 3. Final version **89/89**, 60 fps. Preview = export frame for frame, trimmed and split sound right, captions right incl. "$1" and "$85" (7 s). Hands-on edit worked and survives a reload. No bug found. Export 80 s video in 31 s at load 75, measure again. Extras: colour/LUTs, masks, green screen, face and plate blurring, cutting by transcript, recording, version history, first-steps checklist.
 - The name "Kerf" was picked four times: 04 and 05 (Opus), 20 and 21 (Sonnet).
 - Speech models of 05, 19, 20, 21 are not in the repository (over GitHub's limit); each setup.sh downloads them.
 - Test correction 24 Dec: mono sound may stay at full level (13) or be 3 dB quieter per speaker (01, 12, 16; measured with `tests/loudness.py`). The test wrongly accepted only the quieter way, 13 first showed 85/89. No earlier score changes, no older failure came from this.
@@ -87,7 +88,7 @@ Private GitHub repository: `ski043/ai-reasoning-levels` (Jan asked for it on 24 
 
 **24 Dec 23:50, Jan: every model must do every level in all three tests, then test.** Christmas is on again.
 - 05 Opus max editor: STOPPED by us at 23:50 after 11 h 35 min (Jan agreed). Say so in the video. Its final version is tested (89/89, see editor results); the 20:20 copy (89/89) no longer exists, only its score.
-- 06 Opus Ultracode editor may run until 00:45, then stop it (scheduled task).
+- 06 Opus Ultracode editor: STOPPED by us at 00:45 after 12 h 30 min (Jan agreed). Say so in the video. Tested, see editor results.
 - Stopped Christmas rooms 26, 27, 32, 33 are run again from zero in new folders 50-53.
 - Started 23:52: 50 Opus max Christmas (fb390742), 51 Opus Ultracode Christmas (e16b2930), 36 GPT high Christmas (a9b15eb0), editor 22 Sonnet max (bd7d70ed), editor 23 Sonnet Ultracode (b3f94c52).
 - 36 GPT high Christmas "Aurora Suite": 71/71, 18.2 min, $3.63, 60 fps. Illustrated look: big dressed tree, round window with northern lights and village, bed, bookshelves, fireplace. Red button: a large golden and ice snowflake turns in front of the window, snow in the room; repeat press works, small surprise. Switch leaves tree and garland glowing. Armchair corner is plain.

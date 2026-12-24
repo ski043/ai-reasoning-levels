@@ -1,0 +1,29 @@
+.button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: var(--r-control);
+  color: var(--ink-2);
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.button > * { pointer-events: none; }
+.s { width: 24px; height: 24px; }
+.m { width: 28px; height: 28px; }
+.l { width: 34px; height: 34px; }
+
+.button:hover, .button[aria-expanded='true'] { background: var(--control); color: var(--ink); }
+.button:active { background: var(--control-hover); }
+
+.solid { background: var(--control); color: var(--ink); }
+.solid:hover, .solid[aria-expanded='true'] { background: var(--control-hover); }
+.solid:active { background: var(--control-press); }
+
+.danger:hover { color: var(--danger); }
+
+.button[aria-pressed='true'] { background: var(--control); color: var(--signal); }
+.button[aria-pressed='true']:hover { background: var(--control-hover); }
+
+.button[aria-disabled='true'] { background: none; color: var(--ink-off); }
+.solid[aria-disabled='true'] { background: var(--control); }
+
+.filled svg { fill: currentColor; }

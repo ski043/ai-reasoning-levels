@@ -1,0 +1,4 @@
+.bar { position: fixed; top: calc(var(--h-notice, 0px) + var(--h-topbar) + var(--s-2)); left: calc(var(--w-rail) + var(--s-2)); z-index: var(--z-splitter); display: flex; align-items: center; gap: var(--s-2); padding: var(--s-1) var(--s-1) var(--s-1) var(--s-3); border-radius: var(--r-float); background: var(--raised); box-shadow: var(--shadow-float); }
+.what { display: flex; align-items: center; gap: var(--s-15); cursor: default; }
+.what i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); }
+.time { min-width: 32px; font: var(--type-number); color: var(--ink-2); }

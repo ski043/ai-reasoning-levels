@@ -1,0 +1,20 @@
+.viewer { display: flex; flex-direction: column; height: 100%; min-width: 0; background: var(--bench); user-select: none; }
+.top { display: flex; flex: 1; min-height: 0; }
+.stage { container-type: inline-size; position: relative; flex: 1; min-width: 0; overflow: hidden; }
+.empty [data-stage]:not([data-dropping]) canvas { visibility: hidden; }
+.top > .meter { flex: none; height: auto; margin: var(--s-2) var(--s-2) var(--s-2) 0; --well: var(--raised); }
+
+/* Only the picture. The controls lie over its lower edge and go away while nobody needs them. */
+.full { position: fixed; inset: 0; z-index: calc(var(--z-dialog) - 1); }
+.controls { position: absolute; left: 0; right: 0; bottom: 0; background: var(--bench); border-top: 1px solid var(--line); transition: opacity var(--t-fast) var(--ease); }
+.controls > * + * { border-top: 0; }
+.idle { cursor: none; }
+.idle [data-stage] { cursor: none !important; }
+.idle .controls { opacity: 0; pointer-events: none; }
+
+.seek { padding: 9px var(--s-3) 1px; cursor: pointer; touch-action: none; }
+.track { height: 4px; border-radius: 2px; background: var(--control); overflow: hidden; }
+.fill { height: 100%; background: var(--ink); transform-origin: left; }
+.seek:hover .fill { background: var(--signal); }
+.seek:focus-visible { outline: none; }
+.seek:focus-visible .track { outline: 1px solid var(--signal); outline-offset: 2px; }

@@ -1,0 +1,8 @@
+.angle { display: inline-flex; align-items: center; gap: 6px; }
+.dial { display: grid; place-items: center; width: 28px; height: 28px; margin: -2px; cursor: grab; touch-action: none; border-radius: 50%; }
+.face { position: relative; width: 22px; height: 22px; border-radius: 50%; background: var(--control); transition: background-color var(--t-fast) var(--ease); }
+.dial:hover .face { background: var(--control-hover); }
+.hand { position: absolute; inset: 0; }
+.hand::before { content: ''; position: absolute; left: 10px; top: 2px; width: 2px; height: 9px; border-radius: 1px; background: var(--ink); }
+.off .dial { cursor: default; }
+.off .hand::before { background: var(--ink-off); }

@@ -1,0 +1,16 @@
+.picker { display: flex; flex-direction: column; gap: var(--s-2); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-1); }
+.option { display: flex; align-items: center; gap: var(--s-2); min-width: 0; height: 44px; padding: 0 var(--s-2); border-radius: var(--r-control); background: var(--raised); }
+.option:hover { background: var(--control); }
+.option[data-state='checked'] { background: var(--control); box-shadow: inset 0 0 0 2px var(--ink); }
+.box { display: grid; place-items: center; flex: none; width: 30px; height: 30px; }
+.shape { border: 1.5px solid var(--ink-2); border-radius: 2px; }
+.option[data-state='checked'] .shape { border-color: var(--ink); }
+.dashed { border-style: dashed; }
+.words { display: flex; flex-direction: column; min-width: 0; }
+.label, .hint { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.label { font: var(--type-body); font-weight: 550; }
+.hint { font: var(--type-label); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.option:hover .hint, .option[data-state='checked'] .hint { color: var(--ink-2); }
+.custom { display: flex; align-items: center; gap: var(--s-2); }
+.note { font: var(--type-label); color: var(--ink-3); }

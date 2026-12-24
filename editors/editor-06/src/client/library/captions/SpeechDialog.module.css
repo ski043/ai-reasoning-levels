@@ -1,0 +1,8 @@
+.choices { display: flex; flex-direction: column; gap: var(--s-4); }
+.length { display: flex; flex-direction: column; gap: var(--s-2); }
+.rows { margin: 0 calc(-1 * var(--edge)) 0 calc(-1 * var(--gutter)); }
+.state { color: var(--ink-2); }
+.sample { margin: 0; padding: var(--s-2) var(--s-3); border-radius: var(--r-control); background: var(--well); list-style: none; }
+.sample li { display: flex; gap: var(--s-2); padding: 1px 0; }
+.sample span { flex: none; width: 52px; font: var(--type-number); color: var(--ink-3); }
+.sample p { min-width: 0; white-space: pre-wrap; }

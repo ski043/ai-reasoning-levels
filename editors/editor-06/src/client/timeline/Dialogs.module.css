@@ -1,0 +1,10 @@
+.wait { display: grid; place-items: center; height: 240px; }
+/* Rows of the inspector leave room for dots at their left. A dialog has none. */
+.silence, .speed { --gutter: 0px; --edge: 0px; }
+.silence { display: flex; flex-direction: column; gap: var(--s-3); }
+.pauses { display: block; width: 100%; height: 96px; background: var(--well); border-radius: var(--r-control); }
+.result { margin: 0; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.result strong { font-weight: 600; color: var(--ink); }
+.speed { display: flex; flex-direction: column; gap: var(--s-3); }
+.replace { display: flex; flex-direction: column; gap: var(--s-3); }
+.files { height: 320px; overflow: auto; }

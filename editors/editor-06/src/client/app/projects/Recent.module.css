@@ -1,0 +1,8 @@
+.recent { display: flex; flex-direction: column; align-items: center; gap: var(--s-1); margin-top: var(--s-5); }
+.recent a, .recent button { pointer-events: auto; }
+.text { margin-bottom: var(--s-1); color: var(--ink-3); }
+.list { display: flex; justify-content: center; gap: var(--s-3); }
+.entry { display: flex; flex-direction: column; gap: var(--s-1); width: 144px; border-radius: var(--r-control); color: var(--ink-2); text-decoration: none; }
+.entry:hover { color: var(--ink); }
+.entry:focus-visible { outline-offset: 2px; }
+.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

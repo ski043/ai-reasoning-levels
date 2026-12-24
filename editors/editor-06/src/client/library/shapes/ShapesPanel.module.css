@@ -1,0 +1,12 @@
+.layer { display: flex; align-items: center; gap: var(--s-3); margin: 0 calc(-1 * var(--s-1)); padding: var(--s-1); border-radius: var(--r-control); text-align: left; cursor: default; }
+.layer:hover { background: var(--raised); }
+.picture { position: relative; flex: none; width: 96px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-control); background: var(--well); }
+.words { display: flex; flex-direction: column; gap: var(--s-05); min-width: 0; }
+.name { font: var(--type-body); color: var(--ink); }
+.detail { font: var(--type-label); color: var(--ink-3); text-wrap: balance; }
+
+.group { padding: 0 var(--edge); }
+.group + .group { margin-top: var(--s-3); }
+.title { position: sticky; top: 0; z-index: var(--z-sticky); margin: 0 calc(-1 * var(--edge)); padding: var(--s-15) var(--edge); background: var(--panel); font: var(--type-label-strong); color: var(--ink-2); }
+.sticker { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--r-control); font: 22px/1 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; cursor: default; content-visibility: auto; }
+.sticker:hover { background: var(--control); }

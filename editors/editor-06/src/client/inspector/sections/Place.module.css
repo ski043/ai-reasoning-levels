@@ -1,0 +1,2 @@
+.align { display: flex; flex: 1; justify-content: space-between; margin: 0 -5px; }
+.align > :nth-child(4) { margin-left: var(--s-1); }

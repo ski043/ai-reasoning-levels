@@ -1,0 +1,6 @@
+.box { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding-bottom: var(--s-4); }
+.section { padding: 0 var(--edge); }
+.section + .section { margin-top: var(--s-3); }
+.head { position: sticky; top: 0; z-index: var(--z-sticky); display: flex; align-items: center; justify-content: space-between; min-height: 24px; margin: 0 calc(-1 * var(--edge)) 4px; padding: 0 var(--edge); background: var(--panel); }
+.title { font: var(--type-label-strong); color: var(--ink-2); }
+.plain { display: flex; flex-direction: column; }

@@ -1,0 +1,6 @@
+.quiet { font: var(--type-label); color: var(--ink-3); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--s-15); padding: var(--s-1) var(--edge) var(--s-05) var(--gutter); }
+.block { padding: var(--s-1) var(--edge) var(--s-1) var(--gutter); }
+.note, .warn { padding: var(--s-05) var(--edge) var(--s-1) var(--gutter); font: var(--type-label); color: var(--ink-3); text-wrap: pretty; }
+.warn { color: var(--warn); }
+.block:first-child, .note:first-child, .actions[data-top] { padding-top: var(--s-2); }

@@ -1,0 +1,6 @@
+.title { min-height: var(--h-m); font: var(--type-dialog); font-weight: 600; }
+.line { display: flex; align-items: center; gap: var(--s-3); min-height: 44px; padding: var(--s-15) 0; border-top: 1px solid var(--line); }
+.icon { flex: none; color: var(--ink-3); }
+.words { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.facts { font: var(--type-label); color: var(--ink-3); }

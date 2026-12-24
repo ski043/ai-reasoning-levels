@@ -1,0 +1,3 @@
+.row { display: flex; align-items: center; --w-label: 76px; }
+.row > [role='group'] { flex: 1; min-width: 0; padding-right: var(--s-1); padding-left: var(--gutter); }
+.name { flex: 1; padding-left: var(--gutter); font: var(--type-label); color: var(--ink-2); }

@@ -1,0 +1,7 @@
+.panel { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); flex: none; height: var(--h-panel-head); padding: 0 var(--s-2) 0 var(--edge); }
+.title { font: var(--type-strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.actions { display: flex; align-items: center; flex: none; gap: 2px; }
+.bar { display: flex; flex-direction: column; gap: var(--s-2); flex: none; padding: 0 var(--edge) var(--s-2); }
+.body { flex: 1; min-height: 0; }
+.scroll { overflow-y: auto; }

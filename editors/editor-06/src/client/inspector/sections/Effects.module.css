@@ -1,0 +1,25 @@
+.part { display: flex; flex-direction: column; }
+.bar { display: flex; align-items: center; gap: var(--s-1); padding: var(--s-2) var(--s-2) var(--s-2) var(--gutter); }
+.add { flex: 1; min-width: 0; }
+.stack { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.effect { position: relative; border-bottom: 1px solid var(--line); }
+.dragged { background: var(--raised); opacity: 0.6; }
+.before::before, .after::after { content: ''; position: absolute; z-index: 1; left: 0; right: 0; height: 2px; background: var(--ink); }
+.before::before { top: -1px; }
+.after::after { bottom: -1px; }
+.head { display: flex; align-items: center; height: 32px; padding-right: var(--s-2); }
+/* Stands in the gutter, like the arrows of sections. */
+.grip { display: grid; place-items: center; flex: none; width: var(--gutter); height: 32px; color: var(--ink-3); cursor: grab; touch-action: none; }
+.grip:hover { color: var(--ink); }
+.grip:disabled { visibility: hidden; }
+.grip:focus-visible { outline-offset: -3px; }
+.name { display: flex; flex: 1; align-items: center; gap: var(--s-1); min-width: 0; height: 32px; font: var(--type-strong); color: var(--ink); text-align: left; }
+.name > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.name:disabled { cursor: default; }
+.name:focus-visible { outline-offset: -3px; border-radius: 6px; }
+.off .name { color: var(--ink-3); }
+.arrow { flex: none; color: var(--ink-3); transition: transform var(--t-fast) var(--ease); }
+.open { transform: rotate(90deg); }
+.name:hover .arrow { color: var(--ink); }
+.head > :last-child { margin-left: var(--s-1); }
+.params { display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px; }

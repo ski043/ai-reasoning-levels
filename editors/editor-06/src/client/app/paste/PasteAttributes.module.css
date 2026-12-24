@@ -1,0 +1,5 @@
+.kinds li { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: var(--h-l); border-top: 1px solid var(--line); }
+.kinds li:first-child { border-top: 0; }
+.what { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--type-label); color: var(--ink-3); }
+.color { display: inline-block; width: 10px; height: 10px; margin-right: var(--s-2); border-radius: 50%; box-shadow: 0 0 0 1px var(--line); vertical-align: -1px; }
+.none { font: var(--type-body); color: var(--ink-3); }

@@ -1,0 +1,85 @@
+.item {
+  --look: var(--clip);
+  position: absolute; z-index: 1;
+  overflow: clip; border-radius: var(--r-item);
+  background: color-mix(in srgb, var(--look) 40%, var(--bench));
+  color: var(--ink); outline: none;
+  contain: layout style;
+}
+.item[data-look='over'] { --look: var(--over); }
+.item[data-look='title'] { --look: var(--title); }
+.item[data-look='caption'] { --look: var(--caption); }
+.item[data-look='sound'] { --look: var(--sound); }
+.item[data-look='adjust'] { --look: var(--adjust); }
+
+/* The frame lies above pictures and name. Tiny items do without: there can be thousands of them in sight. */
+.roomy::after, .selected::after, .item:focus-visible::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--look) 62%, var(--bench)); z-index: 3; }
+.selected { z-index: 2; }
+.selected::after { box-shadow: inset 0 0 0 2px var(--ink); }
+/* Grips at both ends, each with a notch, where there is room for them. */
+.selected.roomy::after {
+  background:
+    linear-gradient(var(--bench), var(--bench)) 2px 50% / 1px 9px no-repeat, linear-gradient(var(--bench), var(--bench)) calc(100% - 2px) 50% / 1px 9px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) left / 5px 100% no-repeat, linear-gradient(var(--ink), var(--ink)) right / 5px 100% no-repeat;
+}
+/* While the item is with the pointer, its place is only marked. */
+[data-away] .selected { opacity: 0.42; }
+.primary { z-index: 3; }
+.item:focus-visible { z-index: 4; overflow: clip; }
+.item:focus-visible::after { box-shadow: inset 0 0 0 2px var(--signal), inset 0 0 0 3px var(--bench); }
+
+.canvas { position: absolute; top: 0; height: 100%; pointer-events: none; }
+.off > .canvas, .off > .strip { opacity: 0.38; }
+.off { background: color-mix(in srgb, var(--look) 18%, var(--bench)); }
+.missing { background: color-mix(in srgb, var(--danger-fill) 34%, var(--bench)); --look: var(--danger-fill); }
+
+.strip {
+  position: absolute; inset: 0 0 auto; z-index: 1; display: flex; align-items: center; gap: var(--s-1);
+  padding: 0 8px 0 6px; font: var(--type-label); line-height: 1; pointer-events: none;
+}
+.above { background: color-mix(in srgb, var(--look) 62%, var(--bench)); }
+.label { display: flex; align-items: center; gap: var(--s-1); min-width: 0; flex: 0 1 auto; }
+/* Long items keep their name in sight at the edge of the headers. */
+.stays { position: sticky; left: calc(var(--head) + 6px); }
+.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.label svg { flex: none; }
+.signs { display: flex; align-items: center; gap: 3px; margin-left: auto; flex: none; font: var(--type-number); font-size: 10px; line-height: 1; }
+.signs svg { flex: none; }
+/* So that their explanations appear. */
+.signs > * { pointer-events: auto; }
+.dot { width: 5px; height: 5px; border-radius: 50%; background: var(--ink); }
+.preparing { flex: none; }
+
+/* Fade handles come up when the pointer is on the item. On low items only then, because they lie on the name there. */
+.fade { position: absolute; z-index: 4; width: 9px; height: 9px; margin: 1.5px -4.5px 0; border-radius: 50%; border: 1.5px solid var(--bench); background: var(--ink); opacity: 0; pointer-events: none; transition: opacity var(--t-fast) var(--ease); }
+.item:hover > .fade, .primary > .fade:not(.quiet) { opacity: 1; }
+
+.diamond { position: absolute; z-index: 4; bottom: 3px; width: 7px; height: 7px; margin-left: -3.5px; background: var(--ink); border: 1px solid var(--bench); transform: rotate(45deg); cursor: ew-resize; }
+/* Easier to catch than it looks. */
+.diamond::before { content: ''; position: absolute; inset: -4px; }
+.diamond.chosen { background: var(--signal); }
+
+.transition {
+  position: absolute; z-index: 3; transform: translateX(-50%); overflow: hidden; border-radius: var(--r-item); outline: none; color: var(--ink);
+  background: color-mix(in srgb, var(--control-press) 34%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink-3) 55%, transparent);
+}
+.face {
+  display: flex; align-items: center; justify-content: center; gap: var(--s-1); overflow: hidden; padding: 0 3px; font: var(--type-label);
+  border-radius: var(--r-item); background: color-mix(in srgb, var(--control-press) 86%, transparent); box-shadow: inset 0 0 0 1px var(--ink-3);
+}
+.face svg { flex: none; }
+.transition.selected { box-shadow: inset 0 0 0 1px var(--ink); }
+.transition.selected > .face { box-shadow: inset 0 0 0 2px var(--ink); }
+.transition:focus-visible { box-shadow: inset 0 0 0 2px var(--signal); }
+/* Between clips of a few pixels it must not hide them. */
+.thin { background: none; box-shadow: none; border-radius: 0; }
+.thin > .face { padding: 0; border-radius: 0; background: var(--ink-2); box-shadow: none; }
+.thin.selected { box-shadow: none; }
+.thin.selected > .face { background: var(--ink); }
+
+/* Which side of a cut is selected: a bracket holds it. */
+.edge { position: absolute; z-index: 5; width: 0; pointer-events: none; }
+.edge > i { position: absolute; top: 0; height: 100%; width: 8px; border: 3px solid var(--signal); }
+.edge > .before { right: 1px; border-left-width: 0; border-radius: 0 var(--r-item) var(--r-item) 0; }
+.edge > .after { left: 0; border-right-width: 0; border-radius: var(--r-item) 0 0 var(--r-item); }
+.edge > .spent { border-color: var(--danger); border-style: double; }

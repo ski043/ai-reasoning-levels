@@ -1,0 +1,11 @@
+.cell { min-width: 0; }
+.failed { color: var(--warn); }
+.flash { border-radius: var(--r-control); animation: flash 1.6s var(--ease); }
+@keyframes flash {
+  0%, 60% { box-shadow: 0 0 0 3px var(--signal); }
+  100% { box-shadow: 0 0 0 3px transparent; }
+}
+/* While skimming, the time under the pointer is shown at this place instead. */
+.cell:has([data-skims]) [data-meta] { visibility: hidden; }
+/* Above the bar with the handles of the wanted part. */
+.cell:has([data-has-part]) [data-meta] { bottom: 13px; }

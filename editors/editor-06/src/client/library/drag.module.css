@@ -1,0 +1,9 @@
+/* Travels with the pointer. It has to be in the page while the browser takes a picture of it, so it lies outside. */
+.image {
+  position: fixed; left: -1000px; top: 0; z-index: var(--z-drag);
+  display: flex; align-items: center; gap: var(--s-2); max-width: 220px; padding: 3px var(--s-2) 3px 3px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--raised); color: var(--ink); font: var(--type-label-strong);
+}
+.image canvas { flex: none; border-radius: 2px; }
+.image span { overflow: hidden; min-height: 20px; padding-left: 3px; line-height: 20px; text-overflow: ellipsis; white-space: nowrap; }
+.many { outline: 1px solid var(--line-strong); outline-offset: 2px; }

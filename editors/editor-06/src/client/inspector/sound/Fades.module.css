@@ -1,0 +1,5 @@
+.curve { position: relative; height: 52px; margin: var(--s-1) var(--edge) var(--s-2) var(--gutter); background: var(--well); box-shadow: inset 0 0 0 1px var(--line); border-radius: var(--r-item); }
+.curve canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.handle { position: absolute; top: 0; width: 20px; height: 100%; margin-left: -10px; cursor: ew-resize; touch-action: none; }
+.handle::before { content: ''; position: absolute; top: -4px; left: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--panel); }
+.handle:hover::before { transform: scale(1.15); }

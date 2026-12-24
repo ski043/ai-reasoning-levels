@@ -1,0 +1,5 @@
+.mark { display: grid; place-items: center; flex: none; width: 24px; height: 24px; margin: 0 -4px 0 -2px; border-radius: var(--r-control); color: var(--ink-3); }
+.mark:hover, .mark[aria-expanded='true'] { color: var(--ink); }
+.text { font: var(--type-body); color: var(--ink-2); line-height: 18px; }
+.text > * + * { margin-top: var(--s-2); }
+.text strong { font-weight: 600; color: var(--ink); }

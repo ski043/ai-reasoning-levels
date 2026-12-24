@@ -1,0 +1,41 @@
+.field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  padding: 0 8px;
+  border-radius: var(--r-control);
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+  cursor: text;
+  transition: box-shadow var(--t-fast) var(--ease);
+}
+.field:hover, .area:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
+.field:focus-within, .area:focus { box-shadow: inset 0 0 0 1px var(--signal); }
+.invalid, .field.invalid:hover, .field.invalid:focus-within, .area.invalid:focus { box-shadow: inset 0 0 0 1px var(--danger); }
+.off { background: none; }
+.off .input { color: var(--ink-off); }
+
+.s { flex: 1 1 auto; height: 24px; font: var(--type-body); }
+.m { flex: 0 0 auto; height: 28px; font: var(--type-body); }
+.l { flex: 0 0 auto; height: 34px; padding: 0 10px; font: var(--type-dialog); }
+
+.input { flex: 1; min-width: 0; height: 100%; }
+.input:focus-visible { outline: none; }
+.input::-webkit-search-cancel-button { display: none; }
+.affix { display: flex; align-items: center; flex: none; color: var(--ink-3); }
+.clear { margin-right: -6px; }
+
+.area {
+  display: block;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: var(--r-control);
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font: var(--type-body);
+  resize: none;
+  transition: box-shadow var(--t-fast) var(--ease);
+}
+.area:focus-visible { outline: none; }

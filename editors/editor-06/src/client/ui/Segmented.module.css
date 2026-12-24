@@ -1,0 +1,35 @@
+.group { display: inline-flex; flex: none; padding: 0 1px; border-radius: var(--r-control); background: var(--well); box-shadow: inset 0 0 0 1px var(--line); }
+.wide { display: flex; flex: 1 1 auto; min-width: 0; }
+.wide .item { flex: 1 1 auto; padding: 0 4px; }
+.item {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 0 9px;
+  color: var(--ink-2);
+  font: var(--type-label);
+  font-weight: 500;
+  white-space: nowrap;
+  isolation: isolate;
+  transition: color var(--t-fast) var(--ease);
+}
+.item > * { pointer-events: none; }
+.text { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.icon { padding: 0; width: 26px; }
+.wide .icon { width: auto; }
+/* The key is inset, the place to click is the full height. */
+.item::before { content: ''; position: absolute; inset: 2px 1px; z-index: -1; border-radius: var(--r-item); transition: background-color var(--t-fast) var(--ease); }
+.item:hover { color: var(--ink); }
+/* Not data-state: the tooltip around an icon writes its own there. */
+.item:is([aria-checked='true'], [aria-pressed='true']) { color: var(--ink); }
+.item:is([aria-checked='true'], [aria-pressed='true'])::before { background: var(--control-hover); }
+.item[data-disabled] { color: var(--ink-off); }
+.item[data-disabled]:is([aria-checked='true'], [aria-pressed='true'])::before { background: var(--control); }
+.item:focus-visible { outline: none; }
+.item:focus-visible::before { outline: 2px solid var(--signal); outline-offset: 0; }
+.s { height: 24px; min-height: 24px; }
+.m { height: 28px; min-height: 28px; }
+.m:not(.wide) .item { padding: 0 11px; }
+.m .item { font: var(--type-body); font-weight: 500; }
+.m .icon { padding: 0; width: 30px; }

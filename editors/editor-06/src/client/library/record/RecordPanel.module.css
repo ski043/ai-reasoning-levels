@@ -1,0 +1,23 @@
+.what { padding: 0 var(--edge) var(--s-3); }
+.view { display: flex; flex-direction: column; gap: var(--s-3); padding-bottom: var(--s-4); }
+.stage { position: relative; display: grid; place-items: center; height: 72px; margin: 0 var(--edge); overflow: hidden; border-radius: var(--r-control); background: var(--well); box-shadow: inset 0 0 0 1px var(--line); }
+.stage[data-wide] { height: auto; aspect-ratio: 16 / 9; }
+.icon { color: var(--ink-3); }
+.wave { position: absolute; inset: 6px 10px; width: calc(100% - 20px); height: calc(100% - 12px); }
+.live { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.small { position: absolute; right: var(--s-2); bottom: var(--s-2); width: 32%; border-radius: var(--r-control); box-shadow: 0 0 0 1px var(--line-strong); }
+.live[data-mirrored], .small[data-mirrored] { transform: scaleX(-1); }
+.count { position: relative; z-index: 1; min-width: 56px; padding: var(--s-1) var(--s-3); border-radius: var(--r-float); background: var(--on-picture); font: 600 40px/48px var(--font-mono); text-align: center; color: var(--ink); }
+.clock { position: absolute; top: var(--s-2); left: var(--s-2); display: flex; align-items: center; gap: var(--s-15); padding: 1px var(--s-15); border-radius: 2px; background: var(--on-picture); font: var(--type-number); color: var(--ink); }
+.clock i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); }
+
+.main { display: flex; flex-direction: column; gap: var(--s-15); padding: 0 var(--edge); }
+.note { font: var(--type-label); color: var(--ink-3); text-align: center; }
+.take { display: flex; align-items: center; gap: var(--s-05); margin: 0 var(--edge); padding: var(--s-1) var(--s-1) var(--s-1) var(--s-3); border-radius: var(--r-control); background: var(--raised); }
+.words { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.detail { font: var(--type-label); color: var(--ink-3); }
+.level { display: flex; align-items: center; gap: var(--s-2); padding: 0 var(--edge); }
+.level > :first-child { flex: 1; }
+/* "Camera as well" needs more room than the labels of the inspector. */
+.rows { --w-label: 116px; padding-top: var(--s-2); border-top: 1px solid var(--line); }

@@ -1,0 +1,11 @@
+.menu {
+  min-width: 180px;
+  max-width: 320px;
+  max-height: var(--radix-dropdown-menu-content-available-height, var(--radix-context-menu-content-available-height));
+  overflow-y: auto;
+}
+.menu kbd, .detail { margin-left: var(--s-4); }
+.danger { color: var(--danger); }
+.danger svg { color: var(--danger); }
+.endIcon { margin-left: var(--s-3); margin-right: -4px; color: var(--ink-3); }
+.anchor { position: fixed; width: 1px; height: 1px; pointer-events: none; }

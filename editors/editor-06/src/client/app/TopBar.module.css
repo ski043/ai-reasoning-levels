@@ -1,0 +1,46 @@
+.bar { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-width: 0; }
+
+.menu { display: flex; align-items: center; justify-content: center; gap: 2px; flex: none; width: var(--w-rail); height: 32px; color: var(--ink-3); }
+.menu:hover, .menu[aria-expanded='true'] { color: var(--ink); }
+.menu:focus-visible { border-radius: var(--r-control); outline-offset: -3px; }
+.menu > * { pointer-events: none; }
+
+.project { display: flex; align-items: center; gap: var(--s-1); flex: 0 1 auto; min-width: 0; margin-left: calc(-1 * var(--s-2)); }
+
+/* The invisible text gives the field its width. */
+.name { position: relative; display: inline-grid; flex: 0 1 auto; min-width: 40px; max-width: 320px; font: var(--type-dialog); font-weight: 600; }
+.name::after { content: attr(data-text) ' '; grid-area: 1 / 1; padding: 0 var(--s-2); overflow: hidden; white-space: pre; visibility: hidden; }
+.name input { grid-area: 1 / 1; width: 100%; min-width: 0; height: 28px; padding: 0 var(--s-2); border-radius: var(--r-control); text-overflow: ellipsis; }
+.name input:hover { background: var(--control); }
+.name input:focus { background: var(--well); box-shadow: inset 0 0 0 1px var(--signal); outline: none; text-overflow: clip; }
+
+.others { flex: none; color: var(--ink-3); font-weight: 450; }
+.save { max-width: 260px; font-weight: 450; }
+.save[data-state='saved'], .save[data-state='saving'] { color: var(--ink-3); }
+.save[data-state='offline'], .save[data-state='conflict'], .save[data-state='unsaved'] { color: var(--warn); }
+
+.group { display: flex; align-items: center; gap: 2px; flex: none; }
+.shown { color: var(--ink); }
+.shown[aria-pressed='true'] { background: none; color: var(--ink); }
+.shown[aria-pressed='true']:hover { background: var(--control); }
+.end { display: flex; align-items: center; gap: var(--s-2); flex: none; margin-left: auto; }
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--s-15);
+  height: var(--h-m);
+  padding: 0 var(--s-2);
+  border-radius: var(--r-control);
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-3);
+}
+.search:hover { box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink-2); }
+.searchText { min-width: 118px; white-space: nowrap; }
+@media (max-width: 1360px) { .searchText { display: none; } }
+
+/* The same width with "Export" and with "100%", so nothing jumps while it runs. */
+.export { min-width: 92px; }
+.running { min-width: 92px; font-variant-numeric: tabular-nums; }
+.running svg { color: var(--signal); }

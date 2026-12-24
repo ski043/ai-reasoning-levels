@@ -1,0 +1,8 @@
+.shell { display: flex; flex-direction: column; height: 100%; min-width: 960px; background: var(--bench); }
+.top { display: flex; align-items: center; flex: none; height: var(--h-topbar); padding: 0 var(--s-2) 0 0; background: var(--panel); border-bottom: 1px solid var(--line); }
+.work { flex: 1; min-height: 0; }
+.upper { display: flex; height: 100%; }
+.rail { flex: none; width: var(--w-rail); background: var(--bench); }
+.side { height: 100%; background: var(--panel); }
+.viewer, .timeline { height: 100%; background: var(--bench); }
+.shell [data-region]:focus-visible { outline-offset: -2px; }

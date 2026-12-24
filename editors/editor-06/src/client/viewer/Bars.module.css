@@ -1,0 +1,15 @@
+.float { position: absolute; left: 0; top: 0; z-index: 1; display: flex; align-items: center; gap: var(--s-1); padding: var(--s-1); border-radius: var(--r-float); background: var(--raised); box-shadow: var(--shadow-float); }
+.font, .weight, .ratio { display: flex; flex: none; width: 11em; font: var(--type-body); }
+.weight { width: 7.7em; }
+
+.mode { container-type: inline-size; font: var(--type-body); display: flex; align-items: center; gap: var(--s-2); height: calc(var(--h-l) + 9px); padding: 0 var(--s-3); border-top: 1px solid var(--line); background: var(--bench); color: var(--ink-2); }
+.share { font: var(--type-number); white-space: nowrap; }
+.label { color: var(--ink); font: var(--type-body); }
+.space { flex: 1; }
+
+/* The stage and this row are the containers. A narrow viewer keeps what is used most. */
+@container (max-width: 35em) {
+  .font { width: 8.7em; }
+  .ratio { width: 7.4em; }
+  .weight, .share { display: none; }
+}

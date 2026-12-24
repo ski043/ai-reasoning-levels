@@ -1,0 +1,5 @@
+.bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); height: var(--h-panel-head); flex: none; padding: 0 var(--s-2); background: var(--panel); border-bottom: 1px solid var(--line); }
+.group { display: flex; align-items: center; gap: 1px; min-width: 0; }
+.end { flex: none; }
+.gap { width: 1px; height: 16px; margin: 0 var(--s-15); background: var(--line); }
+.zoom { width: 112px; margin: 0 var(--s-15); }

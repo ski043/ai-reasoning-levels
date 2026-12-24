@@ -1,0 +1,13 @@
+.question { outline: none; }
+.compare { display: grid; grid-template-columns: auto auto 1fr; gap: var(--s-1) var(--s-5); min-height: 68px; margin-bottom: var(--s-4); }
+.compare dt { color: var(--ink-2); }
+.compare dd + dd { color: var(--ink-2); }
+.compare .wide { grid-column: 2 / -1; color: var(--ink); text-wrap: pretty; }
+.choices { display: flex; flex-direction: column; gap: var(--s-2); }
+.choice { display: flex; gap: var(--s-3); width: 100%; padding: var(--s-3); border-radius: var(--r-float); background: var(--raised); }
+.choice:hover:not(:disabled) { background: var(--control); }
+.choice:disabled { color: var(--ink-2); }
+.icon { display: grid; place-items: center; flex: none; width: 20px; height: 20px; color: var(--ink-2); }
+.title { display: block; font-weight: 600; }
+.text { display: block; color: var(--ink-2); text-wrap: pretty; }
+.error { margin-top: var(--s-3); color: var(--danger); }

@@ -1,0 +1,113 @@
+/* Every design value lives here. Components use these names and never raw colours. */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces, dark to light. Depth comes from these steps and 1 px lines. */
+  --bench: #0f1110;
+  --panel: #171a19;
+  --raised: #1f2322;
+  --control: #292e2c;
+  --control-hover: #343a37;
+  --control-press: #3e4541;
+  --line: #2a2f2d;
+  --line-strong: #404743;
+
+  /* Things you type into are sunk, things you press are raised. */
+  --well: #101211;
+  --well-hover: #0c0e0d;
+
+  /* Text. All three reach 4.5:1 on --panel and --raised; --ink-off is for disabled controls only. */
+  --ink: #eceee9;
+  --ink-2: #a5aca6;
+  --ink-3: #8a928c;
+  --ink-off: #5d6560;
+
+  /* The accent: playhead, record, primary button, focus ring, active tool. */
+  --signal: #ff6b35;
+  --signal-hover: #ff7f4f;
+  --signal-press: #ee5a24;
+  --on-signal: #1c0b03;
+
+  /* What an item is. Used on the timeline and nowhere else. */
+  --clip: #4d7ea8;
+  --over: #3e9c92;
+  --title: #d3a03f;
+  --caption: #c26f86;
+  --sound: #6c9f5b;
+  --adjust: #8c7bb8;
+
+  /* What happened. Icons, meters and messages. */
+  --ok: #6fbf87;
+  --warn: #e3bd55;
+  --danger: #f2787c;
+  --danger-fill: #bd3440;
+  --danger-fill-hover: #cc3f4b;
+
+  /* Type: shorthands for `font:`. */
+  --font-ui: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --type-body: 450 12px/16px var(--font-ui);
+  --type-strong: 600 12px/16px var(--font-ui);
+  --type-label: 450 11px/16px var(--font-ui);
+  --type-label-strong: 600 11px/16px var(--font-ui);
+  --type-dialog: 450 13px/20px var(--font-ui);
+  --type-heading: 600 18px/24px var(--font-ui);
+  --type-number: 450 11px/16px var(--font-mono);
+  --type-timecode: 500 13px/16px var(--font-mono);
+  /* Below the icons of the tool rail. */
+  --type-rail: 500 10px/12px var(--font-ui);
+
+  /* Space, on a 4 px grid. */
+  --s-05: 2px;
+  --s-1: 4px;
+  --s-15: 6px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-12: 48px;
+
+  /* Heights of controls and fixed parts of the shell. */
+  --h-s: 24px;
+  --h-m: 28px;
+  --h-l: 34px;
+  --h-topbar: 44px;
+  --h-panel-head: 36px;
+  --w-rail: 56px;
+  /* Left margin of inspector rows. Section arrows and reset dots live in it, so all text starts on one edge. */
+  --gutter: 20px;
+  --edge: 12px;
+  --w-label: 84px;
+
+  --r-item: 3px;
+  --r-control: 4px;
+  --r-float: 8px;
+
+  /* Only things that float cast a shadow. */
+  --shadow-float: 0 0 0 1px rgb(0 0 0 / 0.35), 0 10px 28px -6px rgb(0 0 0 / 0.6);
+  --shadow-dialog: 0 0 0 1px rgb(0 0 0 / 0.4), 0 28px 80px -12px rgb(0 0 0 / 0.75);
+  --scrim: rgb(6 7 7 / 0.62);
+  /* Behind small text that sits on a picture. */
+  --on-picture: rgb(12 14 13 / 0.82);
+
+  --z-sticky: 10;
+  --z-splitter: 20;
+  --z-dialog: 100;
+  --z-popover: 200;
+  --z-toast: 300;
+  --z-tooltip: 400;
+  --z-drag: 500;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 120ms;
+  --t-glide: 140ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0.01ms;
+    --t-glide: 0.01ms;
+  }
+}

@@ -1,0 +1,16 @@
+.box { flex: none; padding: var(--s-1) var(--s-1) var(--s-1) var(--edge); border-top: 1px solid var(--line); }
+.head { display: flex; align-items: center; gap: var(--s-1); height: 32px; }
+.title { flex: 1; font: var(--type-strong); }
+.count { font: var(--type-label); color: var(--ink-3); }
+.steps { padding-bottom: var(--s-1); }
+.step { display: flex; gap: var(--s-2); width: calc(100% - var(--s-1)); margin-left: calc(-1 * var(--s-15)); padding: 3px var(--s-15); border-radius: var(--r-control); color: var(--ink-2); }
+.step:hover { background: var(--control); color: var(--ink); }
+.mark { display: grid; place-items: center; flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--control); font: var(--type-label-strong); color: var(--ink-2); }
+.current { color: var(--ink); }
+.current .mark { background: var(--ink); color: var(--panel); }
+.done { color: var(--ink-3); }
+.done .mark { background: none; color: var(--ok); }
+.next { color: var(--ink-3); }
+.current .name { font-weight: 550; }
+.text { display: block; font: var(--type-label); color: var(--ink-2); text-wrap: pretty; }
+.spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

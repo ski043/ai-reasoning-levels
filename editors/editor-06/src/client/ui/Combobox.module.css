@@ -1,0 +1,5 @@
+.panel { display: flex; flex-direction: column; min-height: 0; }
+.search { margin: 8px; }
+.list { max-height: 320px; padding: 5px; border-top: 1px solid var(--line-strong); overflow-y: auto; overscroll-behavior: contain; }
+.empty { padding: 10px 8px 12px; color: var(--ink-3); }
+.live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

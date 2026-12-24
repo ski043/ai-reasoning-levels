@@ -1,0 +1,13 @@
+.popover {
+  display: flex;
+  flex-direction: column;
+  max-width: calc(100vw - 16px);
+  max-height: var(--radix-popover-content-available-height);
+  padding: var(--s-3);
+  overflow-y: auto;
+}
+.bare { padding: 0; }
+.body { display: flex; flex-direction: column; flex: none; }
+.bare .body { flex: 0 1 auto; min-height: 0; }
+.head { display: flex; align-items: center; justify-content: space-between; margin: -4px -4px var(--s-2) 0; }
+.title { font: var(--type-strong); }

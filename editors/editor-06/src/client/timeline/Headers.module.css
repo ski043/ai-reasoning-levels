@@ -1,0 +1,20 @@
+.head { position: absolute; left: 0; right: 0; display: flex; padding: 0 var(--s-1) 0 var(--s-3); background: var(--panel); border-bottom: 1px solid var(--line); }
+.head.v { border-bottom: 0; border-top: 1px solid var(--line); }
+.head.main { background: var(--raised); }
+.low { align-items: center; justify-content: space-between; gap: var(--s-1); }
+.tall { flex-direction: column; justify-content: center; gap: 1px; }
+
+.name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--type-label); color: var(--ink-2); cursor: default; }
+.main .name { font: var(--type-label-strong); color: var(--ink); }
+.flags { display: flex; align-items: center; flex: none; margin-left: -5px; }
+.low .flags { margin-left: 0; }
+.head .flag { width: 20px; height: 20px; color: var(--ink-3); }
+.none { width: 20px; }
+.head .flag:hover { color: var(--ink); }
+.head .flag.on { color: var(--signal); }
+.volume { flex: 1; min-width: 0; margin: 0 var(--s-1) 0 var(--s-15); }
+
+.edge { position: absolute; left: 0; right: 0; height: 6px; cursor: row-resize; z-index: 1; }
+.edge.top { top: -3px; }
+.edge.bottom { bottom: -3px; }
+.edge:hover { background: linear-gradient(var(--ink-3), var(--ink-3)) center / 100% 1px no-repeat; }

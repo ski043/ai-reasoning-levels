@@ -1,0 +1,18 @@
+.running { display: flex; align-items: center; gap: var(--s-2); padding: var(--s-1) var(--s-2) var(--s-1) var(--gutter); }
+.running > :first-child { flex: 1; }
+.loudness { display: flex; flex-direction: column; gap: var(--s-1); padding-top: var(--s-15); }
+.loudness[data-stale] { opacity: 0.6; }
+.loudness .facts { padding-top: 0; }
+.scale { position: relative; height: 6px; margin: var(--s-1) var(--edge) var(--s-1) var(--gutter); background: var(--well); box-shadow: inset 0 0 0 1px var(--line); border-radius: 3px; }
+.target { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink-3); }
+.needle { position: absolute; top: -2px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--panel); }
+
+.facts { display: grid; grid-template-columns: var(--w-label) 1fr; gap: 0 var(--s-2); margin: 0; padding: var(--s-1) var(--edge) var(--s-1) var(--gutter); font: var(--type-label); }
+.facts dt { padding: 3px 0; color: var(--ink-2); }
+.facts dd { margin: 0; padding: 3px 0; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.chapters { margin: 0; padding: 0 var(--s-2) var(--s-1) calc(var(--gutter) - var(--s-15)); list-style: none; }
+.chapter { display: flex; gap: var(--s-2); width: 100%; min-height: 24px; align-items: center; padding: 0 var(--s-15); border-radius: var(--r-control); font: var(--type-body); color: var(--ink); text-align: left; }
+.chapter:hover, .chapter.chosen { background: var(--raised); }
+.time { flex: none; min-width: 34px; font: var(--type-number); color: var(--ink-2); }
+.words { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

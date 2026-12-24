@@ -1,0 +1,44 @@
+/* The widths below are in em, so the bar gives way earlier when text and controls are larger. */
+.bar { container-type: inline-size; font: var(--type-body); flex: none; background: var(--bench); border-top: 1px solid var(--line); }
+/* The buttons for moving stay in the middle as long as there is room on both sides. */
+.row { display: grid; grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr); align-items: center; gap: var(--s-2); height: calc(var(--h-l) + 8px); padding: 0 var(--s-2); }
+
+.position { display: flex; align-items: center; min-width: 0; }
+.total { padding: 0 var(--s-1) 0 var(--s-05); color: var(--ink-3); font: var(--type-number); white-space: nowrap; }
+.total::before { content: '/'; padding-right: var(--s-15); color: var(--ink-off); }
+.spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.moves { display: flex; align-items: center; gap: var(--s-05); }
+.play { margin: 0 var(--s-05); }
+
+.end { display: flex; align-items: center; justify-content: flex-end; gap: var(--s-05); min-width: 0; }
+.wide { display: contents; }
+.narrow { display: none; }
+.view { flex: none; min-width: 36px; height: var(--h-m); padding: 0 var(--s-15); border-radius: var(--r-control); color: var(--ink-2); font: var(--type-body); font-variant-numeric: tabular-nums; }
+.view:hover, .view[data-state='open'] { background: var(--control); color: var(--ink); }
+
+.volume { display: none; align-items: center; gap: var(--s-1); }
+.slider { width: 76px; padding-right: var(--s-1); }
+.volumeSmall { display: contents; }
+.volumePanel { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--s-2); }
+@container (min-width: 63.4em) {
+  .volume { display: flex; }
+  .volumeSmall { display: none; }
+}
+@container (max-width: 50em) {
+  .wide { display: none; }
+  .narrow { display: contents; }
+}
+@container (max-width: 39.2em) {
+  .total, .moves > :first-child, .moves > :nth-child(5) { display: none; }
+}
+@container (max-width: 32.5em) {
+  .row { gap: var(--s-1); padding: 0 var(--s-05); }
+  .moves, .end { gap: 0; }
+  .play { margin: 0; }
+}
+@container (max-width: 29em) {
+  .position > :last-child { display: none; }
+}
+
+.guides { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-05); --gutter: 0px; --edge: 0px; --w-label: 116px; }
