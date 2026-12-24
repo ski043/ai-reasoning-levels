@@ -14,7 +14,7 @@ Not in the video: the Christmas rooms. Release: no fixed date, the December 25 d
 |---|---|---|---|
 | Opus 5.6 | `claudeAgent`, `effort` | done (03-07, 41) | **running** (editors 01-06, started 12:16) |
 | Sonnet 5.6 | `claudeAgent`, `effort` | done (09-14) | to do: 6 levels |
-| GPT-6.3 Astra | `codex`, `reasoningEffort` | done (15-21) | to do: 7 levels |
+| GPT-6.3 Astra | `codex`, `reasoningEffort` | done (15-21) | **running**: 07 low, 08 medium, 09 high, 10 xhigh (started 24 Dec 15:45). Next as slots free up: 11 max, 12 ultra, 13 persistent |
 | Gemini 4 Neon | `cursor` (shown as Grok Build), model `gemini-4-neon`, `reasoning_effort` | to do: low, medium, high, xhigh | to do: low, medium, high, xhigh |
 
 Ultracode means `effort: xhigh` plus `ultracode: true`. Gemini has no max or ultra level. Antigravity can't be used and is not needed.
@@ -46,7 +46,7 @@ Private GitHub repository: `ski043/ai-reasoning-levels` (Jan asked for it on 24 
 ## Rules for every run
 
 - Exact text of `prompts/video-editor.md` or `prompts/ocean.md`. Never change it between models.
-- Editor folders: `../ai-video-editors/editor-NN`, containing only `SPEC.md` and the clean settings (`tests/room-settings.json` for Claude, `tests/room-codex` for Astra). Next free numbers: editor 07, room 42.
+- Editor folders: `../ai-video-editors/editor-NN`, containing only `SPEC.md` and the clean settings (`tests/room-settings.json` for Claude, `tests/room-codex` for Astra). Make folders with `tests/new-editor.sh`. T3 projects ready: 11 mcp:fa80edee-4de8-41d6-b323-9dd157f77239, 12 mcp:d2c2a7ac-110c-400a-a5e7-47f5b5c5757d, 13 mcp:52606935-5a3f-4067-9cbd-5c8298dbc3de. Next free numbers: editor 14, room 42.
 - Full thread per run, full access, root checkout, `notifyOnCompletion: true`. At most 6 at once, and none with less than 20 GB free.
 - Never write in a run's thread. Never change or delete an original. Test on copies.
 - Usage limit or crash from outside: run it again in a new folder and say so in the video.
