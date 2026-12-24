@@ -1,0 +1,164 @@
+{
+  "media": [
+    {
+      "id": "9f31e0ca-29d8-4b8d-af16-31b0e04211b8",
+      "name": "Summit glow.mp4",
+      "type": "video",
+      "duration": 6,
+      "width": 1280,
+      "height": 720,
+      "hasAudio": false
+    },
+    {
+      "id": "f6f1f988-c11a-4ba5-b573-711446d97029",
+      "name": "Still waters.mp4",
+      "type": "video",
+      "duration": 6,
+      "width": 1280,
+      "height": 720,
+      "hasAudio": false
+    },
+    {
+      "id": "c4aa26db-42ce-4fd1-9192-a73bb46aa81d",
+      "name": "Timberline.mp4",
+      "type": "video",
+      "duration": 6,
+      "width": 1280,
+      "height": 720,
+      "hasAudio": false
+    },
+    {
+      "id": "79eeb0fa-71d4-4ebb-bcd8-641cf5ab434c",
+      "name": "Blue hour.mp4",
+      "type": "video",
+      "duration": 6,
+      "width": 1280,
+      "height": 720,
+      "hasAudio": false
+    },
+    {
+      "id": "ef9566ad-76cf-4542-91dc-800a98176c87",
+      "name": "Northern lights.mp4",
+      "type": "video",
+      "duration": 6,
+      "width": 1280,
+      "height": 720,
+      "hasAudio": false
+    },
+    {
+      "id": "e5bb2c7c-72af-43d1-9b00-225a82252dac",
+      "name": "Daybreak.mp3",
+      "type": "audio",
+      "duration": 25,
+      "width": null,
+      "height": null,
+      "hasAudio": true
+    }
+  ],
+  "project": {
+    "name": "Wild Horizons",
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "clips": [
+      {
+        "id": "ece94113-460a-4035-bbb9-794655161e06",
+        "mediaId": "9f31e0ca-29d8-4b8d-af16-31b0e04211b8",
+        "start": 0,
+        "in": 0,
+        "out": 5,
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      {
+        "id": "8072206e-3b5b-44ad-ba80-f4b60a092c12",
+        "mediaId": "f6f1f988-c11a-4ba5-b573-711446d97029",
+        "start": 5,
+        "in": 0,
+        "out": 5,
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      {
+        "id": "693e40ee-350c-4616-b594-d93509ce30aa",
+        "mediaId": "c4aa26db-42ce-4fd1-9192-a73bb46aa81d",
+        "start": 10,
+        "in": 0,
+        "out": 5,
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      {
+        "id": "ee5662be-d466-4e77-bbde-7668bb667134",
+        "mediaId": "79eeb0fa-71d4-4ebb-bcd8-641cf5ab434c",
+        "start": 15,
+        "in": 0,
+        "out": 5,
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      {
+        "id": "1f033db3-3fc1-452f-96ac-7bee06e93925",
+        "mediaId": "ef9566ad-76cf-4542-91dc-800a98176c87",
+        "start": 20,
+        "in": 0,
+        "out": 5,
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0.75
+      }
+    ],
+    "audio": [
+      {
+        "id": "4c4ba467-f68f-4823-bf46-c5d84d3c465e",
+        "mediaId": "e5bb2c7c-72af-43d1-9b00-225a82252dac",
+        "start": 0,
+        "in": 0,
+        "out": 25,
+        "volume": 0.78,
+        "fadeIn": 0.2,
+        "fadeOut": 0.7
+      }
+    ],
+    "titles": [
+      {
+        "id": "8ff7e905-03e3-4bc1-a63f-87873c2fc068",
+        "start": 0.5,
+        "end": 4.5,
+        "text": "Wild Horizons",
+        "x": 0.5,
+        "y": 0.53,
+        "size": 0.126,
+        "color": "#ffffff",
+        "bold": false,
+        "shadow": true,
+        "font": "Lora",
+        "italic": true,
+        "fadeIn": 0.45,
+        "fadeOut": 0.5
+      },
+      {
+        "id": "3594efc6-94dc-4e15-bc13-6f3c2d1cfa24",
+        "start": 19.2,
+        "end": 23.2,
+        "text": "Under the stars",
+        "x": 0.5,
+        "y": 0.69,
+        "size": 0.09,
+        "color": "#ffffff",
+        "bold": false,
+        "shadow": true,
+        "font": "Lora",
+        "italic": true,
+        "fadeIn": 0.5,
+        "fadeOut": 0.5
+      }
+    ],
+    "id": "0a8cf67b-6958-4561-9382-99b98c2b2eb2",
+    "version": 1
+  }
+}

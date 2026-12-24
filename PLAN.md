@@ -14,7 +14,7 @@ Not in the video: the Christmas rooms. Release: no fixed date, the December 25 d
 |---|---|---|---|
 | Opus 5.6 | `claudeAgent`, `effort` | done (03-07, 41) | **running** (editors 01-06, started 12:16) |
 | Sonnet 5.6 | `claudeAgent`, `effort` | done (09-14) | to do: 6 levels |
-| GPT-6.3 Astra | `codex`, `reasoningEffort` | done (15-21) | 07 low, 08 medium, 09 high, 10 xhigh done. **Running**: 11 max (24 Dec 16:01), 12 ultra (16:16), 13 persistent (16:47) |
+| GPT-6.3 Astra | `codex`, `reasoningEffort` | done (15-21) | 07-12 done (low to ultra). **Running**: 13 persistent (24 Dec 16:47) |
 | Gemini 4 Neon | `cursor` (shown as Grok Build), model `gemini-4-neon`, `reasoning_effort` | to do: low, medium, high, xhigh | 14 low, 15 medium done (started 24 Dec 16:25, Jan's go). high and xhigh wait for Jan |
 
 Ultracode means `effort: xhigh` plus `ultracode: true`. Gemini has no max or ultra level. Antigravity can't be used and is not needed.
@@ -51,6 +51,10 @@ Private GitHub repository: `ski043/ai-reasoning-levels` (Jan asked for it on 24 
 - 14 Gemini low "Cutline" (same name as 10): **89/89 server, but the editor page is broken.** 9.6 min, $1.67 (`tests/cursor-editor-usage.py 14 656bc47b`), no rule breaks, React + Express + SQLite + ffmpeg. The page reloads the project in an endless loop (about 800-1,000 requests a second; `openProject` changes on every render in `client/src/App.tsx`), so autosave never runs: 10 s after an edit the server had nothing. After a reload it hung on "Loading Cutline..." in all three tries. Export saves first, so an export does contain the edit. It never opened its editor in a browser. 80 s export took 6 s, but on a quieter Mac: time again with the others.
   - LESSON: 89/89 says nothing about the page. The hands-on edit decides.
 - 15 Gemini medium "Cutline" (third editor with this name): 87/89, 16 min, $2.77, no rule breaks, 60 fps, React + Node + SQLite + ffmpeg. Tested itself in Chrome; saving and reloading work. Hands-on edit worked. Export differs from the preview: (1) titles come out in another, narrower font, (2) halfway through a fade the export has brightness 55 of 255, the preview 128, (3) late-MP3 bug (0.08 s). Frames 90 and 150 match exactly. 80 s export 45 s at load 95.
+
+- 11 GPT max "Vela": 88/89, 46 min, $12.30, no rule breaks, 60 fps, React + TypeScript + Canvas + Web Audio + Node + SQLite + ffmpeg. Same late-MP3 bug (0.08 s). Opens with a sample film (Wildlands). Hands-on edit worked, preview shows exactly the exported frame (30/90/150), colours slightly different. 80 s export 12 s at load 33.
+- 12 GPT ultra "Forma" (same name as 07): **89/89, the first GPT editor without the late-MP3 bug.** 31 min, $21.58, 3 subagents (server, renderer, timeline), no rule breaks, 60 fps, same technology as 11. Opens with a sample film (Wild Horizons). Hands-on edit worked, preview on the exact exported frame, colours slightly different. 80 s export 16 s at load 29.
+  - Neither has automatic captions, only subtitle files and typing. Export times of 11 and 12 can't be compared with 01-10 (Mac was busier then): time all again on a quiet Mac.
 
 ## Rules for every run
 

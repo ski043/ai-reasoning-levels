@@ -1,0 +1,18 @@
+{
+  "bytes": 3063300,
+  "info": {
+    "name": "Lookout.mp4",
+    "type": "video",
+    "duration": 7,
+    "width": 1280,
+    "height": 720,
+    "hasAudio": false
+  },
+  "meta": {
+    "mime": "video/mp4",
+    "browser": true,
+    "hdr": false,
+    "video": 0,
+    "stock": "Lookout.mp4"
+  }
+}
