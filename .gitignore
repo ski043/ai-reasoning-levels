@@ -8,3 +8,4 @@ homepage/data/
 homepage/logs/
 # speech model, 118 MB file is over GitHub limit; setup.sh of the editor downloads it
 editors/editor-19/models/
+editors/editor-20/models/
