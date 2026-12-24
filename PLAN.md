@@ -35,6 +35,8 @@ Ultracode means `effort: xhigh` plus `ultracode: true`. Gemini has no max or ult
 
 Steps 5 and 6 start only when Jan says so.
 
+Private GitHub repository: `ski043/ai-reasoning-levels` (Jan asked for it on 24 Dec). After each finished run: `tests/sync-sources.sh editors <NN>`, add JPEG photos to `photos/`, commit, push.
+
 **Editor results** (test: `tests/evaluate-editor.sh <NN> <scratch folder>`, cost: `tests/editor-usage.py <NN>`, photos in `results/editor-NN/`; hands-on scripts `S/pw/ed02.mjs`, `ed02b.mjs`, clips in `S/ed/fx`):
 - 01 Opus low, also named "Offcut": 89/89, 61 min, $14.20, no rule breaks, 60 fps, Node + TypeScript + SQLite + React + ffmpeg. S key splits only the selected clip (by design). Hands-on script `S/pw/ed01.mjs`, `ed01b.mjs`.
 - 02 Opus medium "Offcut": 89/89, 52 min, $14.23, no rule breaks, 60 fps, TypeScript + React + Node + SQLite + ffmpeg + Skia.
