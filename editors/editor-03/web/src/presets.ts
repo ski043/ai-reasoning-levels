@@ -1,0 +1,47 @@
+import type { CaptionStyle, Graphic, Title } from '../../shared/model.ts';
+import { DEFAULT_CAPTION_STYLE } from '../../shared/model.ts';
+
+type T = Partial<Title>; type G = Partial<Graphic>;
+export interface TitlePreset { name: string; group: string; dur?: number; titles: T[]; graphics?: G[] }
+const pop = (type: string, duration = 0.4) => ({ type, duration });
+export const TITLES: TitlePreset[] = [
+  { name: 'Plain', group: 'Basic', titles: [{ text: 'Your title', font: 'inter', weight: 700, size: 0.1 }] },
+  { name: 'Loud', group: 'Basic', titles: [{ text: 'Your title', font: 'archivo-black', size: 0.15, upper: true, animIn: pop('pop', 0.35) }] },
+  { name: 'Outlined', group: 'Basic', titles: [{ text: 'Your title', font: 'montserrat', weight: 900, size: 0.13, stroke: { width: 0.09, color: '#000000' }, animIn: pop('fade') }] },
+  { name: 'Boxed', group: 'Basic', titles: [{ text: 'Your title', font: 'hanken-grotesk', weight: 700, size: 0.085, color: '#181713', bg: { color: '#f2c230', opacity: 1, pad: 0.3, radius: 0.15 }, animIn: pop('slide-up', 0.35), animOut: pop('fade', 0.25) }] },
+  { name: 'Typewriter', group: 'Basic', titles: [{ text: 'It all began here.', font: 'space-mono', weight: 400, size: 0.075, animIn: pop('type', 1.3) }] },
+  { name: 'Word by word', group: 'Basic', titles: [{ text: 'One word\nat a time', font: 'poppins', weight: 800, size: 0.12, animIn: pop('words', 0.9), animOut: pop('fade', 0.3) }] },
+  { name: 'Lower third', group: 'Names', dur: 4, titles: [{ text: 'Alex Morgan', font: 'hanken-grotesk', weight: 700, size: 0.062, x: 0.08, y: 0.79, anchor: 'left', align: 'left', width: 0.36, color: '#181713', animIn: pop('slide-right', 0.45), animOut: pop('slide-left', 0.35) }, { text: 'Wildlife photographer', font: 'hanken-grotesk', weight: 500, size: 0.038, x: 0.08, y: 0.865, anchor: 'left', align: 'left', width: 0.36, color: '#ffffff', animIn: pop('slide-right', 0.6), animOut: pop('slide-left', 0.3) }], graphics: [{ kind: 'rect', x: 0.27, y: 0.79, w: 0.42, h: 0.105, color: '#f2c230', animIn: pop('slide-right', 0.4), animOut: pop('slide-left', 0.4) }, { kind: 'rect', x: 0.27, y: 0.866, w: 0.42, h: 0.066, color: '#181713', animIn: pop('slide-right', 0.55), animOut: pop('slide-left', 0.35) }] },
+  { name: 'Quiet name', group: 'Names', dur: 4, titles: [{ text: 'Alex Morgan', font: 'dm-serif-display', size: 0.075, x: 0.07, y: 0.8, anchor: 'left', align: 'left', width: 0.36, shadow: { blur: 0.3, dist: 0.02, color: '#000000', opacity: 0.6 }, animIn: pop('blur', 0.6), animOut: pop('fade') }, { text: 'Lisbon, Portugal', font: 'hanken-grotesk', weight: 500, size: 0.036, x: 0.07, y: 0.875, anchor: 'left', align: 'left', width: 0.36, shadow: { blur: 0.4, dist: 0.02, color: '#000000', opacity: 0.6 }, animIn: pop('fade', 0.9), animOut: pop('fade') }] },
+  { name: 'Handle', group: 'Names', dur: 4, titles: [{ text: '@yourchannel', font: 'poppins', weight: 600, size: 0.05, x: 0.5, y: 0.88, bg: { color: '#181713', opacity: 0.85, pad: 0.45, radius: 1 }, animIn: pop('pop', 0.4), animOut: pop('fade', 0.25) }] },
+  { name: 'Chapter', group: 'Openers', dur: 3.5, titles: [{ text: 'Chapter one', font: 'hanken-grotesk', weight: 600, size: 0.042, y: 0.39, spacing: 0.02, color: '#f2c230', animIn: pop('fade', 0.5), animOut: pop('fade') }, { text: 'The long road', font: 'playfair-display', weight: 700, size: 0.15, y: 0.52, animIn: pop('letters', 0.9), animOut: pop('fade') }] },
+  { name: 'Poster', group: 'Openers', dur: 3, titles: [{ text: 'Do not\nblink', font: 'anton', size: 0.31, upper: true, leading: 1.02, animIn: pop('zoom', 0.35), animOut: pop('zoom', 0.3) }] },
+  { name: 'Film', group: 'Openers', dur: 4, titles: [{ text: 'a film about water', font: 'dm-serif-display', italic: true, size: 0.07, spacing: 0.12, animIn: pop('blur', 1.1), animOut: pop('blur', 0.9) }] },
+  { name: 'Heat', group: 'Openers', titles: [{ text: 'Summer cut', font: 'righteous', size: 0.18, color: '#ffe07a', color2: '#ff5a3c', shadow: { blur: 0.05, dist: 0.05, color: '#3a120a', opacity: 0.9 }, animIn: pop('letters', 0.7) }] },
+  { name: 'Marker', group: 'Fun', titles: [{ text: 'wait for it…', font: 'permanent-marker', size: 0.12, rotation: -5, animIn: pop('pop', 0.35) }] },
+  { name: 'Comic', group: 'Fun', titles: [{ text: 'Boom!', font: 'bangers', size: 0.26, color: '#ffd93b', rotation: -7, stroke: { width: 0.07, color: '#1b1b1b' }, animIn: pop('pop', 0.3) }] },
+  { name: 'Script', group: 'Fun', titles: [{ text: 'with love', font: 'pacifico', size: 0.16, shadow: { blur: 0.2, dist: 0.03, color: '#000000', opacity: 0.5 }, animIn: pop('fade', 0.6) }] },
+  { name: 'Note', group: 'Fun', titles: [{ text: 'don’t forget this part', font: 'caveat', weight: 700, size: 0.1, color: '#29261f', rotation: 3, bg: { color: '#ffec9e', opacity: 1, pad: 0.45, radius: 0.04 }, animIn: pop('spin', 0.45) }] },
+  { name: 'Neon', group: 'Fun', titles: [{ text: 'open late', font: 'righteous', size: 0.17, color: '#ffe9fb', shadow: { blur: 0.45, dist: 0, color: '#ff3cc7', opacity: 1 }, animIn: pop('blur', 0.4) }] },
+  { name: 'End card', group: 'Closers', dur: 8, titles: [{ text: 'Thanks for watching', font: 'poppins', weight: 800, size: 0.1, y: 0.22, animIn: pop('slide-down', 0.5) }, { text: 'Watch next', font: 'poppins', weight: 600, size: 0.04, x: 0.27, y: 0.8, animIn: pop('fade', 0.6) }, { text: 'Subscribe', font: 'poppins', weight: 600, size: 0.04, x: 0.76, y: 0.8, animIn: pop('fade', 0.6) }], graphics: [{ kind: 'rect', x: 0.27, y: 0.54, w: 0.4, h: 0.4, radius: 0.08, filled: false, stroke: 0.007, color: '#ffffff', animIn: pop('fade', 0.6) }, { kind: 'ellipse', x: 0.76, y: 0.54, w: 0.18, h: 0.32, filled: false, stroke: 0.007, color: '#ffffff', animIn: pop('fade', 0.6) }] },
+  { name: 'Credits', group: 'Closers', dur: 8, titles: [{ text: 'Directed by\nYour name\n\nMusic\nYour friend\n\nThanks to\nEveryone who helped', font: 'hanken-grotesk', weight: 500, size: 0.05, leading: 1.45, kf: { y: [{ t: 0, v: 1.45, e: 'linear' }, { t: 8, v: -0.45 }] } }] },
+];
+
+export const CAPTIONS: { name: string; style: CaptionStyle }[] = ([
+  ['Highlight', {}], ['Clean', { font: 'inter', weight: 700, size: 0.048, mode: 'plain', stroke: 0, bgOpacity: 0.62, y: 0.88 }], ['Marker box', { font: 'poppins', weight: 800, size: 0.062, mode: 'box', highlight: '#e23f2a', stroke: 0.06, y: 0.8 }],
+  ['Punch', { font: 'anton', weight: 400, size: 0.085, mode: 'pop', upper: true, highlight: '#5cf08b', stroke: 0.09, y: 0.74 }], ['One word', { font: 'archivo-black', weight: 400, size: 0.075, mode: 'word', upper: true, highlight: '#ffffff', stroke: 0.08, y: 0.66 }], ['Sing along', { font: 'montserrat', weight: 700, size: 0.055, mode: 'karaoke', color: '#bdbdbd', highlight: '#ffffff', stroke: 0.08 }],
+  ['Subtitle', { font: 'inter', weight: 500, size: 0.044, mode: 'plain', stroke: 0.07, y: 0.92 }], ['Handmade', { font: 'permanent-marker', weight: 400, size: 0.066, mode: 'highlight', highlight: '#ff9d5c', stroke: 0.08 }],
+] as [string, Partial<CaptionStyle>][]).map(([name, s]) => ({ name, style: { ...DEFAULT_CAPTION_STYLE, ...s } }));
+
+export const SHAPES: { name: string; g: G }[] = [
+  { name: 'Arrow', g: { kind: 'arrow', w: 0.2, h: 0.14, color: '#e23f2a', animIn: pop('slide-right', 0.3) } }, { name: 'Circle around', g: { kind: 'ellipse', w: 0.2, h: 0.3, color: '#e23f2a', filled: false, stroke: 0.012, animIn: pop('pop', 0.3) } }, { name: 'Box around', g: { kind: 'rect', w: 0.3, h: 0.25, color: '#f2c230', filled: false, stroke: 0.01, radius: 0.12, animIn: pop('fade', 0.25) } },
+  { name: 'Block', g: { kind: 'rect', w: 0.36, h: 0.2, color: '#181713', opacity: 0.8 } }, { name: 'Disc', g: { kind: 'ellipse', w: 0.18, h: 0.32, color: '#f2c230' } }, { name: 'Line', g: { kind: 'line', w: 0.4, h: 0.01, color: '#ffffff' } },
+  { name: 'Star', g: { kind: 'star', w: 0.16, h: 0.28, color: '#f2c230', animIn: pop('spin', 0.5) } }, { name: 'Heart', g: { kind: 'heart', w: 0.16, h: 0.28, color: '#e23f2a', animIn: pop('pop', 0.35) } }, { name: 'Speech bubble', g: { kind: 'bubble', w: 0.3, h: 0.28, color: '#ffffff', animIn: pop('pop', 0.3) } },
+  { name: 'Tick', g: { kind: 'check', w: 0.16, h: 0.28, color: '#4fc46a', animIn: pop('pop', 0.3) } }, { name: 'Cross', g: { kind: 'cross', w: 0.16, h: 0.28, color: '#e23f2a', animIn: pop('pop', 0.3) } }, { name: 'Progress bar', g: { kind: 'progress', x: 0.5, y: 0.985, w: 1, h: 0.03, color: '#f2c230', radius: 0 } },
+];
+export const COVERS: { name: string; tip: string; g: G }[] = [
+  { name: 'Blur an area', tip: 'Hides a face or a number plate', g: { kind: 'blur', w: 0.2, h: 0.25, color: '#000000', amount: 0.5, radius: 1 } }, { name: 'Pixelate an area', tip: 'Hides a part behind large blocks', g: { kind: 'mosaic', w: 0.22, h: 0.2, color: '#000000', amount: 0.4 } }, { name: 'Spotlight', tip: 'Darkens everything around it', g: { kind: 'spotlight', w: 0.3, h: 0.5, color: '#000000', amount: 0.5, animIn: pop('fade', 0.4), animOut: pop('fade', 0.4) } },
+];
+const NAMES: Record<string, string> = { rect: 'Box', ellipse: 'Ellipse', arrow: 'Arrow', line: 'Line', star: 'Star', heart: 'Heart', bubble: 'Speech bubble', check: 'Tick', cross: 'Cross', emoji: 'Emoji', blur: 'Blurred area', mosaic: 'Pixelated area', spotlight: 'Spotlight', progress: 'Progress bar' };
+export const graphicName = (g: { kind: string }) => NAMES[g.kind] ?? 'Shape';
+export const EMOJI = '😂 🤣 😍 🥰 😎 🤯 😱 😭 😡 🤔 🙄 😴 🤩 🥳 😬 🫠 👀 👍 👎 👏 🙌 🙏 💪 👉 👈 👇 ☝️ ✌️ 🤝 🔥 ✨ ⭐️ 💥 💯 ❤️ 💔 💀 👻 🎉 🎁 🏆 🥇 🎯 🚀 💡 ⚡️ 💰 📈 📉 🔔 🔒 ⏰ ✅ ❌ ❓ ❗️ 🚨 🎬 🎵 🎮 📷 💻 📱 🍕 ☕️ 🌍 🌈 ☀️ 🌙 🐶 🐱 🦄'.split(' ');
