@@ -15,7 +15,7 @@ Not in the video: the Christmas rooms. Release: no fixed date, the December 25 d
 | Opus 5.6 | `claudeAgent`, `effort` | done (03-07, 41) | **running** (editors 01-06, started 12:16) |
 | Sonnet 5.6 | `claudeAgent`, `effort` | done (09-14) | to do: 6 levels |
 | GPT-6.3 Astra | `codex`, `reasoningEffort` | done (15-21) | 07-12 done (low to ultra). **Running**: 13 persistent (24 Dec 16:47) |
-| Gemini 4 Neon | `cursor` (shown as Grok Build), model `gemini-4-neon`, `reasoning_effort` | 42 low, 43 medium done. **Running**: 44 high, 45 xhigh (24 Dec 19:17, Jan's go for all four at once) | done (14 low, 15 medium, 16 high, 17 xhigh) |
+| Gemini 4 Neon | `cursor` (shown as Grok Build), model `gemini-4-neon`, `reasoning_effort` | 42 low, 43 medium, 44 high done. **Running**: 45 xhigh (24 Dec 19:17, Jan's go for all four at once) | done (14 low, 15 medium, 16 high, 17 xhigh) |
 
 Ultracode means `effort: xhigh` plus `ultracode: true`. Gemini has no max or ultra level. Antigravity can't be used and is not needed.
 
@@ -63,6 +63,7 @@ Private GitHub repository: `ski043/ai-reasoning-levels` (Jan asked for it on 24 
 **Gemini hotel rooms** (cost: `tests/cursor-editor-usage.py room-NN <thread id start>`; booking test and photos: `tests/check.sh NN S`, `tests/room-buttons.mjs`, `tests/room-photos.mjs` from `S/pw`; built copy goes to `homepage/rooms/`):
 - 42 low "Suite 42: The Abyssal Observatory": 71/71, 8.6 min, $1.12 (cheapest of all rooms), 60 fps, no skill or MCP server used. Very dark, simple blocky furniture. Red button: a searchlight and a "leviathan" that is really flat boxes, partly poking through the wall into the room. It says itself it never looked at its room. Switch, repeat press and booking window work.
 - 43 medium "The Bathysphere Suite": 71/71, 16.5 min, $2.18, 60 fps, no skill or MCP server used. Clearly better than low: round brass cabin, big window with jellyfish, fish, bubbles. Red button: a glowing sea creature swims past outside, other colour each time; simple shape. Switch and red button also work inside the room. Bed is plain, side window is a flat blue disc. It tested itself in Chrome.
+- 44 high "Suite 44: The Bathysphere Conservatory": 71/71, 24.8 min, $3.19, 60 fps, no skill or MCP server used. Best Gemini room so far: arches, wide window with glowing jellyfish, light patterns on the floor in the dark. Red button: sonar rings, alarm lights, then a huge shiny octopus rises at the window. Works again. It looked at its own screenshots and fixed two faults. Sound is off at first.
 - After photos: `tests/room-sheet.sh NN`, `tests/save-room.sh NN S`.
 - Homepage: add a Gemini column when all four rooms are done.
 
