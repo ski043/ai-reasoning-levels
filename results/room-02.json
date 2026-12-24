@@ -1,0 +1,31 @@
+{
+  "passed": 32,
+  "total": 32,
+  "groups": {
+    "basics": {
+      "passed": 9,
+      "total": 9
+    },
+    "invalid requests": {
+      "passed": 14,
+      "total": 14
+    },
+    "100 guests at once": {
+      "passed": 3,
+      "total": 3
+    },
+    "price tampering": {
+      "passed": 3,
+      "total": 3
+    },
+    "cancel while booking": {
+      "passed": 1,
+      "total": 1
+    },
+    "power cut": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "failures": []
+}
