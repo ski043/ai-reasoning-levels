@@ -13,7 +13,7 @@ Christmas rooms: dropped on 24 Dec at 11:55, but at 20:15 Jan asked for Gemini's
 | Model | T3 provider and options | Hotel | Video editor |
 |---|---|---|---|
 | Opus 5.6 | `claudeAgent`, `effort` | done (03-07, 41) | **running** (editors 01-06, started 12:16) |
-| Sonnet 5.6 | `claudeAgent`, `effort` | done (09-14) | 18 low, 19 medium, 20 high done. **Running** (since 24 Dec 21:46, Jan's go): 21 xhigh (fbddd0b9). Max and Ultracode left out on purpose: they could run for many hours like 05 and 06 |
+| Sonnet 5.6 | `claudeAgent`, `effort` | done (09-14) | 18 low, 19 medium, 20 high done. **Running** (since 24 Dec 21:46, Jan's go): 22 max, 23 Ultracode (since 23:52). 21 xhigh ended, not tested yet |
 | GPT-6.3 Astra | `codex`, `reasoningEffort` | done (15-21) | done (07-13) |
 | Gemini 4 Neon | `cursor` (shown as Grok Build), model `gemini-4-neon`, `reasoning_effort` | done (42 low, 43 medium, 44 high, 45 xhigh) | done (14 low, 15 medium, 16 high, 17 xhigh) |
 
@@ -80,6 +80,15 @@ Private GitHub repository: `ski043/ai-reasoning-levels` (Jan asked for it on 24 
   - All four side by side: `photos/gemini-christmas-levels.jpg` (low, medium / high, xhigh). Total $9.76. GPT Christmas high and xhigh offered to Jan, unanswered.
   - More views and the surprise from other viewpoints: `tests/room-views.mjs`.
 - 24 Dec 20:25: Opus max (05) and Ultracode (06) still running after 8 h; copies of both passed 89/89 at 20:20. Estimated cost so far $135 and $600. I suggested stopping; **Jan: "leave em"**, so let both run to their own end.
+
+**24 Dec 23:50, Jan: every model must do every level in all three tests, then test.** Christmas is on again.
+- 05 Opus max editor: STOPPED by us at 23:50 after 11 h 35 min (Jan agreed). Say so in the video. Its final version still has to be tested; the 20:20 copy (89/89) no longer exists, only its score.
+- 06 Opus Ultracode editor may run until 00:45, then stop it (scheduled task).
+- 21 Sonnet xhigh editor finished ("Kerf", third with this name, 1 h 54 min), test still to do.
+- Stopped Christmas rooms 26, 27, 32, 33 are run again from zero in new folders 50-53.
+- Started 23:52: 50 Opus max Christmas (fb390742), 51 Opus Ultracode Christmas (e16b2930), 36 GPT high Christmas (a9b15eb0), editor 22 Sonnet max (bd7d70ed), editor 23 Sonnet Ultracode (b3f94c52).
+- QUEUE, start one whenever a run ends (at most 6 at once, never below 20 GB free), in this order: 37 GPT xhigh Christmas (project mcp:bdec42ce-e057-4ff2-852e-3056cd058705), 52 Sonnet max Christmas (mcp:6b47afb7-22a2-46fd-b558-6e2b61e5ed71), 53 Sonnet Ultracode Christmas (mcp:552f0a30-6b6c-4a2c-89f5-ee5e2d437ef7), 38 GPT max (mcp:687ebcde-1993-4c05-977d-1947f9c7ecf8), 39 GPT ultra (mcp:4bbe91c3-73ad-4084-8604-206a9b97a73e), 40 GPT persistent (mcp:d7c9f7d7-b8ff-4749-9071-c4a8b824a9dc).
+- Also to do: full test of 34 and 35; Christmas rooms and all editors on the homepage.
 
 ## Rules for every run
 
