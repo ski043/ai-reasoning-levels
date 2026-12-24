@@ -1,0 +1,119 @@
+.timeline { position: relative; display: flex; flex-direction: column; min-height: 0; background: var(--bg-1); }
+.tl-bar { display: flex; align-items: center; gap: 2px; height: 40px; padding: 0 10px; flex: none; border-bottom: 1px solid var(--line); }
+.tl-bar .tools { display: flex; gap: 2px; }
+.tl-bar .zoom { width: 108px; margin: 0 2px; }
+.tl-scroll { position: relative; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: none; touch-action: none; }
+.tl-scroll.tool-blade .lane-items { cursor: crosshair; }
+.tl-scroll.tool-hand { cursor: grab; }
+.tl-scroll.tool-hand .clip, .tl-scroll.tool-hand .clip * { cursor: grab; }
+.tl-content { position: relative; }
+
+.tl-ruler { position: sticky; top: 0; z-index: 30; background: var(--bg-1); box-shadow: 0 1px 0 var(--line); --header: 132px; }
+.tl-ruler .scale { position: sticky; left: 132px; display: block; margin-left: 132px; pointer-events: none; }
+.tl-corner { position: absolute; }
+.tl-corner::before { content: ''; position: fixed; }
+.ruler-hit { position: absolute; left: 132px; right: 0; top: 0; bottom: 0; cursor: ew-resize; }
+.tl-ruler > .tl-corner { position: sticky; float: left; left: 0; width: 132px; height: 27px; background: var(--bg-1); z-index: 3; box-shadow: 1px 0 0 var(--line); }
+.tl-ruler > .scale { margin-left: 0; }
+.range-band { position: absolute; margin-left: 132px; top: 0; height: 5px; background: var(--accent); border-radius: 2px; pointer-events: none; }
+.range-band b { position: absolute; top: 0; width: 9px; height: 15px; background: var(--accent); pointer-events: auto; cursor: ew-resize; }
+.range-band b:first-child { left: 0; border-radius: 2px 0 6px 0; }
+.range-band b:last-child { right: 0; border-radius: 0 2px 0 6px; }
+.marker { position: absolute; z-index: 2; margin-left: 132px; bottom: 0; transform: translateX(-5px); display: flex; align-items: center; gap: 4px; height: 16px; color: var(--c); font-size: 10.5px; font-weight: 600; white-space: nowrap; }
+.marker i { width: 10px; height: 13px; background: var(--c); clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%); }
+.marker span { padding: 0 4px; border-radius: 3px; background: var(--bg-1); max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+.marker:hover { z-index: 3; filter: brightness(1.15); }
+
+.tl-rows { position: relative; }
+.lane { position: absolute; left: 0; right: 0; }
+.lane-items { position: absolute; left: 132px; right: 0; top: 0; bottom: 0; }
+.lane::before { content: ''; position: absolute; left: 132px; right: 0; top: 0; bottom: 0; background: rgba(255, 255, 255, .018); }
+.lane.main::before { background: rgba(255, 255, 255, .042); }
+.lane.target::before { background: var(--accent-soft); box-shadow: inset 0 0 0 1px rgba(255, 178, 36, .5); }
+.track { position: sticky; left: 0; z-index: 12; display: flex; align-items: center; gap: 6px; width: 132px; height: 100%; padding: 0 4px 0 11px; background: var(--bg-1); color: var(--text-2); box-shadow: 1px 0 0 var(--line); font-size: 11.5px; font-weight: 550; }
+.track > svg { flex: none; color: var(--text-3); }
+.lane.main .track { color: var(--text); background: var(--bg-2); }
+.track .cutoff { flex: 1; }
+.track > div { display: flex; position: absolute; right: 3px; padding-left: 5px; background: inherit; }
+.track button { display: none; place-items: center; width: 20px; height: 22px; border-radius: 4px; color: var(--text-3); }
+.lane:hover .track button, .track:focus-within button, .track button.on, .lane.main .track button { display: grid; }
+.track button:hover { background: var(--bg-3); color: var(--text); }
+.track button.on { color: var(--accent); }
+.track button.muted.on, .track button.hidden.on { color: var(--danger); }
+.newlane { position: absolute; left: 132px; right: 0; height: 24px; display: flex; align-items: center; padding-left: 14px; color: var(--accent); font-size: 11.5px; font-weight: 600; background: var(--accent-soft); box-shadow: inset 0 0 0 1px rgba(255, 178, 36, .45); pointer-events: none; z-index: 6; }
+
+/* ---- clips ---- */
+.clip { position: absolute; top: 0; border-radius: 5px; overflow: clip; background: color-mix(in srgb, var(--hue) 82%, #000 18%); touch-action: none; }
+/* With an inherited radius Chrome cannot reuse styles, and hundreds of clips make zooming slow. */
+.clip::after { content: ''; position: absolute; inset: 0; border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .11); pointer-events: none; }
+.clip:hover::after { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
+.clip.selected { z-index: 3; }
+.clip.selected::after { box-shadow: inset 0 0 0 2px var(--accent); }
+.clip.titles, .clip.shapes, .clip.adjustments, .clip.cues { background: var(--hue); }
+.clip.block { pointer-events: none; }
+.clip.dimmed { filter: saturate(.25) brightness(.62); }
+.clip.lifted { opacity: .72; z-index: 4; }
+.clip.aimed::after { box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 999px rgba(255, 178, 36, .22); }
+.clip.locked { background-image: repeating-linear-gradient(135deg, transparent 0 7px, rgba(0, 0, 0, .22) 7px 14px); }
+.gliding .clip:not(.lifted), .gliding .cutmark { transition: left 170ms cubic-bezier(.2, .75, .3, 1); }
+.clip > canvas { position: absolute; top: 0; pointer-events: none; }
+.clip .label { position: sticky; left: 137px; z-index: 1; display: inline-flex; align-items: center; gap: 5px; max-width: calc(100% - 8px); height: 17px; margin: 3px 0 0 5px; padding: 0 5px; border-radius: 4px; font-size: 11px; font-weight: 600; line-height: 17px; color: #fff; pointer-events: none; overflow: hidden; }
+.clip .label > svg { flex: none; }
+.clip .label .camera { flex: none; min-width: 13px; height: 13px; padding: 0 3px; border-radius: 3px; background: rgba(255, 255, 255, .88); color: #17191c; font-size: 10px; font-weight: 750; line-height: 13px; text-align: center; }
+.clip .label > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.clip .label em { display: inline-flex; align-items: center; gap: 3px; font-style: normal; color: #ffd98a; flex: none; }
+.clip.clips .label, .clip.overlays .label { background: rgba(10, 12, 14, .58); }
+.clip.titles .label, .clip.shapes .label, .clip.adjustments .label, .clip.cues .label { height: calc(100% - 6px); padding: 0 3px; }
+.clip .missing { position: absolute; left: 8px; bottom: 6px; color: #ffd0c9; font-size: 11px; font-weight: 600; }
+.clip .edge { position: absolute; top: 0; bottom: 0; width: 7px; cursor: ew-resize; z-index: 3; }
+.clip .edge.start { left: 0; }
+.clip .edge.end { right: 0; }
+.clip .edge::after { content: ''; position: absolute; top: 0; bottom: 0; width: 5px; background: var(--accent); opacity: 0; }
+.clip .edge.start::after { left: 0; }
+.clip .edge.end::after { right: 0; }
+.clip .edge:hover::after { opacity: 1; }
+.clip.selected .edge::after { opacity: .9; }
+.tool-blade .clip .edge, .tool-hand .clip .edge, .tool-blade .clip .fade, .tool-blade .clip .volume { pointer-events: none; }
+.clip .fade { position: absolute; top: 2px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .55); cursor: ew-resize; opacity: 0; z-index: 4; transition: opacity var(--quick); }
+.clip .fade::after { content: ''; position: absolute; inset: -4px; }
+.clip:hover .fade, .clip.selected .fade { opacity: 1; }
+.clip .fades { position: absolute; left: 0; top: 0; pointer-events: none; }
+.clip .fades path { fill: rgba(8, 9, 11, .62); }
+.clip .volume { position: absolute; left: 0; right: 0; pointer-events: none; }
+.clip .volume i { position: absolute; left: 0; right: 0; height: 9px; margin-top: -4.5px; pointer-events: auto; cursor: ns-resize; }
+.clip .volume i::after { content: ''; position: absolute; left: 0; right: 0; top: 4px; height: 1px; background: rgba(255, 255, 255, .5); }
+.clip:hover .volume i::after, .clip.selected .volume i::after { background: rgba(255, 255, 255, .92); }
+.clip .volume i:hover::after { height: 2px; background: var(--accent); }
+.clip .keymark { position: absolute; bottom: 5px; width: 9px; height: 9px; margin-left: -4.5px; background: var(--accent); transform: rotate(45deg); border-radius: 1.5px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .55); cursor: ew-resize; z-index: 5; }
+.clip .bladeline { position: absolute; top: 0; bottom: 0; width: 1.5px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .4); pointer-events: none; z-index: 6; }
+
+.cutmark { position: absolute; z-index: 5; }
+.cutmark.add { display: grid; place-items: center; width: 17px; height: 17px; margin: -8.5px; border-radius: 6px; background: var(--text); color: var(--bg-0); opacity: 0; transition: opacity var(--quick), transform var(--quick); }
+.cutmark.add:hover, .clip:has(> .edge.start:hover) + .cutmark.add, .clip:has(> .edge.end:hover) + .clip + .cutmark.add, .clip:has(> .edge.end:hover) + .cutmark + .clip + .cutmark.add { opacity: 1; }
+.cutmark.add:hover { transform: scale(1.08); }
+.dragging .cutmark.add { visibility: hidden; }
+.tool-blade .cutmark.add, .tool-hand .cutmark.add { display: none; }
+.cutmark.has { top: 0; display: grid; place-items: center; border-radius: 4px; background: rgba(14, 16, 18, .42); box-shadow: inset 0 0 0 1px rgba(236, 233, 226, .7); pointer-events: none; }
+/* Above the grip the edges of the clips stay in reach. */
+.cutmark.has .grip { position: absolute; inset: 36% 0 0; pointer-events: auto; cursor: pointer; }
+.tool-blade .cutmark.has .grip, .tool-hand .cutmark.has .grip { pointer-events: none; }
+.cutmark.has svg { width: min(100%, 20px); height: 15px; padding: 0 2px; fill: var(--text); pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .6)); }
+.cutmark.has:has(> .grip:hover) { background: rgba(14, 16, 18, .55); }
+.cutmark.has.selected { background: rgba(255, 178, 36, .38); box-shadow: inset 0 0 0 2px var(--accent); }
+.cutmark b { position: absolute; top: 0; bottom: 0; width: 6px; cursor: ew-resize; }
+.cutmark b:first-child { left: -1px; }
+.cutmark b:last-child { right: -1px; }
+
+.playhead, .skimhead { position: absolute; left: 0; top: 0; bottom: 0; width: 0; z-index: 11; pointer-events: none; will-change: transform; }
+.playhead::before { content: ''; position: absolute; left: -.75px; top: 14px; bottom: 0; width: 1.5px; background: var(--accent); }
+.playhead i { position: sticky; top: 13px; display: block; left: 0; width: 13px; height: 14px; margin-left: -6.5px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%); }
+.playhead { z-index: 31; clip-path: none; }
+.skimhead::before { content: ''; position: absolute; left: -.5px; top: 27px; bottom: 0; width: 1px; background: #ff5fa2; }
+.guide { position: absolute; top: 27px; bottom: 0; width: 1.5px; margin-left: -.75px; background: #ff5fa2; z-index: 14; pointer-events: none; }
+.tl-range { position: absolute; background: rgba(255, 178, 36, .075); box-shadow: inset 1px 0 0 rgba(255, 178, 36, .6), inset -1px 0 0 rgba(255, 178, 36, .6); pointer-events: none; z-index: 5; }
+.marquee { position: absolute; z-index: 15; background: rgba(255, 178, 36, .12); box-shadow: inset 0 0 0 1px var(--accent); pointer-events: none; }
+.ghost { position: absolute; z-index: 16; display: flex; align-items: flex-start; padding: 4px 9px; border-radius: 6px; background: var(--hue); box-shadow: 0 10px 28px rgba(0, 0, 0, .5), inset 0 0 0 1.5px rgba(255, 255, 255, .5); font-size: 11.5px; font-weight: 620; pointer-events: none; overflow: hidden; white-space: nowrap; }
+.tl-note { position: fixed; z-index: 90; padding: 4px 8px; border-radius: 6px; background: #f0ede6; color: #17181a; font-size: 11.5px; font-weight: 600; pointer-events: none; white-space: pre; box-shadow: 0 5px 16px rgba(0, 0, 0, .45); }
+.tl-empty { position: absolute; left: 0; right: 0; bottom: 0; top: 27px; display: flex; align-items: center; justify-content: center; gap: 16px; color: var(--text-2); pointer-events: none; }
+.tl-empty > * { pointer-events: auto; }
+.tl-empty strong { color: var(--text); font-weight: 620; }

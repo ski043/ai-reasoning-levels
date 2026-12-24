@@ -1,0 +1,9 @@
+node_modules/
+dist/
+data/
+.cache/
+tests/.media/
+assets/speech/
+*.log
+.DS_Store
+.claude/

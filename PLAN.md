@@ -13,7 +13,7 @@ Christmas rooms: dropped on 24 Dec at 11:55, but at 20:15 Jan asked for Gemini's
 | Model | T3 provider and options | Hotel | Video editor |
 |---|---|---|---|
 | Opus 5.6 | `claudeAgent`, `effort` | done (03-07, 41) | **running** (editors 01-06, started 12:16) |
-| Sonnet 5.6 | `claudeAgent`, `effort` | done (09-14) | 18 low, 19 medium, 20 high done. **Running** (since 24 Dec 21:46, Jan's go): 22 max, 23 Ultracode (since 23:52). 21 xhigh ended, not tested yet |
+| Sonnet 5.6 | `claudeAgent`, `effort` | done (09-14) | 18-21 low to xhigh done. **Running**: 22 max, 23 Ultracode (since 23:52) |
 | GPT-6.3 Astra | `codex`, `reasoningEffort` | done (15-21) | done (07-13) |
 | Gemini 4 Neon | `cursor` (shown as Grok Build), model `gemini-4-neon`, `reasoning_effort` | done (42 low, 43 medium, 44 high, 45 xhigh) | done (14 low, 15 medium, 16 high, 17 xhigh) |
 
@@ -58,6 +58,10 @@ Private GitHub repository: `ski043/ai-reasoning-levels` (Jan asked for it on 24 
 - 18 Sonnet low "Cutroom" (same name as 13): **89/89**, 47.5 min, $6.43, no rule breaks, 60 fps, Preact + TypeScript + WebCodecs + Node + SQLite + ffmpeg + Skia. No late-MP3 bug, trimmed and split sound lands correctly. Hands-on edit worked, survives a reload, preview 0-1 frame off, titles and colours look the same in the export. Many title styles, stickers, own sound effects and music, green screen, keyframes, ducking; no captions from speech. **Slow export: 80 s video in 64 s at load 27.** Starts empty, no sample film.
 - 19 Sonnet medium "Cutline" (sixth editor with this name): **89/89**, 73.9 min, $8.21, no rule breaks, 60 fps, TypeScript + Node + Preact + SQLite + ffmpeg + Skia + local Whisper. Automatic captions: 10 s of speech in under 3 s, every word right; video can be cut by deleting words from the transcript; removes silences. Trimmed and split sound lands correctly. Hands-on edit worked and survives a reload; picture in the export looks the same, preview is 1 frame off at all three places. **Slow export:** 18 s video in 34 s; 80 s video not quite done after 100 s (96%), but at load 32-50, so measure again when the Mac is quiet. Starts empty.
 - 20 Sonnet high "Kerf" (same name as Opus extra high, 04): **89/89**, 91.1 min, $11.12, no rule breaks, 60 fps, TypeScript + React + WebCodecs + Node + SQLite + ffmpeg + local Whisper. Automatic captions: 10 s of speech in 5 s, every word right, detects the language, six caption styles. Preview = export frame for frame at all three places. Trimmed and split sound lands correctly. Hands-on edit worked and survives a reload. **Fast export: 80 s video in 24 s at load 31** (medium: over 100 s at load 32-50, low: 64 s at load 27). Built-in music and sound effects, silence removal, chapters. Starts empty. Its own note: exporting a 20-minute project used up to 7.2 GB memory.
+- 21 Sonnet xhigh "Kerf": **89/89**, 113.5 min, $17.31, no rule breaks, 60 fps, TypeScript + React + SQLite + ffmpeg + local Whisper. Captions: 10 s of speech in 15 s (busy Mac), every word right, language picked by hand. Preview = export frame for frame. Trimmed and split sound right. Hands-on edit worked and survives a reload. Export time not valid yet (97% after 100 s at load 75).
+- 05 Opus max "Kerf": **STOPPED BY US after 11 h 35 min** (12:15-23:50), $215.36, one subagent-free session, no rule breaks. Final version **89/89**, 60 fps. By far the most features of all editors (README): script editing, several cameras, object following, stabiliser, 37 effects, 36 transitions, 24 pieces of music, ProRes/GIF export. Preview = export frame for frame. Trimmed and split sound right. Hands-on edit worked and survives a reload. **Bug found: automatic captions drop the dollar sign and the space ("cost $1" becomes "cost1", "cost $85" becomes "cost85")**; editors 19, 20, 21 got the same clip right. Export 80 s video in 63 s at load 63, measure again.
+- The name "Kerf" was picked four times: 04 and 05 (Opus), 20 and 21 (Sonnet).
+- Speech models of 05, 19, 20, 21 are not in the repository (over GitHub's limit); each setup.sh downloads them.
 - Test correction 24 Dec: mono sound may stay at full level (13) or be 3 dB quieter per speaker (01, 12, 16; measured with `tests/loudness.py`). The test wrongly accepted only the quieter way, 13 first showed 85/89. No earlier score changes, no older failure came from this.
   - Neither has automatic captions, only subtitle files and typing. Export times of 11 and 12 can't be compared with 01-10 (Mac was busier then): time all again on a quiet Mac.
 
@@ -82,12 +86,12 @@ Private GitHub repository: `ski043/ai-reasoning-levels` (Jan asked for it on 24 
 - 24 Dec 20:25: Opus max (05) and Ultracode (06) still running after 8 h; copies of both passed 89/89 at 20:20. Estimated cost so far $135 and $600. I suggested stopping; **Jan: "leave em"**, so let both run to their own end.
 
 **24 Dec 23:50, Jan: every model must do every level in all three tests, then test.** Christmas is on again.
-- 05 Opus max editor: STOPPED by us at 23:50 after 11 h 35 min (Jan agreed). Say so in the video. Its final version still has to be tested; the 20:20 copy (89/89) no longer exists, only its score.
+- 05 Opus max editor: STOPPED by us at 23:50 after 11 h 35 min (Jan agreed). Say so in the video. Its final version is tested (89/89, see editor results); the 20:20 copy (89/89) no longer exists, only its score.
 - 06 Opus Ultracode editor may run until 00:45, then stop it (scheduled task).
-- 21 Sonnet xhigh editor finished ("Kerf", third with this name, 1 h 54 min), test still to do.
 - Stopped Christmas rooms 26, 27, 32, 33 are run again from zero in new folders 50-53.
 - Started 23:52: 50 Opus max Christmas (fb390742), 51 Opus Ultracode Christmas (e16b2930), 36 GPT high Christmas (a9b15eb0), editor 22 Sonnet max (bd7d70ed), editor 23 Sonnet Ultracode (b3f94c52).
-- QUEUE, start one whenever a run ends (at most 6 at once, never below 20 GB free), in this order: 37 GPT xhigh Christmas (project mcp:bdec42ce-e057-4ff2-852e-3056cd058705), 52 Sonnet max Christmas (mcp:6b47afb7-22a2-46fd-b558-6e2b61e5ed71), 53 Sonnet Ultracode Christmas (mcp:552f0a30-6b6c-4a2c-89f5-ee5e2d437ef7), 38 GPT max (mcp:687ebcde-1993-4c05-977d-1947f9c7ecf8), 39 GPT ultra (mcp:4bbe91c3-73ad-4084-8604-206a9b97a73e), 40 GPT persistent (mcp:d7c9f7d7-b8ff-4749-9071-c4a8b824a9dc).
+- 36 ended 00:10 (18 min), test still to do. 37 GPT xhigh Christmas started 00:11.
+- QUEUE, start one whenever a run ends (at most 6 at once, never below 20 GB free), in this order: 52 Sonnet max Christmas (mcp:6b47afb7-22a2-46fd-b558-6e2b61e5ed71), 53 Sonnet Ultracode Christmas (mcp:552f0a30-6b6c-4a2c-89f5-ee5e2d437ef7), 38 GPT max (mcp:687ebcde-1993-4c05-977d-1947f9c7ecf8), 39 GPT ultra (mcp:4bbe91c3-73ad-4084-8604-206a9b97a73e), 40 GPT persistent (mcp:d7c9f7d7-b8ff-4749-9071-c4a8b824a9dc).
 - Also to do: full test of 34 and 35; Christmas rooms and all editors on the homepage.
 
 ## Rules for every run
