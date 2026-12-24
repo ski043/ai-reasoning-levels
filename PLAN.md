@@ -15,7 +15,7 @@ Not in the video: the Christmas rooms. Release: no fixed date, the December 25 d
 | Opus 5.6 | `claudeAgent`, `effort` | done (03-07, 41) | **running** (editors 01-06, started 12:16) |
 | Sonnet 5.6 | `claudeAgent`, `effort` | done (09-14) | to do: 6 levels |
 | GPT-6.3 Astra | `codex`, `reasoningEffort` | done (15-21) | 07-12 done (low to ultra). **Running**: 13 persistent (24 Dec 16:47) |
-| Gemini 4 Neon | `cursor` (shown as Grok Build), model `gemini-4-neon`, `reasoning_effort` | to do: low, medium, high, xhigh | 14 low, 15 medium, 16 high done. **Running**: 17 xhigh (24 Dec 17:11, Jan's go) |
+| Gemini 4 Neon | `cursor` (shown as Grok Build), model `gemini-4-neon`, `reasoning_effort` | to do: low, medium, high, xhigh | done (14 low, 15 medium, 16 high, 17 xhigh) |
 
 Ultracode means `effort: xhigh` plus `ultracode: true`. Gemini has no max or ultra level. Antigravity can't be used and is not needed.
 
@@ -57,6 +57,7 @@ Private GitHub repository: `ski043/ai-reasoning-levels` (Jan asked for it on 24 
   - Neither has automatic captions, only subtitle files and typing. Export times of 11 and 12 can't be compared with 01-10 (Mac was busier then): time all again on a quiet Mac.
 
 - 16 Gemini high, AGAIN "Cutline" (fourth with this name): 88/89, 30 min, $4.25, no skill or MCP server used, 60 fps, React + Zustand + Express + node:sqlite + ffmpeg, titles drawn by Skia. Same late-MP3 bug (0.08 s). Hands-on edit worked, survives a reload. **Titles are bold in the preview but regular weight in the export**, although its summary says pixel-for-pixel. Preview 0-1 frames off, colours slightly different. It says itself: rounded overlay corners and the "pop" title animation look different in the export. No captions feature found. 80 s export 43 s at load 49.
+- 17 Gemini xhigh, AGAIN "Cutline" (fifth with this name): **86/89, the lowest score so far.** 38.5 min, $6.21, no skill or MCP server used (the "dynamic tool" in the log is Cursor's own AwaitShell), 60 fps, React + Zustand + node:http + node:sqlite + ffmpeg + Skia titles. **Serious export bug: when the start of a clip or song is trimmed, its sound plays from second 0 of the video instead of its place on the timeline.** Splitting a clip does this to the second half. Measured with `tests/sound-position.py` (split at 2 s, second half moved to 4-6 s: its sound plays at 0-2 s, 4-6 s is silent; Editor 16 is right). That causes all three failed checks. Its own tests did not find it. Hands-on edit otherwise worked and survives a reload, preview 1 frame off, title slightly thinner in the export. Sound in the preview not checked. 80 s export 60 s at load 45.
 - Disk, 24 Dec 17:55: 28 GB free. Editor 05's temp folder in /private/tmp/claude-501 has 16 GB and is still in use. Start nothing new below 20 GB.
 
 ## Rules for every run

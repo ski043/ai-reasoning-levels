@@ -1,0 +1,93 @@
+{
+  "passed": 86,
+  "total": 89,
+  "groups": {
+    "start": {
+      "passed": 3,
+      "total": 3
+    },
+    "media": {
+      "passed": 15,
+      "total": 15
+    },
+    "broken files": {
+      "passed": 5,
+      "total": 5
+    },
+    "projects": {
+      "passed": 25,
+      "total": 25
+    },
+    "export: cuts and sizes": {
+      "passed": 9,
+      "total": 11
+    },
+    "export: titles, upright, 60 fps": {
+      "passed": 7,
+      "total": 7
+    },
+    "export: fades and volume, 24 fps": {
+      "passed": 4,
+      "total": 5
+    },
+    "export: many at once": {
+      "passed": 4,
+      "total": 4
+    },
+    "export: cancel": {
+      "passed": 5,
+      "total": 5
+    },
+    "server killed in the middle": {
+      "passed": 6,
+      "total": 6
+    },
+    "big file": {
+      "passed": 2,
+      "total": 2
+    },
+    "stop": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "failures": [
+    {
+      "test": "export: cuts and sizes: sound is in sync",
+      "detail": [
+        [
+          700,
+          0
+        ],
+        [
+          900,
+          0.505
+        ],
+        [
+          1100,
+          1.5050000000000001
+        ],
+        [
+          2000,
+          1.76
+        ],
+        [
+          0,
+          2.0549999999999997
+        ]
+      ]
+    },
+    {
+      "test": "export: cuts and sizes: music volume is right",
+      "detail": 0
+    },
+    {
+      "test": "export: fades and volume, 24 fps: three sounds at once keep their volume",
+      "detail": [
+        0.23736220874158026,
+        0.000005050577622548476,
+        0.25047005118142845
+      ]
+    }
+  ]
+}
