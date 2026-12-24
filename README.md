@@ -9,7 +9,7 @@ Material for a YouTube video. Every model gets the same prompt at every reasonin
 | `tests/` | The tests every result has to pass, plus cost and rule checks |
 | `results/` | Test scores as JSON |
 | `photos/` | Pictures of every room and editor |
-| `rooms/` | Source code of the 19 ocean hotel rooms |
+| `rooms/` | Source code of the finished ocean hotel rooms |
 | `editors/` | Source code of the finished video editors |
 | `homepage/` | Local page to walk through all rooms |
 
