@@ -15,7 +15,7 @@ Not in the video: the Christmas rooms. Release: no fixed date, the December 25 d
 | Opus 5.6 | `claudeAgent`, `effort` | done (03-07, 41) | **running** (editors 01-06, started 12:16) |
 | Sonnet 5.6 | `claudeAgent`, `effort` | done (09-14) | to do: 6 levels |
 | GPT-6.3 Astra | `codex`, `reasoningEffort` | done (15-21) | 07-12 done (low to ultra). **Running**: 13 persistent (24 Dec 16:47) |
-| Gemini 4 Neon | `cursor` (shown as Grok Build), model `gemini-4-neon`, `reasoning_effort` | to do: low, medium, high, xhigh | 14 low, 15 medium done. **Running**: 16 high, 17 xhigh (24 Dec 17:11, Jan's go) |
+| Gemini 4 Neon | `cursor` (shown as Grok Build), model `gemini-4-neon`, `reasoning_effort` | to do: low, medium, high, xhigh | 14 low, 15 medium, 16 high done. **Running**: 17 xhigh (24 Dec 17:11, Jan's go) |
 
 Ultracode means `effort: xhigh` plus `ultracode: true`. Gemini has no max or ultra level. Antigravity can't be used and is not needed.
 
@@ -55,6 +55,9 @@ Private GitHub repository: `ski043/ai-reasoning-levels` (Jan asked for it on 24 
 - 11 GPT max "Vela": 88/89, 46 min, $12.30, no rule breaks, 60 fps, React + TypeScript + Canvas + Web Audio + Node + SQLite + ffmpeg. Same late-MP3 bug (0.08 s). Opens with a sample film (Wildlands). Hands-on edit worked, preview shows exactly the exported frame (30/90/150), colours slightly different. 80 s export 12 s at load 33.
 - 12 GPT ultra "Forma" (same name as 07): **89/89, the first GPT editor without the late-MP3 bug.** 31 min, $21.58, 3 subagents (server, renderer, timeline), no rule breaks, 60 fps, same technology as 11. Opens with a sample film (Wild Horizons). Hands-on edit worked, preview on the exact exported frame, colours slightly different. 80 s export 16 s at load 29.
   - Neither has automatic captions, only subtitle files and typing. Export times of 11 and 12 can't be compared with 01-10 (Mac was busier then): time all again on a quiet Mac.
+
+- 16 Gemini high, AGAIN "Cutline" (fourth with this name): 88/89, 30 min, $4.25, no skill or MCP server used, 60 fps, React + Zustand + Express + node:sqlite + ffmpeg, titles drawn by Skia. Same late-MP3 bug (0.08 s). Hands-on edit worked, survives a reload. **Titles are bold in the preview but regular weight in the export**, although its summary says pixel-for-pixel. Preview 0-1 frames off, colours slightly different. It says itself: rounded overlay corners and the "pop" title animation look different in the export. No captions feature found. 80 s export 43 s at load 49.
+- Disk, 24 Dec 17:55: 28 GB free. Editor 05's temp folder in /private/tmp/claude-501 has 16 GB and is still in use. Start nothing new below 20 GB.
 
 ## Rules for every run
 
