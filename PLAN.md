@@ -14,8 +14,8 @@ Not in the video: the Christmas rooms. Release: no fixed date, the December 25 d
 |---|---|---|---|
 | Opus 5.6 | `claudeAgent`, `effort` | done (03-07, 41) | **running** (editors 01-06, started 12:16) |
 | Sonnet 5.6 | `claudeAgent`, `effort` | done (09-14) | to do: 6 levels |
-| GPT-6.3 Astra | `codex`, `reasoningEffort` | done (15-21) | 07 low done. **Running**: 08 medium, 09 high, 10 xhigh (started 24 Dec 15:45), 11 max (started 16:01). Next as slots free up: 12 ultra, 13 persistent |
-| Gemini 4 Neon | `cursor` (shown as Grok Build), model `gemini-4-neon`, `reasoning_effort` | to do: low, medium, high, xhigh | to do: low, medium, high, xhigh |
+| GPT-6.3 Astra | `codex`, `reasoningEffort` | done (15-21) | 07 low, 08 medium, 09 high, 10 xhigh done. **Running**: 11 max (24 Dec 16:01), 12 ultra (16:16). Next free slot: 13 persistent |
+| Gemini 4 Neon | `cursor` (shown as Grok Build), model `gemini-4-neon`, `reasoning_effort` | to do: low, medium, high, xhigh | **running**: 14 low, 15 medium (started 24 Dec 16:25, Jan's go). high and xhigh wait for Jan |
 
 Ultracode means `effort: xhigh` plus `ultracode: true`. Gemini has no max or ultra level. Antigravity can't be used and is not needed.
 
@@ -43,11 +43,16 @@ Private GitHub repository: `ski043/ai-reasoning-levels` (Jan asked for it on 24 
 - 03 Opus high, AGAIN "Offcut": 89/89, 68 min, $18.55, no rule breaks, 60 fps, Node + TypeScript + SQLite + React + WebGL/WebCodecs + ffmpeg. Import on the empty timeline adds clips by itself. (Test had one unfair check: extra field "look" clashed with its own feature; renamed to "testNote", all three repeated: 89/89.) Hands-on: `S/pw/hands.mjs` + `cmp.sh`.
 - 04 Opus xhigh "Kerf": 89/89, 144 min, $39.38, no rule breaks, 60 fps, Node + TypeScript + SQLite + React + ffmpeg, local speech model. First one with automatic captions from speech: tested, about 6 s for a 10 s clip, all words right, also in the export. ROUND 2 idea: same speech clip (`S/ed/fx/talk.mp4`) in all six.
 - 07 GPT-6.3 Astra low "Forma": **88/89**, 16 min, $3.01, no rule breaks, 60 fps, plain JavaScript + Canvas + Web Audio + Node + SQLite + ffmpeg. Failed "sound is in sync": an MP3 trimmed from the middle starts 0.062 s late in the export (WAV is exact; repeated and confirmed). Paused preview shows about 2 frames earlier than the export. ROUND 2: measure this preview offset in ALL editors, 01-04 were only compared by eye. No automatic captions, only SRT import/export. Hands-on: `tests/editor-hands-on.mjs`.
+- 08 GPT medium "Reelroom": 88/89, 17 min, $3.41, 60 fps, React + Canvas + Node + SQLite + ffmpeg. Same late-MP3 bug (0.08 s). Slowest export: 80 s of Full HD took over 100 s (07: 76 s, 01: 80 s, all on a busy Mac).
+- 09 GPT high "Rivet": 88/89, 31 min, $7.61, 60 fps, React + Vite + Node + SQLite + ffmpeg. Same late-MP3 bug. Opens with a finished sample film (Japan). First run 87: the cancel check counted ffmpeg that was making previews; check made fairer (`editor-test.mjs` waits for that first), repeated.
+- 10 GPT xhigh "Cutline": 88/89, 33 min, $8.01, 60 fps, React + Canvas + Web Audio + Node + SQLite + ffmpeg. Same late-MP3 bug. Opens with a sample film.
+- **Preview against export** (`tests/preview-offset.sh`, frames 30/90/150): Opus low exact to the frame, same colours. All four GPT editors 0-2 frames off and slightly different colours (the test clips have no colour tags; not checked with tagged clips). Still to measure: 02, 03, 04. No GPT editor so far has automatic captions.
+- 14 and 15 Gemini: opened no skill in the first minutes; check the whole log at the end. Jan's personal Cursor rule about uppercase labels was not switched off before the start.
 
 ## Rules for every run
 
 - Exact text of `prompts/video-editor.md` or `prompts/ocean.md`. Never change it between models.
-- Editor folders: `../ai-video-editors/editor-NN`, containing only `SPEC.md` and the clean settings (`tests/room-settings.json` for Claude, `tests/room-codex` for Astra). Make folders with `tests/new-editor.sh`. T3 projects ready: 11 mcp:fa80edee-4de8-41d6-b323-9dd157f77239, 12 mcp:d2c2a7ac-110c-400a-a5e7-47f5b5c5757d, 13 mcp:52606935-5a3f-4067-9cbd-5c8298dbc3de. Next free numbers: editor 14, room 42.
+- Editor folders: `../ai-video-editors/editor-NN`, containing only `SPEC.md` and the clean settings (`tests/room-settings.json` for Claude, `tests/room-codex` for Astra). Make folders with `tests/new-editor.sh`. T3 projects ready: 11 mcp:fa80edee-4de8-41d6-b323-9dd157f77239, 12 mcp:d2c2a7ac-110c-400a-a5e7-47f5b5c5757d, 13 mcp:52606935-5a3f-4067-9cbd-5c8298dbc3de. Next free numbers: editor 16, room 42.
 - Full thread per run, full access, root checkout, `notifyOnCompletion: true`. At most 6 at once, and none with less than 20 GB free.
 - Never write in a run's thread. Never change or delete an original. Test on copies.
 - Usage limit or crash from outside: run it again in a new folder and say so in the video.

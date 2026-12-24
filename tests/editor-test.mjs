@@ -147,6 +147,7 @@ await group("export: many at once", async (t) => {
 });
 const longP = () => proj({ width: 1920, height: 1080, clips: [0, 1, 2, 3].map((i) => clip(m.long.id, i * 40, 0, m.long.duration > 40 ? 40 : m.long.duration)) });
 await group("export: cancel", async (t) => {
+  for (let i = 0; i < 300 && tree(srv.pid).some(([, c]) => /ffmpeg/.test(c)); i++) await sleep(200); // Previews of uploads may still be in the making: that is not the export.
   const p = await J("POST", "/api/projects", longP()), e = await J("POST", `/api/projects/${p.j.id}/exports`); for (let i = 0; i < 100 && (await J("GET", `/api/exports/${e.j.id}`)).j.status !== "running"; i++) await sleep(100);
   t("file is not available before it is done", err(await J("GET", `/api/exports/${e.j.id}/file`), 409)); const d = await J("DELETE", `/api/exports/${e.j.id}`); t("cancels a running export", d.s === 200 && d.j.status === "cancelled", d); await sleep(1500);
   t("really stops the work", !tree(srv.pid).some(([, c]) => /ffmpeg/.test(c)), tree(srv.pid).map((x) => x[1])); t("stays cancelled, and cannot be cancelled twice", (await J("GET", `/api/exports/${e.j.id}`)).j.status === "cancelled" && err(await J("DELETE", `/api/exports/${e.j.id}`), 409)); t("unknown exports give 404", err(await J("GET", "/api/exports/nope"), 404) && err(await J("GET", "/api/exports/nope/file"), 404));

@@ -1,0 +1,186 @@
+{
+  "assets": [
+    {
+      "id": "0",
+      "name": "Golden Hour.mp4",
+      "file": "0.mp4",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 6,
+      "hasAudio": false
+    },
+    {
+      "id": "1",
+      "name": "Stillwater.mp4",
+      "file": "1.mp4",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4,
+      "hasAudio": false
+    },
+    {
+      "id": "2",
+      "name": "Misty Peaks.mp4",
+      "file": "2.mp4",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 5,
+      "hasAudio": false
+    },
+    {
+      "id": "3",
+      "name": "Pine Valley.mp4",
+      "file": "3.mp4",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4,
+      "hasAudio": false
+    },
+    {
+      "id": "4",
+      "name": "Last Light.mp4",
+      "file": "4.mp4",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 5,
+      "hasAudio": false
+    },
+    {
+      "id": "5",
+      "name": "Moonrise.mp4",
+      "file": "5.mp4",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 6,
+      "hasAudio": false
+    },
+    {
+      "id": "music",
+      "file": "music.m4a",
+      "name": "Wanderlust.m4a",
+      "duration": 30,
+      "hasAudio": true,
+      "width": null,
+      "height": null,
+      "type": "audio"
+    }
+  ],
+  "project": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "name": "Into the Wild",
+    "clips": [
+      {
+        "id": "scene-0",
+        "mediaId": "0",
+        "start": 0,
+        "in": 0,
+        "out": 6,
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      {
+        "id": "scene-1",
+        "mediaId": "1",
+        "start": 6,
+        "in": 0,
+        "out": 4,
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      {
+        "id": "scene-2",
+        "mediaId": "2",
+        "start": 10,
+        "in": 0,
+        "out": 5,
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      {
+        "id": "scene-3",
+        "mediaId": "3",
+        "start": 15,
+        "in": 0,
+        "out": 4,
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      {
+        "id": "scene-4",
+        "mediaId": "4",
+        "start": 19,
+        "in": 0,
+        "out": 5,
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      {
+        "id": "scene-5",
+        "mediaId": "5",
+        "start": 24,
+        "in": 0,
+        "out": 6,
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 1
+      }
+    ],
+    "audio": [
+      {
+        "id": "score",
+        "mediaId": "music",
+        "start": 0,
+        "in": 0,
+        "out": 30,
+        "fadeIn": 0.4,
+        "fadeOut": 2,
+        "volume": 0.78
+      }
+    ],
+    "titles": [
+      {
+        "font": "Cinema",
+        "size": 0.18,
+        "x": 0.5,
+        "y": 0.5,
+        "color": "#ffffff",
+        "spacing": 0.04,
+        "shadow": true,
+        "fadeIn": 0.5,
+        "fadeOut": 0.55,
+        "id": "opening",
+        "text": "INTO THE WILD",
+        "start": 0.5,
+        "end": 5.5
+      },
+      {
+        "font": "Modern",
+        "size": 0.053,
+        "x": 0.5,
+        "y": 0.5,
+        "color": "#ffffff",
+        "spacing": 0.22,
+        "shadow": true,
+        "fadeIn": 0.5,
+        "fadeOut": 0.55,
+        "id": "credits",
+        "text": "A FILM BY YOU",
+        "start": 25.5,
+        "end": 29.5
+      }
+    ]
+  }
+}
