@@ -1,5 +1,5 @@
 // The AI Hotel homepage. Start with: node server.mjs   Opens on http://localhost:5170
-// It also starts all 19 rooms (copies in ./rooms), each on port 51<room number>.
+// It also starts all 23 rooms (copies in ./rooms), each on port 51<room number>.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -8,7 +8,7 @@ import { spawn } from "node:child_process";
 const HERE = import.meta.dirname, PHOTOS = path.join(HERE, "..", "results"), PORT = 5170;
 
 const LEVELS = [["low", "Low"], ["medium", "Medium"], ["high", "High"], ["xhigh", "Extra high"], ["max", "Max"], ["ultra", "Ultra"], ["persistent", "Persistent"]];
-const MODELS = [["opus", "Opus 5.6"], ["sonnet", "Sonnet 5.6"], ["astra", "GPT-6.3 Astra"]];
+const MODELS = [["opus", "Opus 5.6"], ["sonnet", "Sonnet 5.6"], ["astra", "GPT-6.3 Astra"], ["gemini", "Gemini 4 Neon"]];
 // room, model, level, name, minutes, dollars at API prices, cover photo
 const ROOMS = [
   ["03", "opus", "low", "The Drowned Light", 32, 6.13], ["04", "opus", "medium", "The Keeper's Light", 46, 8.38],
@@ -21,6 +21,8 @@ const ROOMS = [
   ["17", "astra", "high", "Manta Suite", 16.5, 3.54], ["18", "astra", "xhigh", "The Manta Suite", 24.5, 5.45],
   ["19", "astra", "max", "Whalesong Suite", 30.3, 7.99], ["20", "astra", "ultra", "The Manta Suite", 25.4, 11.44],
   ["21", "astra", "persistent", "Aurelia Suite", 81.5, 23.26],
+  ["42", "gemini", "low", "The Abyssal Observatory", 8.6, 1.12], ["43", "gemini", "medium", "The Bathysphere Suite", 16.5, 2.18],
+  ["44", "gemini", "high", "The Bathysphere Conservatory", 24.8, 3.19], ["45", "gemini", "xhigh", "The Bathysphere Observatory", 28.5, 4.17],
 ].map(([id, model, level, name, min, usd, cover = "1-enter"]) => {
   const t = JSON.parse(fs.readFileSync(path.join(PHOTOS, `room-${id}.json`), "utf8"));
   const photos = fs.readdirSync(path.join(PHOTOS, `room-${id}`)).filter((f) => f.endsWith(".png")).sort();
@@ -44,7 +46,7 @@ const home = () => page("The AI Hotel", `
 main{max-width:1680px;margin:auto;padding:40px 32px 80px}
 h1{font-size:clamp(40px,5vw,76px);font-weight:900;letter-spacing:-.04em;line-height:1}
 .intro{color:var(--dim);font-size:18px;max-width:62ch;margin:14px 0 28px}
-.grid{display:grid;grid-template-columns:120px repeat(3,minmax(200px,1fr));gap:28px 20px}
+.grid{display:grid;grid-template-columns:120px repeat(${MODELS.length},minmax(200px,1fr));gap:28px 20px}
 .head{position:sticky;top:0;z-index:1;background:var(--bg);padding:14px 0;border-bottom:1px solid var(--line)}
 .head h2{font-size:24px;font-weight:900;letter-spacing:-.02em}.head p{color:var(--dim)}
 .level{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
@@ -75,7 +77,7 @@ iframe{flex:1;width:100%;border:0;background:#000}
 #photos{flex:1;overflow:auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:12px;align-content:start}
 #photos img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}[hidden]{display:none!important}
 `, `<header><a class="btn" href="/">← All rooms</a>
-<nav aria-label="Model">${MODELS.map(([m, n]) => { const t = find(m, r.level) ?? find(m, "ultra"); return `<a href="/room/${t.id}"${m === r.model ? ' aria-current="page"' : ""}>${n}</a>`; }).join("")}</nav>
+<nav aria-label="Model">${MODELS.map(([m, n]) => { const t = find(m, r.level) ?? ROOMS.findLast((x) => x.model === m); return `<a href="/room/${t.id}"${m === r.model ? ' aria-current="page"' : ""}>${n}</a>`; }).join("")}</nav>
 <nav aria-label="Reasoning level">${ROOMS.filter((x) => x.model === r.model).map((x) => `<a href="/room/${x.id}"${x === r ? ' aria-current="page"' : ""}>${levelName(x)}</a>`).join("")}</nav>
 <p class="info"><b>${esc(r.name)}</b> <span>${money(r.usd)}, ${time(r.min)}, ${r.passed}/${r.total} checks</span></p>
 <button id="toggle" style="min-width:76px">Photos</button><a class="btn" id="alone" target="_blank">Room only ↗</a></header>
