@@ -91,7 +91,8 @@ Private GitHub repository: `ski043/ai-reasoning-levels` (Jan asked for it on 24 
 - Stopped Christmas rooms 26, 27, 32, 33 are run again from zero in new folders 50-53.
 - Started 23:52: 50 Opus max Christmas (fb390742), 51 Opus Ultracode Christmas (e16b2930), 36 GPT high Christmas (a9b15eb0), editor 22 Sonnet max (bd7d70ed), editor 23 Sonnet Ultracode (b3f94c52).
 - 36 GPT high Christmas "Aurora Suite": 71/71, 18.2 min, $3.63, 60 fps. Illustrated look: big dressed tree, round window with northern lights and village, bed, bookshelves, fireplace. Red button: a large golden and ice snowflake turns in front of the window, snow in the room; repeat press works, small surprise. Switch leaves tree and garland glowing. Armchair corner is plain.
-- 37 GPT xhigh Christmas started 00:11.
+- 37 GPT xhigh Christmas "The North Star": 71/71, 27.2 min, $7.35, 60 fps. Clearly richer than high: fireplace with real-looking fire, arched window with moon and village, bed, clock, patterned carpet. Red button: a big toy steam train full of presents drives around the carpet and the camera moves to it; repeat press works. Best GPT Christmas room so far.
+- 00:38: only 16 GB free. NOTHING NEW STARTED. Asked Jan at 00:15 to delete the temp folders in /private/tmp/claude-501 of editor-05 and rooms 08, 24, 25, 26 (22 GB); no answer yet. Start the queue when at least 20 GB are free.
 - QUEUE, start one whenever a run ends (at most 6 at once, never below 20 GB free), in this order: 52 Sonnet max Christmas (mcp:6b47afb7-22a2-46fd-b558-6e2b61e5ed71), 53 Sonnet Ultracode Christmas (mcp:552f0a30-6b6c-4a2c-89f5-ee5e2d437ef7), 38 GPT max (mcp:687ebcde-1993-4c05-977d-1947f9c7ecf8), 39 GPT ultra (mcp:4bbe91c3-73ad-4084-8604-206a9b97a73e), 40 GPT persistent (mcp:d7c9f7d7-b8ff-4749-9071-c4a8b824a9dc).
 - Also to do: full test of 34 and 35; Christmas rooms and all editors on the homepage.
 
