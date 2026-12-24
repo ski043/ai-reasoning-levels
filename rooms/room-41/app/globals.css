@@ -1,0 +1,936 @@
+/* Lamplight on dark water for everything over the room; green ledger paper and
+   iron-gall ink for everything written in the log. */
+:root {
+  --abyss: #03090d;
+  --night: #0a1a22;
+  --lamplight: #f6e9cc;
+  --lamplight-dim: #c3bda9;
+  --brass: #d9ab5a;
+
+  --paper: #dfe6da;
+  --paper-low: #cbd6c9;
+  --feint: #9fb8b4;
+  --ink: #12242d;
+  --ink-soft: #435860;
+  --rubric: #a02418;
+  --verdigris: #17614f;
+
+  --serif: "Old Standard TT", "Old Standard", Georgia, serif;
+  --sans: "Work Sans Variable", "Work Sans", system-ui, sans-serif;
+  --settle: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--abyss);
+  color: var(--lamplight);
+  font: 400 1rem/1.45 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+main {
+  position: fixed;
+  inset: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  outline: none;
+}
+
+/* --- Going down ---------------------------------------------------------- */
+
+.descent {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.25rem;
+  text-align: center;
+  background: var(--abyss);
+  transition: opacity 1.8s ease, visibility 0s 1.8s;
+}
+
+/* Daylight, drowning as the metres pass. */
+.descent::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#5fa9b4, #1c5f74 45%, #0a2e40);
+  opacity: calc(1 - var(--down) * 1.15);
+  transition: opacity 0.5s linear;
+}
+
+.descent > * {
+  position: relative;
+}
+
+.descent h1,
+.broken h1 {
+  font: 400 clamp(2.4rem, 5.4vw, 4.6rem) / 1.05 var(--serif);
+}
+
+.descent .depth {
+  font: 400 1.5rem/1.4 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+
+.descent [role="status"] {
+  min-height: 1.5em;
+  color: var(--lamplight);
+}
+
+main[data-ready] .descent {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.broken {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+  background: linear-gradient(var(--night), var(--abyss));
+}
+
+.broken p {
+  max-width: 34rem;
+}
+
+.broken button {
+  justify-self: center;
+}
+
+/* --- Over the room ------------------------------------------------------- */
+
+.hud {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  pointer-events: none;
+}
+
+.hud button {
+  pointer-events: auto;
+}
+
+.plate {
+  display: grid;
+  font: 400 1.35rem/1.25 var(--serif);
+  text-shadow: 0 0 14px rgb(0 0 0 / 0.75), 0 1px 3px rgb(0 0 0 / 0.7);
+  opacity: 0;
+  transition: opacity 1s ease 1.4s;
+}
+
+.plate strong {
+  font-weight: 400;
+}
+
+.plate span {
+  font-size: 1.05rem;
+  color: var(--lamplight-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+main[data-ready] .plate {
+  opacity: 1;
+}
+
+.tools {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.quiet,
+.reserve {
+  min-height: 2.75rem;
+  border-radius: 3px;
+  padding: 0 1rem;
+  font-weight: 500;
+  transition: background-color 0.18s, color 0.18s;
+}
+
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  background: rgb(5 16 22 / 0.72);
+  color: var(--lamplight);
+}
+
+.quiet:hover,
+.quiet[aria-expanded="true"] {
+  background: rgb(16 40 51 / 0.92);
+}
+
+.tools .quiet {
+  width: 2.75rem;
+  padding: 0;
+  justify-content: center;
+}
+
+.reserve {
+  white-space: nowrap;
+  background: var(--lamplight);
+  color: var(--ink);
+}
+
+.reserve:hover {
+  background: #fff8e6;
+}
+
+.reserve:active,
+.quiet:active {
+  transform: translateY(1px);
+}
+
+.around {
+  position: absolute;
+  z-index: 1;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s ease 1.4s;
+}
+
+main[data-ready] .around {
+  opacity: 1;
+  visibility: visible;
+}
+
+.around ul {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+  width: max-content;
+  max-height: calc(100dvh - 9rem);
+  overflow-y: auto;
+  padding: 0.375rem;
+  border-radius: 3px;
+  background: rgb(5 16 22 / 0.94);
+  animation: rise 0.28s var(--settle);
+}
+
+.around li button {
+  width: 100%;
+  padding: 0.55rem 0.875rem;
+  border-radius: 2px;
+  text-align: left;
+}
+
+.around li button:hover,
+.around li button:focus-visible {
+  background: rgb(217 171 90 / 0.2);
+  outline-offset: -2px;
+}
+
+.caption {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  width: min(34rem, calc(100vw - 24rem));
+  text-align: center;
+  pointer-events: none;
+}
+
+.caption p {
+  min-height: 1.5em;
+  font: 400 1.35rem/1.35 var(--serif);
+  text-shadow: 0 0 16px rgb(0 0 0 / 0.95), 0 0 6px rgb(0 0 0 / 0.8), 0 1px 2px rgb(0 0 0 / 0.8);
+  opacity: 0;
+}
+
+.caption p[data-shown] {
+  opacity: 1;
+  transition: opacity 0.2s;
+}
+
+.caption button {
+  pointer-events: auto;
+}
+
+/* While a book or a letter is open, only that matters. */
+main:has(dialog[open]) :is(.tools, .around, .caption) {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+/* --- The log book -------------------------------------------------------- */
+
+dialog {
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+  background: none;
+  max-width: none;
+  max-height: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+dialog::backdrop {
+  background: linear-gradient(rgb(2 8 12 / 0.25), rgb(2 8 12 / 0.72));
+  animation: fade 0.3s ease;
+}
+
+.book {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.book[open] {
+  display: grid;
+  place-items: center;
+  padding: 3.75rem 1.25rem 1.25rem;
+}
+
+.spread {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / 1fr 1fr;
+  width: min(62rem, 100%);
+  /* A book keeps its size whatever is written in it. */
+  height: max(34.5rem, min(40rem, 100dvh - 5rem));
+  border-radius: 3px;
+  background: var(--paper);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.55), 0 0 0 7px #23180f;
+  animation: open 0.42s var(--settle);
+}
+
+.leaf {
+  padding: 2rem 2.25rem 2rem;
+  min-width: 0;
+}
+
+/* The gutter, where the pages turn down into the binding. */
+.left {
+  background: linear-gradient(90deg, transparent 84%, rgb(18 36 45 / 0.05) 92%, rgb(18 36 45 / 0.22));
+}
+
+.right {
+  overflow-y: auto;
+  outline: none;
+  background: linear-gradient(270deg, transparent 84%, rgb(18 36 45 / 0.04) 92%, rgb(18 36 45 / 0.16));
+}
+
+.ribbons {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  margin: 0 0 7px 2.25rem;
+  display: flex;
+  gap: 0.375rem;
+}
+
+.ribbons button {
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 3px 3px 0 0;
+  background: #324a52;
+  color: var(--paper);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ribbons button:hover {
+  background: #40606a;
+}
+
+.ribbons button[aria-selected="true"] {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.tally {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.4em;
+  height: 1.4em;
+  margin-left: 0.5rem;
+  padding: 0 0.3em;
+  border-radius: 1em;
+  background: var(--rubric);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.close {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  margin-bottom: 7px;
+  width: 2.75rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+  color: var(--paper);
+}
+
+.close:hover {
+  background: rgb(223 230 218 / 0.16);
+}
+
+.book h2 {
+  font: 400 2.25rem/1.1 var(--serif);
+}
+
+.rate {
+  margin-top: 0.375rem;
+  color: var(--ink-soft);
+}
+
+.book h3 {
+  font: 400 1.35rem/1.25 var(--serif);
+}
+
+/* Calendar */
+
+.calendar {
+  margin-top: 1.25rem;
+}
+
+.calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.turn {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+}
+
+.turn:not(:disabled):hover {
+  background: var(--paper-low);
+}
+
+.turn:disabled {
+  opacity: 0.28;
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-bottom: 1px solid var(--feint);
+}
+
+.weekdays {
+  padding-bottom: 0.375rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.week button {
+  position: relative;
+  width: 100%;
+  height: 2.75rem;
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.week button:not(:disabled, [data-part]):hover {
+  background: var(--paper-low);
+}
+
+.week button:focus-visible,
+.leaf :focus-visible {
+  outline-color: var(--ink);
+}
+
+.week button:focus-visible {
+  outline-offset: -3px;
+  z-index: 1;
+}
+
+.week button:is([data-part="start"], [data-part="only"], [data-part="end"]):focus-visible {
+  outline-color: var(--paper);
+}
+
+.week button:disabled {
+  color: #93a39e;
+}
+
+.week button[data-state="taken"],
+.legend i[data-state="taken"] {
+  color: var(--ink-soft);
+  background: repeating-linear-gradient(-45deg, transparent 0 4px, rgb(18 36 45 / 0.15) 4px 5px);
+}
+
+.week button[data-mine]::after,
+.legend i[data-mine]::after {
+  content: "";
+  position: absolute;
+  inset: auto 22% 5px;
+  height: 3px;
+  background: var(--rubric);
+}
+
+.week button[aria-current="date"] {
+  font-weight: 700;
+}
+
+.week button[data-part="inside"] {
+  background-color: #b7c9c3;
+  color: var(--ink);
+}
+
+.week button[data-part="start"],
+.week button[data-part="only"],
+.week button[data-part="end"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.legend {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 0.875rem;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.legend i {
+  position: relative;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid var(--feint);
+}
+
+.legend i[data-mine]::after {
+  inset: auto 2px 2px;
+}
+
+/* Forms */
+
+/* Stays in sight however far down the page the guest has read. */
+.notices {
+  position: sticky;
+  top: -2rem;
+  z-index: 2;
+}
+
+.notice {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  background: #c7dacf;
+  color: #0e4537;
+  font-weight: 500;
+}
+
+.notice[data-tone="bad"] {
+  background: #edd2c7;
+  color: #7e190f;
+}
+
+.form,
+.stays,
+.empty {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.book label {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.book label > span {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+/* Written on the line, as in any register. */
+.book input {
+  width: 100%;
+  min-width: 0;
+  height: 2.75rem;
+  padding: 0 0.25rem;
+  border: 0;
+  border-bottom: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: none;
+  font-size: 1.0625rem;
+  color-scheme: light;
+}
+
+.book input:hover {
+  background: rgb(18 36 45 / 0.04);
+}
+
+.book input::placeholder {
+  color: var(--ink-soft);
+}
+
+.book input[aria-invalid] {
+  border-color: var(--rubric);
+}
+
+.book label em {
+  color: var(--rubric);
+  font-style: normal;
+}
+
+.prompt {
+  max-width: 28rem;
+}
+
+.bill div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--feint);
+}
+
+.bill dd {
+  font: 400 1.5rem/1.2 var(--serif);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.ink,
+.line,
+.red {
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border-radius: 3px;
+  font-weight: 500;
+  transition: background-color 0.15s;
+}
+
+.ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.ink:not(:disabled):hover {
+  background: #24424f;
+}
+
+.line {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.line:not(:disabled):hover {
+  background: var(--paper-low);
+}
+
+.red {
+  background: var(--rubric);
+  color: #fff;
+}
+
+.red:not(:disabled):hover {
+  background: #84190e;
+}
+
+.ink:disabled,
+.line:disabled,
+.red:disabled {
+  opacity: 0.42;
+}
+
+.terms {
+  max-width: 28rem;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+/* Stays */
+
+.stays > ul > li {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem 0 1.125rem;
+  border-bottom: 1px solid var(--feint);
+}
+
+.stays > ul > li:first-child {
+  padding-top: 0;
+}
+
+.stays .actions {
+  margin-top: 0.625rem;
+}
+
+.entry {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.125rem 1rem;
+}
+
+.status {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--verdigris);
+}
+
+[data-status="held"] .status {
+  color: var(--rubric);
+}
+
+[data-status="waiting"] .status {
+  color: var(--ink);
+}
+
+[data-status="cancelled"],
+[data-status="expired"] {
+  color: var(--ink-soft);
+}
+
+[data-status="cancelled"] .status,
+[data-status="expired"] .status {
+  color: var(--ink-soft);
+}
+
+[data-status="cancelled"] h3 {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.detail {
+  overflow-wrap: anywhere;
+}
+
+.reference {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.reference code {
+  font: inherit;
+  color: var(--ink);
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+.ask {
+  margin-top: 0.5rem;
+}
+
+.find {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+/* --- The letter ---------------------------------------------------------- */
+
+.letter {
+  margin: auto;
+  width: min(35rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  background: #e9ddc0;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.55);
+  animation: open 0.42s var(--settle);
+}
+
+.letter article {
+  display: grid;
+  gap: 1rem;
+  padding: 2.75rem 3rem 2.5rem;
+  font: 400 1.25rem/1.5 var(--serif);
+}
+
+.letter .signed {
+  font-style: italic;
+}
+
+.letter button {
+  justify-self: start;
+  font: 500 1rem/1 var(--sans);
+}
+
+/* --- Motion and small windows -------------------------------------------- */
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(28px) rotateX(9deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 54rem) {
+  .spread {
+    grid-template: none / 1fr;
+    height: auto;
+  }
+
+  .book[open] {
+    place-items: start center;
+  }
+
+  .right {
+    padding-top: 0.5rem;
+    overflow: visible;
+    background: none;
+  }
+
+  /* Here the whole book scrolls, not the page. */
+  .notices {
+    top: -3.75rem;
+  }
+
+  .left {
+    background: none;
+  }
+
+  .leaf {
+    padding-inline: 1.25rem;
+  }
+
+  .ribbons {
+    left: 0;
+    margin-left: 0;
+  }
+
+  .caption {
+    bottom: 5.25rem;
+    width: calc(100vw - 2rem);
+  }
+}
+
+@media (max-width: 34rem) {
+  .hud {
+    gap: 0.5rem;
+    padding: 0.875rem;
+  }
+
+  .plate {
+    font-size: 1.05rem;
+  }
+
+  .plate span {
+    font-size: 0.9375rem;
+  }
+
+  .around {
+    left: 0.875rem;
+    bottom: 0.875rem;
+  }
+
+  .letter article {
+    padding: 1.75rem 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01s !important;
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+}

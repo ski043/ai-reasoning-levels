@@ -1,0 +1,29 @@
+{
+  "name": "hotel-room",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test tests/*.test.mjs",
+    "art": "node art/textures.mjs && node art/garden.mjs && node art/render.mjs 2304 48 3 5",
+    "format": "prettier --write --print-width 108 app lib tests art/*.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.188.0",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "typescript": "^5"
+  },
+  "type": "module"
+}

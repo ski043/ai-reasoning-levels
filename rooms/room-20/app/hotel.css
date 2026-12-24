@@ -1,0 +1,325 @@
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #002530;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+.suite {
+  --inset: clamp(22px, 3vw, 58px);
+  position: relative;
+  height: 100%;
+  width: 100%;
+  color: #fff9ec;
+  isolation: isolate;
+}
+.suite > canvas,
+.loading,
+.vignette {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+.suite > canvas {
+  touch-action: none;
+  cursor: grab;
+}
+.vignette {
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(12, 7, 3, 0.44), transparent 19%, transparent 80%, rgba(9, 8, 6, 0.5)),
+    radial-gradient(ellipse at center, transparent 60%, rgba(8, 6, 4, 0.24));
+}
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  background: radial-gradient(ellipse at 47% 12%, #0d6170, #00262d 76%);
+  color: #ffe1ad;
+}
+.loading span,
+.smallcaps {
+  font-weight: 550;
+  font-size: 10.5px;
+  letter-spacing: 0.27em;
+  text-transform: uppercase;
+}
+.loading > svg {
+  width: 90px;
+  height: auto;
+  animation: dive 2s ease-in-out infinite alternate;
+}
+@keyframes dive {
+  to {
+    transform: translateY(-9px);
+  }
+}
+.suite-top,
+.suite-controls {
+  position: absolute;
+  left: var(--inset);
+  right: var(--inset);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  user-select: none;
+}
+.suite-top {
+  top: clamp(21px, 3.7vh, 48px);
+}
+.suite-controls {
+  bottom: clamp(22px, 3.8vh, 50px);
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  filter: drop-shadow(0 2px 8px #120a034d);
+}
+.identity > svg {
+  color: #ffdfa6;
+  width: 60px;
+}
+.smallcaps {
+  color: #ffe2ad;
+  margin: 0 0 4px 1px;
+}
+.identity h1 {
+  font:
+    400 clamp(27px, 2.37vw, 41px)/1.04 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.038em;
+  margin: 0;
+}
+.suite-top nav,
+.suite-controls nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  pointer-events: auto;
+}
+.suite-top button,
+.suite-controls button {
+  pointer-events: auto;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  position: relative;
+  border-radius: 100px;
+  height: 48px;
+  outline-offset: 5px;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+  box-shadow: 0 3px 16px #130c031a;
+}
+.suite-top button:active,
+.suite-controls button:active {
+  transform: scale(0.95);
+}
+.circle {
+  width: 48px;
+  border: 1px solid #fff8e754;
+  background: rgba(13, 22, 21, 0.48);
+  backdrop-filter: blur(14px);
+}
+.circle:hover,
+.circle:focus-visible {
+  background: #173737ce;
+}
+.book {
+  font:
+    600 14px/1 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.015em;
+  gap: 10px;
+  color: #142f2e !important;
+  background: #fff6df;
+  border: 1px solid #fff5dc;
+  padding: 0 23px;
+}
+.book:hover {
+  background: white;
+  transform: translateY(-1px);
+}
+.book svg {
+  width: 18px;
+}
+.circle.switch.lit {
+  background: #fff2d929;
+  color: #ffe2a5;
+  border-color: #ffe0ab99;
+}
+.circle.switch.lit svg {
+  filter: drop-shadow(0 0 5px #ffb73499);
+  fill: #ffd99754;
+}
+.circle.red span {
+  width: 23px;
+  height: 23px;
+  border: 1px solid #ff9079;
+  border-radius: 100%;
+  background: radial-gradient(circle at 42% 27%, #ff887a, #ff3932 32%, #e00f0c 68%, #9d0c09 95%);
+  box-shadow:
+    0 0 13px #ff29197d,
+    inset 0 3px 1px #ffbfa866,
+    0 2px 4px #18080388;
+  transition: transform 0.2s;
+}
+.red.active span {
+  animation: pulse 1.3s infinite alternate;
+}
+@keyframes pulse {
+  to {
+    box-shadow: 0 0 15px 3px #ff452cce;
+  }
+}
+.red:hover span {
+  transform: scale(1.12);
+}
+[data-tip]:after {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  content: attr(data-tip);
+  color: #fff8eb;
+  background: #071e22de;
+  border: 1px solid #fff2dc2b;
+  font:
+    500 12px/1 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  white-space: nowrap;
+  padding: 10px 13px;
+  border-radius: 9px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s;
+}
+.suite-top [data-tip]:after {
+  bottom: auto;
+  top: calc(100% + 12px);
+}
+.red[data-tip]:after {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+[data-tip]:hover:after,
+[data-tip]:focus-visible:after {
+  opacity: 1;
+}
+.directions,
+.directions > span {
+  display: flex;
+  align-items: center;
+}
+.directions {
+  gap: 24px;
+  text-shadow: 0 1px 3px #0b0b0bc9;
+  font-weight: 450;
+  font-size: 13px;
+  letter-spacing: 0.005em;
+}
+.directions > span {
+  gap: 9px;
+}
+.directions svg {
+  width: 18px;
+}
+.directions .move {
+  gap: 4px;
+}
+.directions kbd {
+  font:
+    500 11px/1 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  border: 1px solid #fff6e080;
+  min-width: 22px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  background: #2b261c50;
+}
+.directions kbd:last-child {
+  margin-right: 6px;
+}
+@media (max-width: 760px) {
+  .identity {
+    gap: 10px;
+  }
+  .identity > svg {
+    width: 43px;
+  }
+  .identity h1 {
+    font-size: 23px;
+  }
+  .smallcaps {
+    font-size: 9px;
+  }
+  .suite-top button,
+  .suite-controls button {
+    height: 43px;
+  }
+  .circle {
+    width: 43px;
+  }
+  .book {
+    padding: 0 15px;
+    font-size: 13px;
+    gap: 7px;
+  }
+  .directions {
+    gap: 13px;
+    font-size: 12px;
+  }
+  .directions > span:last-child {
+    display: none;
+  }
+  .suite-controls nav,
+  .suite-top nav {
+    gap: 8px;
+  }
+}
+@media (max-width: 560px) {
+  .suite {
+    --inset: 16px;
+  }
+  .directions .move,
+  .identity > svg,
+  .book svg {
+    display: none;
+  }
+  .identity h1 {
+    font-size: 21px;
+  }
+  .book {
+    padding: 0 13px;
+  }
+  .directions > span {
+    gap: 5px;
+  }
+}

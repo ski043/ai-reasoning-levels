@@ -1,0 +1,33 @@
+import { mat } from "./mesh.mjs";
+
+// Material patterns are evaluated in the suite shader, in metres.
+export const walnut = mat("#985434", 0.39, 0, 1);
+export const teak = mat("#b36b40", 0.38, 0, 1);
+export const walnutV = mat("#8a4c32", 0.42, 0, 2);
+export const rosewood = mat("#602f21", 0.34, 0, 1);
+export const ebony = mat("#321e1a", 0.34, 0, 2);
+export const chocolate = mat("#301912", 0.48, 0, 1);
+export const oak = mat("#ce8c57", 0.43, 0, 1);
+export const brass = mat("#eba955", 0.27, 0.83, 5, 0, 0.48);
+export const gold = mat("#ffcf78", 0.22, 0.8, 5, 0, 0.42);
+export const patina = mat("#9e6437", 0.41, 0.7, 5, 0, 0.55);
+export const chrome = mat("#eddcc5", 0.19, 0.92, 5, 0, 0.5);
+export const black = mat("#181616", 0.34, 0.2, 0, 0, 0.65);
+export const ink = mat("#10282b", 0.32, 0.34);
+export const cream = mat("#ecd8b3", 0.45, 0, 3);
+export const porcelain = mat("#fff3dc", 0.23, 0.04);
+export const sand = mat("#e9bf8c", 0.69, 0, 4);
+export const linen = mat("#fff2d9", 0.78, 0, 3);
+export const snow = mat("#fffbee", 0.78, 0, 3);
+export const teal = mat("#156164", 0.55, 0, 4);
+export const petrol = mat("#0a4140", 0.58, 0, 4);
+export const marine = mat("#12383f", 0.55, 0, 4);
+export const copper = mat("#c55221", 0.61, 0, 4);
+export const ochre = mat("#e59439", 0.63, 0, 4);
+export const cord = mat("#ebbb6b", 0.7, 0, 3, 0, 0.4);
+export const amber = mat("#ffd995", 0.47, 0, 0, 2.6, 0.28);
+export const glow = mat("#ffdfa4", 0.42, 0, 0, 4.6, 0.23);
+export const pearl = mat("#ffedba", 0.43, 0, 0, 5.1, 0.3);
+export const shade = mat("#ffd495", 0.57, 0, 3, 1.9, 0.48);
+export const red = mat("#f30704", 0.19, 0.15, 10, 0.12, 0.94);
+export const marble = mat("#d2a678", 0.33, 0, 8);

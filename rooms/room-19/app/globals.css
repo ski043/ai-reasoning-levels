@@ -1,0 +1,372 @@
+:root {
+  --honey: #ffcc5a;
+  --aqua: #78efe0;
+  --white: #fff4da;
+  --soft: #b6c8d2;
+  --ink: #091831;
+  --navy: #10243c;
+  --line: #34506a;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  color-scheme: dark;
+  font-family: var(--mono);
+  color: var(--white);
+  background: #06192d;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+main {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  image-rendering: pixelated;
+  outline: none;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--aqua);
+  outline-offset: 4px;
+}
+button:not(:disabled):hover {
+  filter: brightness(1.13);
+}
+button:not(:disabled):active {
+  transform: translateY(2px);
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #03132cd9, #04112555 8%, #04123300 20%, transparent 82%, #031122a8);
+}
+.hud {
+  position: absolute;
+  inset: clamp(22px, 3.5vh, 40px) clamp(24px, 3vw, 60px) auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  user-select: none;
+}
+.brand,
+nav,
+.book,
+.control,
+.guide,
+.guide > *,
+.key-group,
+.depth {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  gap: 15px;
+  filter: drop-shadow(1px 0 0 #05162d) drop-shadow(0 3px 0 #05162d) drop-shadow(0 0 6px #041128b5);
+}
+.whale {
+  width: 64px;
+}
+h1 {
+  line-height: 1;
+  color: #fff4d9;
+}
+.lettering {
+  height: 30px;
+  display: block;
+  width: auto;
+}
+.depth {
+  margin-top: 6px;
+  font-weight: bold;
+  font-size: 14px;
+  letter-spacing: 2px;
+  line-height: 1;
+  color: var(--aqua);
+}
+.depth span {
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+  margin: 0 12px 0 10px;
+}
+.depth svg {
+  width: 17px;
+  margin: 1px 7px 0 0;
+}
+.icon {
+  width: 22px;
+  height: 22px;
+  display: block;
+  flex-shrink: 0;
+}
+nav {
+  pointer-events: auto;
+  gap: 14px;
+}
+.pixel-box {
+  position: relative;
+  justify-content: center;
+  height: 46px;
+  background: #11283def;
+  color: var(--white);
+  border: 2px solid #648395;
+  box-shadow:
+    0 -3px 0 #07172a,
+    0 3px 0 #07172a,
+    -3px 0 0 #07172a,
+    3px 0 0 #07172a,
+    0 6px 0 #06142899,
+    inset 0 -4px 0 #0d1830;
+}
+.control {
+  width: 46px;
+}
+.control.on {
+  color: var(--honey);
+}
+.control:hover {
+  background: #1c4154;
+}
+.control:hover::after,
+.control:focus-visible::after {
+  content: attr(data-hint);
+  position: absolute;
+  top: calc(100% + 13px);
+  background: #091831eb;
+  padding: 8px 11px;
+  font-size: 13px;
+  color: var(--white);
+  white-space: nowrap;
+}
+.book {
+  padding: 0 19px;
+  gap: 12px;
+  color: var(--ink);
+  background: var(--honey);
+  border-color: #ffdf84;
+  margin-left: 5px;
+  box-shadow:
+    0 -3px 0 #07172a,
+    0 3px 0 #07172a,
+    -3px 0 0 #07172a,
+    3px 0 0 #07172a,
+    0 6px 0 #06142899,
+    inset 0 -4px 0 #e49236;
+}
+.book .lettering {
+  height: 20px;
+  margin-top: 2px;
+}
+.book .icon {
+  margin-bottom: 3px;
+}
+.target {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: #081937ed;
+  border: 2px solid var(--white);
+  padding: 9px 13px;
+  box-shadow: 0 3px 0 #091831;
+  font: bold 14px var(--mono);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.target::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  position: absolute;
+  left: calc(50% - 4px);
+  bottom: -6px;
+  transform: rotate(45deg);
+  background: var(--white);
+}
+.guide {
+  position: absolute;
+  bottom: clamp(20px, 3.7vh, 52px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #07182ce6;
+  box-shadow:
+    0 -2px 0 #aac5c755,
+    0 2px 0 #041020,
+    3px 0 0 #07182ce6,
+    -3px 0 0 #07182ce6;
+  white-space: nowrap;
+  user-select: none;
+  padding: 14px 4px;
+  pointer-events: none;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 20px;
+}
+.guide > * {
+  gap: 10px;
+  padding: 0 20px;
+}
+.guide > * + * {
+  border-left: 1px solid #5f7587;
+}
+.guide button {
+  pointer-events: auto;
+}
+.guide button:hover {
+  color: var(--honey);
+}
+.guide .icon {
+  width: 19px;
+  height: 19px;
+  color: var(--aqua);
+}
+.key-group {
+  gap: 3px;
+}
+kbd {
+  font: bold 13px var(--mono);
+  color: var(--ink);
+  background: #efdcb6;
+  border-bottom: 3px solid #bfa878;
+  box-shadow: inset 0 1px #fffbda;
+  min-width: 19px;
+  text-align: center;
+  padding: 1px 3px 0;
+  border-radius: 2px;
+}
+.fallback {
+  position: absolute;
+  top: 45%;
+  width: 100%;
+  text-align: center;
+}
+@media (max-width: 950px), (max-height: 610px) {
+  .hud {
+    inset: 20px 22px auto;
+  }
+  .whale {
+    width: 48px;
+  }
+  .brand {
+    gap: 10px;
+  }
+  .lettering {
+    height: 23px;
+  }
+  .depth {
+    font-size: 11px;
+    margin-top: 5px;
+  }
+  .pixel-box {
+    height: 39px;
+  }
+  .control {
+    width: 39px;
+  }
+  .icon {
+    width: 19px;
+    height: 19px;
+  }
+  .book {
+    gap: 9px;
+    padding: 0 13px;
+  }
+  .book .lettering {
+    height: 17px;
+  }
+  nav {
+    gap: 11px;
+  }
+  .guide {
+    font-size: 12px;
+    padding: 10px 0;
+    bottom: 18px;
+  }
+  .guide > * {
+    padding: 0 13px;
+    gap: 7px;
+  }
+}
+@media (max-width: 670px) {
+  .hud {
+    inset: 16px 13px auto;
+    align-items: flex-start;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .brand .lettering {
+    height: 17px;
+  }
+  .brand .whale {
+    display: none;
+  }
+  .depth {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  .book {
+    padding: 0 8px;
+  }
+  .book .lettering {
+    height: 14px;
+  }
+  .book .icon {
+    display: none;
+  }
+  .pixel-box {
+    height: 33px;
+  }
+  .control {
+    width: 32px;
+  }
+  .control:nth-child(3) {
+    display: none;
+  }
+  .guide > span:first-child {
+    display: none;
+  }
+  .guide > span:nth-child(2) {
+    border: none;
+  }
+}
+@media (max-width: 440px) {
+  .control:nth-child(1) {
+    display: none;
+  }
+  .guide > * {
+    padding: 0 7px;
+    font-size: 11px;
+  }
+  .guide .icon {
+    width: 13px;
+  }
+}

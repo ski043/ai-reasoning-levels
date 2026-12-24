@@ -1,0 +1,269 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #052432;
+  color: #fff9ea;
+  font:
+    15px Arial,
+    sans-serif;
+}
+canvas {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+canvas:active {
+  cursor: grabbing;
+}
+main:after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    #02141e80,
+    transparent 22%,
+    transparent 77%,
+    #050e18a6
+  );
+}
+header,
+footer {
+  position: fixed;
+  left: 3.3%;
+  right: 3.3%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 2;
+}
+header {
+  top: 4.7%;
+  align-items: flex-start;
+}
+footer {
+  bottom: 4.7%;
+}
+.title,
+h1 {
+  font:
+    normal clamp(42px, 4.3vw, 76px)/1 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+.suite {
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 8px 3px;
+}
+.suite:before {
+  content: "";
+  background: #ebcb92;
+  width: 32px;
+  height: 1px;
+}
+button {
+  pointer-events: auto;
+  cursor: pointer;
+  color: inherit;
+  font: 600 14px Arial;
+  border: none;
+  border-radius: 40px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  transition: 0.2s;
+}
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.18);
+}
+button:disabled {
+  opacity: 0.55;
+}
+.reserve {
+  background: #fff5df;
+  color: #192e32;
+  padding: 16px 25px;
+}
+.tools,
+.tips {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tips {
+  font-size: 13px;
+  text-shadow: 0 1px 5px #000;
+}
+.tips i {
+  background: #ffffff80;
+  width: 3px;
+  height: 3px;
+  border-radius: 9px;
+  margin: 0 5px;
+}
+.tools button {
+  width: 52px;
+  height: 52px;
+  background: #0a202889;
+  backdrop-filter: blur(12px);
+  border: 1px solid #ffffff54;
+}
+.tools button[aria-pressed="true"] {
+  color: #ffdb91;
+}
+.tools span {
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  background: radial-gradient(
+    circle at 38% 30%,
+    #ff8773,
+    #ff3427 39%,
+    #ba0907 80%
+  );
+  box-shadow:
+    0 0 15px #ff30248c,
+    0 0 0 3px #140c09,
+    0 0 0 4px #ad9175;
+}
+dialog {
+  width: min(470px, 95vw);
+  max-height: 90vh;
+  padding: 34px;
+  background: #fcf5e8;
+  color: #143039;
+  border: 0;
+  border-radius: 23px;
+}
+dialog::backdrop {
+  background: #03151891;
+  backdrop-filter: blur(7px);
+}
+.close {
+  position: absolute;
+  right: 20px;
+  top: 18px;
+  font: 28px Georgia;
+}
+h1 {
+  font-size: 42px;
+}
+p,
+small {
+  line-height: 1.6;
+}
+nav,
+section {
+  display: flex;
+  gap: 10px;
+  margin: 18px 0;
+}
+nav {
+  border-bottom: 1px solid #bcb7ac;
+}
+nav button {
+  border-radius: 0;
+  padding: 14px 9px;
+  opacity: 0.65;
+}
+.active {
+  border-bottom: 2px solid;
+  opacity: 1;
+}
+fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+label {
+  display: block;
+  font-size: 13px;
+  flex: 1;
+  min-width: 0;
+}
+input {
+  display: block;
+  margin-top: 8px;
+  width: 100%;
+  border: 1px solid #bcb7ac;
+  color: inherit;
+  border-radius: 9px;
+  padding: 13px 9px;
+  background: transparent;
+  font: 15px Arial;
+}
+fieldset button {
+  padding: 13px;
+  flex: 1;
+  border: 1px solid #27545c;
+}
+.primary {
+  background: #143c43;
+  color: white;
+}
+h3 {
+  font: 23px Georgia;
+  margin: 10px 0;
+}
+small {
+  display: block;
+  margin-top: 18px;
+  color: #586867;
+}
+article {
+  border-bottom: 1px solid #cec7b8;
+  padding: 14px 0;
+  overflow-wrap: anywhere;
+}
+strong {
+  float: right;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #956338;
+}
+[role="alert"] {
+  color: #a23a24;
+}
+@media (max-width: 650px) {
+  .tips {
+    font-size: 0;
+    gap: 0;
+  }
+  .tips > * {
+    display: none;
+  }
+  .reserve {
+    padding: 13px;
+  }
+  .tools button {
+    width: 45px;
+    height: 45px;
+  }
+  dialog {
+    padding: 24px 16px;
+  }
+}
+header {
+  filter: drop-shadow(0 2px 8px #05252b80);
+}
+main:after {
+  background: linear-gradient(
+    #02141e9c,
+    transparent 25%,
+    transparent 74%,
+    #050e18ab
+  );
+}
