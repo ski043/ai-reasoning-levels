@@ -14,8 +14,8 @@ Not in the video: the Christmas rooms. Release: no fixed date, the December 25 d
 |---|---|---|---|
 | Opus 5.6 | `claudeAgent`, `effort` | done (03-07, 41) | **running** (editors 01-06, started 12:16) |
 | Sonnet 5.6 | `claudeAgent`, `effort` | done (09-14) | to do: 6 levels |
-| GPT-6.3 Astra | `codex`, `reasoningEffort` | done (15-21) | 07 low, 08 medium, 09 high, 10 xhigh done. **Running**: 11 max (24 Dec 16:01), 12 ultra (16:16). Next free slot: 13 persistent |
-| Gemini 4 Neon | `cursor` (shown as Grok Build), model `gemini-4-neon`, `reasoning_effort` | to do: low, medium, high, xhigh | **running**: 14 low, 15 medium (started 24 Dec 16:25, Jan's go). high and xhigh wait for Jan |
+| GPT-6.3 Astra | `codex`, `reasoningEffort` | done (15-21) | 07 low, 08 medium, 09 high, 10 xhigh done. **Running**: 11 max (24 Dec 16:01), 12 ultra (16:16), 13 persistent (16:47) |
+| Gemini 4 Neon | `cursor` (shown as Grok Build), model `gemini-4-neon`, `reasoning_effort` | to do: low, medium, high, xhigh | 14 low done. **Running**: 15 medium (started 24 Dec 16:25, Jan's go). high and xhigh wait for Jan |
 
 Ultracode means `effort: xhigh` plus `ultracode: true`. Gemini has no max or ultra level. Antigravity can't be used and is not needed.
 
@@ -48,6 +48,8 @@ Private GitHub repository: `ski043/ai-reasoning-levels` (Jan asked for it on 24 
 - 10 GPT xhigh "Cutline": 88/89, 33 min, $8.01, 60 fps, React + Canvas + Web Audio + Node + SQLite + ffmpeg. Same late-MP3 bug. Opens with a sample film.
 - **Preview against export** (`tests/preview-offset.sh`, frames 30/90/150): Opus low exact to the frame, same colours. All four GPT editors 0-2 frames off and slightly different colours (the test clips have no colour tags; not checked with tagged clips). Still to measure: 02, 03, 04. No GPT editor so far has automatic captions.
 - 14 and 15 Gemini: opened no skill in the first minutes; check the whole log at the end. Jan's personal Cursor rule about uppercase labels was not switched off before the start.
+- 14 Gemini low "Cutline" (same name as 10): **89/89 server, but the editor page is broken.** 9.6 min, $1.67 (`tests/cursor-editor-usage.py 14 656bc47b`), no rule breaks, React + Express + SQLite + ffmpeg. The page reloads the project in an endless loop (about 800-1,000 requests a second; `openProject` changes on every render in `client/src/App.tsx`), so autosave never runs: 10 s after an edit the server had nothing. After a reload it hung on "Loading Cutline..." in all three tries. Export saves first, so an export does contain the edit. It never opened its editor in a browser. 80 s export took 6 s, but on a quieter Mac: time again with the others.
+  - LESSON: 89/89 says nothing about the page. The hands-on edit decides.
 
 ## Rules for every run
 
