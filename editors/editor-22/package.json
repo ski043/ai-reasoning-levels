@@ -1,0 +1,57 @@
+{
+  "name": "cutwright",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cutwright - a browser video editor with a server-side renderer",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node dist/server/main.js",
+    "dev:server": "node scripts/build.mjs --server && node dist/server/main.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test tests/unit/*.test.ts",
+    "test:e2e": "node --test --test-concurrency=1 tests/e2e/*.test.ts"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@napi-rs/canvas": "^1.2.1"
+  },
+  "devDependencies": {
+    "@expo-google-fonts/anton": "^0.4.2",
+    "@expo-google-fonts/archivo-black": "^0.4.1",
+    "@expo-google-fonts/bangers": "^0.4.1",
+    "@expo-google-fonts/bebas-neue": "^0.4.1",
+    "@expo-google-fonts/caveat": "^0.4.2",
+    "@expo-google-fonts/dm-serif-display": "^0.4.2",
+    "@expo-google-fonts/inter": "^0.4.3",
+    "@expo-google-fonts/jetbrains-mono": "^0.4.1",
+    "@expo-google-fonts/montserrat": "^0.4.2",
+    "@expo-google-fonts/oswald": "^0.4.2",
+    "@expo-google-fonts/pacifico": "^0.4.1",
+    "@expo-google-fonts/permanent-marker": "^0.4.0",
+    "@expo-google-fonts/playfair-display": "^0.4.2",
+    "@expo-google-fonts/poppins": "^0.4.1",
+    "@expo-google-fonts/space-grotesk": "^0.4.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
+    "immer": "^11.2.26",
+    "lucide-react": "^1.96.0",
+    "playwright": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "zustand": "^5.1.1"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "onnxruntime-node": false,
+    "protobufjs": false
+  }
+}
