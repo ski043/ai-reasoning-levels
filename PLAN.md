@@ -14,7 +14,7 @@ Not in the video: the Christmas rooms. Release: no fixed date, the December 25 d
 |---|---|---|---|
 | Opus 5.6 | `claudeAgent`, `effort` | done (03-07, 41) | **running** (editors 01-06, started 12:16) |
 | Sonnet 5.6 | `claudeAgent`, `effort` | done (09-14) | to do: 6 levels |
-| GPT-6.3 Astra | `codex`, `reasoningEffort` | done (15-21) | **running**: 07 low, 08 medium, 09 high, 10 xhigh (started 24 Dec 15:45). Next as slots free up: 11 max, 12 ultra, 13 persistent |
+| GPT-6.3 Astra | `codex`, `reasoningEffort` | done (15-21) | 07 low done. **Running**: 08 medium, 09 high, 10 xhigh (started 24 Dec 15:45), 11 max (started 16:01). Next as slots free up: 12 ultra, 13 persistent |
 | Gemini 4 Neon | `cursor` (shown as Grok Build), model `gemini-4-neon`, `reasoning_effort` | to do: low, medium, high, xhigh | to do: low, medium, high, xhigh |
 
 Ultracode means `effort: xhigh` plus `ultracode: true`. Gemini has no max or ultra level. Antigravity can't be used and is not needed.
@@ -42,6 +42,7 @@ Private GitHub repository: `ski043/ai-reasoning-levels` (Jan asked for it on 24 
 - 02 Opus medium "Offcut": 89/89, 52 min, $14.23, no rule breaks, 60 fps, TypeScript + React + Node + SQLite + ffmpeg + Skia.
 - 03 Opus high, AGAIN "Offcut": 89/89, 68 min, $18.55, no rule breaks, 60 fps, Node + TypeScript + SQLite + React + WebGL/WebCodecs + ffmpeg. Import on the empty timeline adds clips by itself. (Test had one unfair check: extra field "look" clashed with its own feature; renamed to "testNote", all three repeated: 89/89.) Hands-on: `S/pw/hands.mjs` + `cmp.sh`.
 - 04 Opus xhigh "Kerf": 89/89, 144 min, $39.38, no rule breaks, 60 fps, Node + TypeScript + SQLite + React + ffmpeg, local speech model. First one with automatic captions from speech: tested, about 6 s for a 10 s clip, all words right, also in the export. ROUND 2 idea: same speech clip (`S/ed/fx/talk.mp4`) in all six.
+- 07 GPT-6.3 Astra low "Forma": **88/89**, 16 min, $3.01, no rule breaks, 60 fps, plain JavaScript + Canvas + Web Audio + Node + SQLite + ffmpeg. Failed "sound is in sync": an MP3 trimmed from the middle starts 0.062 s late in the export (WAV is exact; repeated and confirmed). Paused preview shows about 2 frames earlier than the export. ROUND 2: measure this preview offset in ALL editors, 01-04 were only compared by eye. No automatic captions, only SRT import/export. Hands-on: `tests/editor-hands-on.mjs`.
 
 ## Rules for every run
 

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Forma — Video Studio</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 32 32">
+          <path fill="#aa91ff" d="M1 27 12 5h9L10 27z" />
+          <path fill="#8261fc" d="M14 27 25 5h6L20 27z" /></svg
+        >Forma
+      </div>
+      <b class="sep"></b
+      ><button id="projects" title="Projects">@FolderOpen</button
+      ><input id="name" aria-label="Project name" /><span id="saved"></span>
+      <div class="grow"></div>
+      <button id="keys" title="Keyboard shortcuts">@Keyboard</button
+      ><button id="jobs" title="Export history">@History</button
+      ><b class="sep"></b
+      ><button id="export" class="primary">@Upload Export</button>
+    </header>
+    <main>
+      <nav id="rail"></nav>
+      <aside id="library"></aside>
+      <section id="monitor">
+        <div class="bar">
+          <strong>Preview</strong>
+          <div class="grow"></div>
+          <button id="format">
+            @Monitor <span id="ratio"></span> @ChevronDown</button
+          ><button id="full" title="Full screen">@Maximize</button>
+        </div>
+        <div id="stage"><canvas id="screen"></canvas></div>
+        <div class="transport">
+          <div>
+            <span id="time"></span><span class="dim"> / </span
+            ><span id="duration"></span>
+          </div>
+          <div>
+            <button id="back" title="Previous edit">@SkipBack</button
+            ><button id="play" title="Play or pause (Space)">@Play</button
+            ><button id="next" title="Next edit">@SkipForward</button>
+          </div>
+          <div>
+            <button id="loop" title="Loop playback">@Repeat</button
+            ><button id="mute" title="Monitor sound">@Volume2</button>
+          </div>
+        </div>
+      </section>
+      <aside id="inspector"></aside>
+    </main>
+    <section id="timeline">
+      <div id="resize"></div>
+      <div id="tools"></div>
+      <div id="scroll"><div id="tracks"></div></div>
+    </section>
+    <input
+      type="file"
+      hidden
+      multiple
+      id="files"
+      accept="video/*,audio/*,image/*"
+    />
+    <dialog id="modal"></dialog>
+    <div id="toast" hidden></div>
+    <script src="/title.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

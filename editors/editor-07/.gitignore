@@ -1,0 +1,7 @@
+node_modules/
+data/
+.ui-*/
+.integration-*/
+public/sample/
+public/app.js
+public/*.woff2
