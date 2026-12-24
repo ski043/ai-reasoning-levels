@@ -13,7 +13,7 @@ Christmas rooms: dropped on 24 Dec at 11:55, but at 20:15 Jan asked for Gemini's
 | Model | T3 provider and options | Hotel | Video editor |
 |---|---|---|---|
 | Opus 5.6 | `claudeAgent`, `effort` | done (03-07, 41) | **running** (editors 01-06, started 12:16) |
-| Sonnet 5.6 | `claudeAgent`, `effort` | done (09-14) | to do: 6 levels |
+| Sonnet 5.6 | `claudeAgent`, `effort` | done (09-14) | **running** (24 Dec 21:46, Jan's go): 18 low (thread 29783456), 19 medium (6488a063), 20 high (06b3fc32), 21 xhigh (fbddd0b9). Max and Ultracode left out on purpose: they could run for many hours like 05 and 06 |
 | GPT-6.3 Astra | `codex`, `reasoningEffort` | done (15-21) | done (07-13) |
 | Gemini 4 Neon | `cursor` (shown as Grok Build), model `gemini-4-neon`, `reasoning_effort` | done (42 low, 43 medium, 44 high, 45 xhigh) | done (14 low, 15 medium, 16 high, 17 xhigh) |
 
