@@ -1,0 +1,7 @@
+one clip, not split (0-6) done loudness every 0.2 s: [29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29]
+same clip after a gap, start trimmed: must play 3-5 s done loudness every 0.2 s: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29]
+untrimmed at 3-5 s done loudness every 0.2 s: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29]
+split at 2, second half moved to 4-6 s done loudness every 0.2 s: [29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29]
+mono wav done in 0.25 -> left 0.256 right 0.256
+stereo wav done in 0.25 -> left 0.256 right 0.256
+mono mp3 done in 0.25 -> left 0.244 right 0.244

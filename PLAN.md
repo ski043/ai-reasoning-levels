@@ -19,7 +19,14 @@ Christmas rooms: dropped on 24 Dec at 11:55, but at 20:15 Jan asked for Gemini's
 
 Ultracode means `effort: xhigh` plus `ultracode: true`. Gemini has no max or ultra level. Antigravity can't be used and is not needed.
 
-**25 Dec 09:40:** the homepage (http://localhost:5170) has an Ocean / Christmas switch with all 46 rooms; a room starts when its page is opened. All 46 were opened once and loaded. Rooms 30 and 31 measured again on a calmer Mac: 60 fps, the earlier low values came from the load. Still to do: editors on the homepage.
+**25 Dec 09:40:** the homepage (http://localhost:5170) has an Ocean / Christmas switch with all 46 rooms; a room starts when its page is opened. All 46 were opened once and loaded. Rooms 30 and 31 measured again on a calmer Mac: 60 fps, the earlier low values came from the load. 
+
+**25 Dec, afternoon: ALL 69 RUNS ARE FINISHED AND TESTED.** Final comparison, raw numbers in `results/final/`:
+- Homepage now also has the 23 editors (fresh copies in `homepage/editors/`, port 52NN, built with `tests/build-homepage-editors.sh`). All were opened once. 06 and 13 only work in their own tab.
+- Booking test repeated on the built homepage copies of all 46 rooms: 71/71 everywhere.
+- Export of the same 80 s Full HD video, one editor after another (seconds): Opus 01-06: 16, 15, 18, 13, 14, 9. Sonnet 18-23: 21, 19, 13, 18, 24, 16. GPT 07-13: 11, 15, 13, 12, 10, 13, 9. Gemini 14-17: 5, 9, 10, 11. These replace all older export times, which were taken on a busy Mac (load 7-16 during this series; 23 took 16 s at load 4 and at load 16).
+- Sound position after trimming, moving and splitting: right in 22 of 23. Only 17 (Gemini xhigh) puts trimmed or split clips at 0 s, bug confirmed.
+- Mono sound comes out about 3 dB quieter than the file in 01-04, 07-12, 14-17, 20, 21. Right level in 05, 06, 13, 18, 19, 22, 23. Only the export was measured, not the preview.
 
 ## Next steps, in order
 

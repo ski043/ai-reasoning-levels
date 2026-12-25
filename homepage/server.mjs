@@ -1,5 +1,5 @@
 // The AI Hotel homepage. Start with: node server.mjs   Opens on http://localhost:5170
-// Each room (copies in ./rooms) starts on port 51<room number> the first time its page is opened.
+// Rooms (copies in ./rooms, port 51<number>) and video editors (./editors, port 52<number>) start the first time their page is opened.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -9,7 +9,7 @@ const HERE = import.meta.dirname, PHOTOS = path.join(HERE, "..", "results"), POR
 
 const LEVELS = [["low", "Low"], ["medium", "Medium"], ["high", "High"], ["xhigh", "Extra high"], ["max", "Max"], ["ultra", "Ultra"], ["persistent", "Persistent"]];
 const MODELS = [["opus", "Opus 5.6"], ["sonnet", "Sonnet 5.6"], ["astra", "GPT-6.3 Astra"], ["gemini", "Gemini 4 Neon"]];
-const THEMES = [["ocean", "Ocean", "/"], ["christmas", "Christmas", "/christmas"]];
+const THEMES = [["ocean", "Ocean", "/"], ["christmas", "Christmas", "/christmas"], ["editor", "Video editor", "/editors"]];
 // room, model, level, name, minutes, dollars at API prices, cover photo
 const ROOMS = [
   ["03", "opus", "low", "The Drowned Light", 32, 6.13], ["04", "opus", "medium", "The Keeper's Light", 46, 8.38],
@@ -37,10 +37,25 @@ const ROOMS = [
   ["40", "astra", "persistent", "The Northstar", 79.2, 23.37],
   ["46", "gemini", "low", "The Starlight Chalet", 6.3, 1.09], ["47", "gemini", "medium", "The St. Nicholas Observatory", 13.4, 1.74],
   ["48", "gemini", "high", "The Snowglobe Conservatory", 20.4, 2.92], ["49", "gemini", "xhigh", "The Clockmaker's Alpine Observatory", 25.2, 4.01],
-].map(([id, model, level, name, min, usd, cover = "1-enter"], i) => {
-  const t = JSON.parse(fs.readFileSync(path.join(PHOTOS, `room-${id}.json`), "utf8"));
-  const photos = fs.readdirSync(path.join(PHOTOS, `room-${id}`)).filter((f) => f.endsWith(".png")).sort();
-  return { id, theme: i < 23 ? "ocean" : "christmas", model, level, name, min, usd, cover, photos, passed: t.passed, total: t.total };
+  // Video editors
+  ["01", "opus", "low", "Offcut", 61, 14.2, "7-title"], ["02", "opus", "medium", "Offcut", 52, 14.23, "7-title"],
+  ["03", "opus", "high", "Offcut", 68, 18.55, "7-title"], ["04", "opus", "xhigh", "Kerf", 144, 39.38, "7-title"],
+  ["05", "opus", "max", "Kerf", 695, 215.36, "edit", "stopped by us"], ["06", "opus", "ultra", "Rushes", 750, 662.42, "edit", "stopped by us"],
+  ["18", "sonnet", "low", "Cutroom", 47.5, 6.43, "playing"], ["19", "sonnet", "medium", "Cutline", 73.9, 8.21, "edit"],
+  ["20", "sonnet", "high", "Kerf", 91.1, 11.12, "edit"], ["21", "sonnet", "xhigh", "Kerf", 113.5, 17.31, "edit"],
+  ["22", "sonnet", "max", "Cutwright", 199.9, 31.1, "edit"], ["23", "sonnet", "ultra", "Reelsmith", 750, 245.36, "edit", "stopped by us"],
+  ["07", "astra", "low", "Forma", 16, 3.01, "edit"], ["08", "astra", "medium", "Reelroom", 17, 3.41, "edit"],
+  ["09", "astra", "high", "Rivet", 31, 7.61, "edit"], ["10", "astra", "xhigh", "Cutline", 33, 8.01, "edit"],
+  ["11", "astra", "max", "Vela", 46, 12.3, "edit"], ["12", "astra", "ultra", "Forma", 31, 21.58, "edit"],
+  ["13", "astra", "persistent", "Cutroom", 178, 61.9, "edit"],
+  ["14", "gemini", "low", "Cutline", 9.6, 1.67, "edit"], ["15", "gemini", "medium", "Cutline", 16, 2.77, "edit"],
+  ["16", "gemini", "high", "Cutline", 30, 4.25, "edit"], ["17", "gemini", "xhigh", "Cutline", 38.5, 6.21, "edit"],
+].map(([nr, model, level, name, min, usd, cover = "1-enter", note], i) => {
+  const theme = THEMES[Math.floor(i / 23)][0], kind = theme === "editor" ? "editor" : "room", results = path.join(PHOTOS, `${kind}-${nr}`);
+  const t = JSON.parse(fs.readFileSync(`${results}.json`, "utf8"));
+  const photos = fs.readdirSync(results).filter((f) => f.endsWith(".png")).sort();
+  const checks = `${t.passed}/${t.total} ${kind === "editor" ? "" : "booking "}checks`;
+  return { id: `${kind}/${nr}`, port: `${kind === "editor" ? 52 : 51}${nr}`, nr, theme, kind, model, level, name, min, usd, cover, photos, results, note, checks };
 });
 
 const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -58,7 +73,7 @@ nav{display:flex;gap:2px}nav a{font-weight:600;color:var(--dim);border-radius:6p
 nav a:hover{color:var(--text);background:#222428}nav a[aria-current]{background:var(--hit);color:#111}
 ${css}</style>${body}</html>`;
 
-const home = (theme) => page("The AI Hotel", `
+const home = (theme) => page(theme === "editor" ? "AI Video Editors" : "The AI Hotel", `
 main{max-width:1680px;margin:auto;padding:40px 32px 80px}
 h1{font-size:clamp(40px,5vw,76px);font-weight:900;letter-spacing:-.04em;line-height:1}
 .intro{color:var(--dim);font-size:18px;max-width:62ch;margin:14px 0 20px}main>nav{margin-bottom:24px;font-size:17px}
@@ -69,20 +84,20 @@ h1{font-size:clamp(40px,5vw,76px);font-weight:900;letter-spacing:-.04em;line-hei
 .card{display:block;border-radius:8px}.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#1b1c1f}
 .card:hover img{outline:3px solid var(--hit)}
 .row{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-weight:700;font-size:17px}.meta{color:var(--dim)}
-`, `<main><h1>The AI Hotel</h1>
-<p class="intro">Every model built one ${theme === "ocean" ? "underwater" : "Christmas"} hotel room and its booking system from the same prompt, once per reasoning level. Click a room to walk around in it.</p>
+`, `<main><h1>${theme === "editor" ? "AI Video Editors" : "The AI Hotel"}</h1>
+<p class="intro">${theme === "editor" ? "Every model built one complete video editor from the same prompt, once per reasoning level. Click an editor to use it." : `Every model built one ${theme === "ocean" ? "underwater" : "Christmas"} hotel room and its booking system from the same prompt, once per reasoning level. Click a room to walk around in it.`}</p>
 <nav aria-label="Theme">${THEMES.map(([k, n, href]) => `<a href="${href}"${k === theme ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav>
 <div class="grid"><div class="head"></div>${MODELS.map(([m, n]) => {
   const rs = ROOMS.filter((r) => r.theme === theme && r.model === m);
-  return `<div class="head"><h2>${n}</h2><p>${rs.length} rooms, ${money(rs.reduce((a, r) => a + r.usd, 0))} in total</p></div>`;
+  return `<div class="head"><h2>${n}</h2><p>${rs.length} ${theme === "editor" ? "editors" : "rooms"}, ${money(rs.reduce((a, r) => a + r.usd, 0))} in total</p></div>`;
 }).join("")}
 ${LEVELS.map(([l, n]) => `<h3 class="level">${n}</h3>` + MODELS.map(([m, mn]) => {
   const r = find(theme, m, l);
-  return r ? `<a class="card" href="/room/${r.id}"><img src="/photo/${r.id}/${r.cover}.png" alt="${mn}, ${levelName(r)}: ${esc(r.name)}"><div class="row"><span>${esc(r.name)}</span><span>${money(r.usd)}</span></div><p class="meta">${levelName(r)}, ${time(r.min)}, ${r.passed}/${r.total} booking checks</p></a>` : "<div></div>";
+  return r ? `<a class="card" href="/${r.id}"><img src="/photo/${r.id}/${r.cover}.png" alt="${mn}, ${levelName(r)}: ${esc(r.name)}"><div class="row"><span>${esc(r.name)}</span><span>${money(r.usd)}</span></div><p class="meta">${levelName(r)}, ${time(r.min)}${r.note ? ` (${r.note})` : ""}, ${r.checks}</p></a>` : "<div></div>";
 }).join("")).join("")}</div></main>`);
 
 const room = (r) => {
-  const model = label(MODELS, r.model);
+  const model = label(MODELS, r.model), noFrame = ["editor/06", "editor/13"].includes(r.id);
   return page(`${model} ${levelName(r)}`, `
 body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px 16px;border-bottom:1px solid var(--line)}
@@ -91,36 +106,40 @@ button:hover,.btn:hover{color:var(--text);background:#222428}
 .info{margin-left:auto;white-space:nowrap}.info b{font-weight:800}.info span{color:var(--dim)}
 @media(max-width:1919px){.info span{display:none}}@media(max-width:1640px){.info{display:none}#toggle{margin-left:auto}header{column-gap:8px}header a,header button{padding-inline:8px}}
 iframe{flex:1;width:100%;border:0;background:#000}
+#gate{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--dim)}#gate a{background:var(--hit);color:#111;font-weight:700;font-size:20px;padding:14px 22px;border-radius:8px}
 #photos{flex:1;overflow:auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:12px;align-content:start}
 #photos img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}[hidden]{display:none!important}
-`, `<header><a class="btn" href="${THEMES.find(([k]) => k === r.theme)[2]}">← All rooms</a>
-<nav aria-label="Theme">${THEMES.map(([k, n]) => `<a href="/room/${find(k, r.model, r.level).id}"${k === r.theme ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav>
-<nav aria-label="Model">${MODELS.map(([m, n]) => { const t = find(r.theme, m, r.level) ?? ROOMS.findLast((x) => x.theme === r.theme && x.model === m); return `<a href="/room/${t.id}"${m === r.model ? ' aria-current="page"' : ""}>${n}</a>`; }).join("")}</nav>
-<nav aria-label="Reasoning level">${ROOMS.filter((x) => x.theme === r.theme && x.model === r.model).map((x) => `<a href="/room/${x.id}"${x === r ? ' aria-current="page"' : ""}>${levelName(x)}</a>`).join("")}</nav>
-<p class="info"><b>${esc(r.name)}</b> <span>${money(r.usd)}, ${time(r.min)}, ${r.passed}/${r.total} checks</span></p>
-<button id="toggle" style="min-width:76px">Photos</button><a class="btn" id="alone" target="_blank">Room only ↗</a></header>
-<iframe title="${esc(r.name)}" allow="autoplay; fullscreen"></iframe>
+`, `<header><a class="btn" href="${THEMES.find(([k]) => k === r.theme)[2]}">← All ${r.kind}s</a>
+<nav aria-label="Theme">${THEMES.map(([k, n]) => `<a href="/${find(k, r.model, r.level).id}"${k === r.theme ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav>
+<nav aria-label="Model">${MODELS.map(([m, n]) => { const t = find(r.theme, m, r.level) ?? ROOMS.findLast((x) => x.theme === r.theme && x.model === m); return `<a href="/${t.id}"${m === r.model ? ' aria-current="page"' : ""}>${n}</a>`; }).join("")}</nav>
+<nav aria-label="Reasoning level">${ROOMS.filter((x) => x.theme === r.theme && x.model === r.model).map((x) => `<a href="/${x.id}"${x === r ? ' aria-current="page"' : ""}>${levelName(x)}</a>`).join("")}</nav>
+<p class="info"><b>${esc(r.name)}</b> <span>${money(r.usd)}, ${time(r.min)}${r.note ? ` (${r.note})` : ""}, ${r.checks}</span></p>
+<button id="toggle" style="min-width:76px">Photos</button><a class="btn" id="alone" target="_blank">${r.kind === "editor" ? "Editor" : "Room"} only ↗</a></header>
+${noFrame ? `<p id="gate"><a href="http://localhost:${r.port}/" target="_blank">Open ${esc(r.name)} in its own tab ↗</a><span>This editor only works in its own tab.</span></p>` : ""}
+<iframe${noFrame ? " hidden" : ""} title="${esc(r.name)}" allow="autoplay; fullscreen; camera; microphone; display-capture; clipboard-read; clipboard-write"></iframe>
 <div id="photos" hidden>${r.photos.map((f) => `<a href="/photo/${r.id}/${f}" target="_blank"><img loading="lazy" src="/photo/${r.id}/${f}" alt="${f.slice(0, -4)}"></a>`).join("")}</div>
 <script>
-const url="http://"+location.hostname+":51${r.id}/",f=document.querySelector("iframe"),p=document.querySelector("#photos"),t=document.querySelector("#toggle");
+const url="http://"+location.hostname+":${r.port}/",f=document.querySelector("#gate")||document.querySelector("iframe"),p=document.querySelector("#photos"),t=document.querySelector("#toggle");
 document.querySelector("#alone").href=url;f.onload=()=>f.focus();
 (async()=>{for(let i=0;i<60;i++){try{await fetch(url,{mode:"no-cors"});break}catch{await new Promise(r=>setTimeout(r,500))}}f.src=url})();
-t.onclick=()=>{p.hidden=!p.hidden;f.hidden=!p.hidden;t.textContent=p.hidden?"Photos":"Room"};
+t.onclick=()=>{p.hidden=!p.hidden;f.hidden=!p.hidden;t.textContent=p.hidden?"Photos":"${r.kind === "editor" ? "Editor" : "Room"}"};
 </script>`);
 };
 
 const running = new Map();
-const start = (id) => {
+const start = ({ id, kind, nr, port }) => {
   if (running.has(id)) return;
-  const data = path.join(HERE, "data", id), log = fs.openSync(path.join(HERE, "logs", `${id}.log`), "w");
+  const name = kind === "editor" ? `editor-${nr}` : nr, data = path.join(HERE, "data", name), log = fs.openSync(path.join(HERE, "logs", `${name}.log`), "w");
   fs.mkdirSync(data, { recursive: true });
-  running.set(id, spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", `51${id}`], {
-    cwd: path.join(HERE, "rooms", `room-${id}`), stdio: ["ignore", log, log],
-    env: { PATH: process.env.PATH, HOME: process.env.HOME, DATA_DIR: data },
-  }).on("exit", (code) => { running.delete(id); console.log(`Room ${id} stopped (${code}), see logs/${id}.log`); }));
+  const [cmd, args] = kind === "editor" ? ["./start.sh", []] : [process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", port]];
+  // detached: own process group, so stop() also ends whatever start.sh starts
+  running.set(id, spawn(cmd, args, {
+    cwd: path.join(HERE, `${kind}s`, `${kind}-${nr}`), stdio: ["ignore", log, log], detached: true,
+    env: { PATH: process.env.PATH, HOME: process.env.HOME, PORT: port, DATA_DIR: data },
+  }).on("error", console.error).on("exit", (code) => { running.delete(id); console.log(`${id} stopped (${code}), see logs/${name}.log`); }));
   fs.closeSync(log);
 };
-const stop = () => { for (const c of running.values()) c.kill(); process.exit(); };
+const stop = () => { for (const c of running.values()) try { process.kill(-c.pid); } catch {} process.exit(); };
 for (const s of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(s, stop);
 
 http.createServer((req, res) => {
@@ -128,12 +147,12 @@ http.createServer((req, res) => {
   const html = (s) => res.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end(s);
   const theme = THEMES.find(([, , href]) => href === url);
   if (theme) return html(home(theme[0]));
-  const r = ROOMS.find((x) => x.id === url.match(/^\/(?:room|photo)\/(\d\d)(?:\/|$)/)?.[1]);
-  if (r && url === `/room/${r.id}`) { start(r.id); return html(room(r)); }
+  const r = ROOMS.find((x) => x.id === url.match(/^(?:\/photo)?\/((?:room|editor)\/\d\d)(?:\/|$)/)?.[1]);
+  if (r && url === `/${r.id}`) { start(r); return html(room(r)); }
   const photo = r?.photos.find((f) => url === `/photo/${r.id}/${f}`);
   if (!photo) return res.writeHead(404).end("Not found");
   res.writeHead(200, { "content-type": "image/png", "cache-control": "max-age=3600" });
-  fs.createReadStream(path.join(PHOTOS, `room-${r.id}`, photo)).pipe(res);
+  fs.createReadStream(path.join(r.results, photo)).pipe(res);
 }).listen(PORT, "127.0.0.1", () => {
   console.log(`The AI Hotel is open: http://localhost:${PORT}\nClose this window to stop it.`);
 });
