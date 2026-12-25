@@ -6,18 +6,20 @@
 1. **The hotel** (ocean theme): something beautiful to look at.
 2. **The video editor**: shows engineering and backend quality.
 
-Christmas rooms: dropped on 24 Dec at 11:55, but at 20:15 Jan asked for Gemini's Christmas rooms too (46-49). Whether they go in the video is open. Release: no fixed date, the December 25 date is dropped.
+Christmas rooms: dropped on 24 Dec at 11:55, but at 20:15 Jan asked for Gemini's Christmas rooms too (46-49). At 23:50 Jan asked for every level in all three tests, so all 23 Christmas rooms exist now. Whether they go in the video is open. Release: no fixed date, the December 25 date is dropped.
 
 ## Where we are
 
-| Model | T3 provider and options | Hotel | Video editor |
-|---|---|---|---|
-| Opus 5.6 | `claudeAgent`, `effort` | done (03-07, 41) | done (editors 01-06; 05 max and 06 Ultracode stopped by us) |
-| Sonnet 5.6 | `claudeAgent`, `effort` | done (09-14) | 18-21 low to xhigh done. **Running**: 22 max, 23 Ultracode (since 23:52) |
-| GPT-6.3 Astra | `codex`, `reasoningEffort` | done (15-21) | done (07-13) |
-| Gemini 4 Neon | `cursor` (shown as Grok Build), model `gemini-4-neon`, `reasoning_effort` | done (42 low, 43 medium, 44 high, 45 xhigh) | done (14 low, 15 medium, 16 high, 17 xhigh) |
+| Model | T3 provider and options | Ocean hotel | Christmas hotel | Video editor |
+|---|---|---|---|---|
+| Opus 5.6 | `claudeAgent`, `effort` | done (03-07, 41) | done (22-25, 50 max, 51 Ultracode) | done (editors 01-06; 05 max and 06 Ultracode stopped by us) |
+| Sonnet 5.6 | `claudeAgent`, `effort` | done (09-14) | done (28-31, 52 max, 53 Ultracode) | 18-22 low to max done. **Running**: 23 Ultracode (since 23:52) |
+| GPT-6.3 Astra | `codex`, `reasoningEffort` | done (15-21) | done (34-40) | done (07-13) |
+| Gemini 4 Neon | `cursor` (shown as Grok Build), model `gemini-4-neon`, `reasoning_effort` | done (42 low, 43 medium, 44 high, 45 xhigh) | done (46-49) | done (14 low, 15 medium, 16 high, 17 xhigh) |
 
 Ultracode means `effort: xhigh` plus `ultracode: true`. Gemini has no max or ultra level. Antigravity can't be used and is not needed.
+
+**25 Dec 09:40:** the homepage (http://localhost:5170) has an Ocean / Christmas switch with all 46 rooms; a room starts when its page is opened. All 46 were opened once and loaded. Rooms 30 and 31 measured again on a calmer Mac: 60 fps, the earlier low values came from the load. Still to do: editors on the homepage.
 
 ## Next steps, in order
 
