@@ -1,0 +1,141 @@
+/* Design tokens and base controls of Reelsmith. A dark, quiet workspace: the picture and
+   the footage carry the colour, one warm coral accent marks what is selected or primary. */
+
+:root {
+  color-scheme: dark;
+
+  --bg-0: #0c0d10; /* app background, preview surround */
+  --bg-1: #131519; /* panels */
+  --bg-2: #1a1d23; /* raised: cards, inputs */
+  --bg-3: #232730; /* hover */
+  --bg-4: #2d323d; /* active / pressed */
+  --line: #272b34;
+  --line-2: #383e4a;
+
+  --text-1: #eef0f4;
+  --text-2: #a7adba;
+  --text-3: #6c7382;
+
+  --accent: #ff6a4d;
+  --accent-hover: #ff8169;
+  --accent-soft: rgba(255, 106, 77, 0.16);
+  --accent-text: #170704;
+  --select: #ffc53d; /* selection outline on the timeline and the picture */
+  --ok: #3ecf8e;
+  --warn: #f5a623;
+  --danger: #ff4d5e;
+
+  /* timeline item colours by kind */
+  --clip-video: #2f6f8f;
+  --clip-overlay: #5a5fb8;
+  --clip-audio: #1f7a5a;
+  --clip-title: #a04f8d;
+  --clip-caption: #8a6a24;
+  --clip-shape: #6b6f7d;
+
+  --radius-s: 4px;
+  --radius: 8px;
+  --radius-l: 12px;
+  --font: 'RS Inter-400', system-ui, -apple-system, sans-serif;
+  --font-semi: 'RS Inter-600', system-ui, -apple-system, sans-serif;
+  --mono: 'RS RobotoMono-500', ui-monospace, Menlo, monospace;
+  --shadow-pop: 0 12px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--line-2);
+}
+
+@font-face { font-family: 'RS Inter-400'; src: url('/fonts/Inter-400.ttf'); font-display: swap; }
+@font-face { font-family: 'RS Inter-600'; src: url('/fonts/Inter-600.ttf'); font-display: swap; }
+@font-face { font-family: 'RS Inter-800'; src: url('/fonts/Inter-800.ttf'); font-display: swap; }
+@font-face { font-family: 'RS RobotoMono-500'; src: url('/fonts/RobotoMono-500.ttf'); font-display: swap; }
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--bg-0);
+  color: var(--text-1);
+  font: 13px/1.4 var(--font);
+  overflow: hidden;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+input, textarea { user-select: text; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-s);
+  background: var(--bg-2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover:not(:disabled) { background: var(--bg-3); }
+.btn:active:not(:disabled) { background: var(--bg-4); }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-family: var(--font-semi); }
+.btn.primary:hover:not(:disabled) { background: var(--accent-hover); }
+.btn.danger { color: var(--danger); }
+.btn.ghost { border-color: transparent; background: transparent; }
+.btn.ghost:hover:not(:disabled) { background: var(--bg-3); }
+.btn.icon { width: 28px; padding: 0; }
+.btn.on { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+.btn.large { height: 36px; padding: 0 16px; }
+
+.input, select.input {
+  height: 28px;
+  min-width: 0;
+  padding: 0 8px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-s);
+  background: var(--bg-0);
+  outline: none;
+}
+textarea.input { height: auto; padding: 6px 8px; resize: vertical; }
+.input:focus { border-color: var(--accent); }
+
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+  min-width: 0;
+}
+input[type='range']::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: var(--line-2); }
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 11px;
+  height: 11px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--text-1);
+}
+input[type='range']:hover::-webkit-slider-thumb { background: var(--accent); }
+input[type='range']::-moz-range-track { height: 3px; background: var(--line-2); }
+input[type='range']::-moz-range-thumb { width: 11px; height: 11px; border: 0; background: var(--text-1); }
+input[type='color'] { width: 32px; height: 24px; padding: 0; border: 1px solid var(--line-2); border-radius: var(--radius-s); background: none; cursor: pointer; }
+input[type='checkbox'] { accent-color: var(--accent); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line-2); border: 3px solid transparent; border-radius: 6px; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-corner { background: transparent; }
+
+kbd {
+  display: inline-block;
+  min-width: 18px;
+  padding: 1px 5px;
+  border: 1px solid var(--line-2);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-s);
+  background: var(--bg-2);
+  font: 11px/1.4 var(--mono);
+  text-align: center;
+}

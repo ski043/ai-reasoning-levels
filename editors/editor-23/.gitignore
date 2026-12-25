@@ -1,0 +1,7 @@
+node_modules/
+data/
+models/
+.cache/
+.work/
+web/dist/
+*.log

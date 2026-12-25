@@ -1,0 +1,61 @@
+/* The frame of the editor: top bar, workspace and timeline. */
+
+.app { display: flex; flex-direction: column; height: 100%; min-width: 0; }
+.workspace { flex: 1; display: flex; min-width: 0; min-height: 0; margin: 0; }
+.timeline-pane { position: relative; flex: none; min-height: 0; overflow: hidden; }
+
+.topbar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; flex: none; height: 48px; padding: 0 10px; border-bottom: 1px solid var(--line); background: var(--bg-1); }
+.topbar-group { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.topbar-group.end { justify-content: flex-end; gap: 6px; }
+.brand { display: flex; align-items: center; gap: 8px; margin: 0 8px 0 2px; font: 14.5px/1 'RS Inter-800', var(--font-semi); letter-spacing: -0.01em; white-space: nowrap; }
+.project-name.input { width: auto; flex: 0 1 auto; min-width: 70px; border-color: transparent; background: transparent; font-family: var(--font-semi); text-overflow: ellipsis; field-sizing: content; max-width: 260px; }
+.project-name.input:hover { border-color: var(--line-2); }
+.project-name.input:focus { border-color: var(--accent); background: var(--bg-0); }
+.save-status { display: inline-flex; align-items: center; gap: 5px; flex: none; height: 24px; padding: 0 6px; border: 0; border-radius: var(--radius-s); background: none; color: var(--text-3); font-size: 11.5px; white-space: nowrap; }
+button.save-status { cursor: pointer; }
+.save-status.warn { background: rgba(245, 166, 35, 0.14); color: var(--warn); }
+.save-status.bad { background: rgba(255, 77, 94, 0.14); color: var(--danger); }
+.divider { width: 1px; height: 18px; margin: 0 6px; background: var(--line-2); }
+.format-button .dim { font-size: 11.5px; }
+.search-button { color: var(--text-3); }
+.search-button kbd { font-size: 10px; }
+.export-button { position: relative; min-width: 92px; overflow: hidden; }
+.export-button span, .export-button svg { position: relative; }
+.export-button.running.btn.primary { background: var(--bg-3); border-color: var(--line-2); color: var(--text-1); }
+.export-fill { position: absolute; top: 0; bottom: 0; left: 0; background: var(--accent); opacity: 0.45; transition: width 0.4s linear; }
+
+.aspect-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.aspect-icon i { display: block; border: 1.5px solid currentColor; border-radius: 2px; }
+.format-picker { display: flex; flex-direction: column; gap: 10px; width: 268px; max-width: 100%; }
+.format-list { display: flex; flex-direction: column; gap: 1px; }
+.format-list button { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 8px; height: 30px; padding: 0 8px 0 4px; border: 0; border-radius: var(--radius-s); background: none; text-align: left; cursor: pointer; }
+.format-list button:hover { background: var(--bg-3); }
+.format-list button.on { background: var(--accent-soft); color: var(--accent); }
+.format-list small { color: var(--text-3); font: 10.5px var(--mono); }
+.format-custom, .format-fps { display: flex; align-items: center; gap: 8px; color: var(--text-2); font-size: 12px; }
+.format-custom > span:first-child, .format-fps > span { width: 68px; flex: none; }
+.format-custom .input { width: 64px; font: 11.5px var(--mono); }
+.format-fps .segmented { flex: 1; }
+.format-fps .segmented button { flex: 1; padding: 0; }
+.version-button { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-2); text-align: left; cursor: pointer; }
+.version-button:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.version-button:disabled { opacity: 0.6; cursor: default; }
+.version-button svg { flex: none; color: var(--accent); }
+.version-button span { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.version-button strong { font: 12px var(--font-semi); }
+.version-button small { color: var(--text-3); font-size: 11px; }
+
+.splash { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; height: 100%; text-align: center; }
+.splash h1 { margin: 4px 0 0; font: 24px 'RS Inter-800', var(--font-semi); letter-spacing: -0.02em; }
+.splash p { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--text-2); }
+.splash small { max-width: 460px; color: var(--text-3); user-select: text; }
+.splash-error svg { color: var(--danger); }
+
+@media (max-width: 1500px) {
+  .format-button .dim { display: none; }
+}
+@media (max-width: 1340px) {
+  .topbar .hide-narrow { display: none; }
+  .brand > span { display: none; }
+  .save-status:not(.warn):not(.bad) span { display: none; }
+}
