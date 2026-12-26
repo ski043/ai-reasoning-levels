@@ -1,0 +1,210 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #110f21;
+  color: #fff2d7;
+  font:
+    14px Arial,
+    sans-serif;
+}
+canvas {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+canvas:active {
+  cursor: grabbing;
+}
+header,
+footer,
+nav,
+.brand,
+footer div,
+button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header,
+footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  justify-content: space-between;
+  padding: 30px 3%;
+  pointer-events: none;
+}
+header {
+  top: 0;
+  background: linear-gradient(#090617aa, transparent);
+}
+footer {
+  bottom: 0;
+  background: linear-gradient(transparent, #09061799);
+}
+.brand {
+  font: 36px Georgia;
+  letter-spacing: -1px;
+  text-shadow: 0 2px 6px #180e19;
+}
+.brand svg,
+small,
+strong {
+  color: #ffd593;
+}
+small {
+  display: block;
+  font: 600 10px Arial;
+  letter-spacing: 3.5px;
+  margin-top: 4px;
+}
+button,
+footer div {
+  background: #141122bc;
+  border: 1px solid #ffdfa74a;
+  border-radius: 36px;
+  padding: 0 21px;
+  height: 46px;
+  color: inherit;
+  font: 500 14px Arial;
+  backdrop-filter: blur(12px);
+}
+button {
+  cursor: pointer;
+  pointer-events: auto;
+  justify-content: center;
+}
+button:hover {
+  border-color: #ffe2a9;
+  filter: brightness(1.15);
+}
+button:disabled {
+  opacity: 0.5;
+}
+.icon,
+.close {
+  width: 46px;
+  padding: 0;
+}
+.primary {
+  background: #ffdda2;
+  color: #251629;
+  font-weight: 600;
+}
+.primary span {
+  font-size: 20px;
+  font-weight: 400;
+}
+footer div {
+  gap: 7px;
+  font-size: 13px;
+}
+kbd {
+  border: 1px solid #fff6;
+  border-radius: 5px;
+  padding: 3px 5px;
+  font: 11px Arial;
+}
+b {
+  height: 18px;
+  border-left: 1px solid #fff4;
+  margin: 0 9px;
+}
+i {
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  background: #ff243f;
+  box-shadow:
+    0 0 12px #ff1939,
+    inset 1px 2px 3px #ffab94;
+}
+h1 {
+  position: fixed;
+  top: 14%;
+  width: 100%;
+  text-align: center;
+  font: italic 6vw Georgia;
+  text-shadow: 0 3px 18px #741339;
+  pointer-events: none;
+}
+aside {
+  position: fixed;
+  inset: 0;
+  background: #08041477;
+  display: flex;
+  justify-content: flex-end;
+}
+section {
+  background: #181628fa;
+  width: min(100%, 490px);
+  padding: 36px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.close {
+  float: right;
+  font-size: 26px;
+}
+h2,
+h3 {
+  font: 38px Georgia;
+  margin: 16px 0;
+}
+h3 {
+  font-size: 25px;
+}
+label {
+  flex: 1;
+  display: block;
+  min-width: 0;
+}
+input {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 7px 0 14px;
+  background: #ffffff09;
+  color: white;
+  color-scheme: dark;
+  border: 1px solid #fff3;
+  border-radius: 8px;
+  font: inherit;
+}
+section button {
+  padding: 0 16px;
+  height: 40px;
+}
+p {
+  color: #ddd6d4;
+  line-height: 1.6;
+}
+article {
+  border-top: 1px solid #fff2;
+  padding: 16px 0;
+}
+@media (max-width: 640px) {
+  header,
+  footer {
+    padding: 14px;
+  }
+  .brand {
+    font-size: 24px;
+  }
+  .brand svg {
+    width: 30px;
+  }
+  footer div {
+    font-size: 0;
+    gap: 3px;
+  }
+  footer div,
+  button {
+    padding: 0 10px;
+  }
+  section {
+    padding: 20px;
+  }
+}

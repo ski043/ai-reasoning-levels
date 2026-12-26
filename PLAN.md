@@ -20,9 +20,9 @@ Titles: "Room NN: <model> <level> (New Year's Eve)". clientRequestId: `hotel-new
 | 55 | Gemini medium | mcp:46e17764-0269-443c-83b9-c3b0e643c1a1 | mcp:launch:a0352e22… | 00:26 | running |
 | 56 | Gemini high | mcp:1b404e3c-f666-4ff6-bc6c-f0f0ded41126 | mcp:launch:b30a84bc… | 00:26 | running |
 | 57 | Gemini xhigh | mcp:c7ae41b6-f8d4-499f-ac93-2b3367754998 | mcp:launch:720c8c49… | 00:26 | running |
-| 58 | GPT low | mcp:fc8528b1-ef86-4d3e-9702-5affe0c96695 | mcp:launch:46f2ed89… | 00:26 | running |
+| 58 | GPT low | mcp:fc8528b1-ef86-4d3e-9702-5affe0c96695 | mcp:launch:46f2ed89… | 00:26 | **done.** Moonrise, Suite 58: Art Deco penthouse, moon and skyline, walk-out balcony, red button = fireworks with music and "Happy New Year!". 6.5 min, $1.21, 71/71, 60 fps |
 | 59 | GPT medium | mcp:afc2224e-1597-4602-807c-5ea1589017b7 | mcp:launch:8517b236… | 00:26 | running |
-| 60 | GPT high | mcp:eb91b21a-bcb2-47dd-a359-9c8a6654fdee |  |  | queued |
+| 60 | GPT high | mcp:eb91b21a-bcb2-47dd-a359-9c8a6654fdee | mcp:launch:fa6403e0… | 00:33 | running |
 | 61 | GPT xhigh | mcp:4b617ee5-02fa-421b-b94b-fdd0629ad1e8 |  |  | queued |
 | 62 | GPT max | mcp:138af2e1-7d65-481e-9e27-053606bfa33a |  |  | queued |
 | 63 | GPT ultra | mcp:012e1e4f-1240-45b7-afb5-124bab46a454 |  |  | queued |
