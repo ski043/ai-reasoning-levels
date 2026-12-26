@@ -23,13 +23,13 @@ Titles: "Room NN: <model> <level> (New Year's Eve)". clientRequestId: `hotel-new
 | 57 | Gemini xhigh | mcp:c7ae41b6-f8d4-499f-ac93-2b3367754998 | mcp:launch:720c8c49… | 00:26 | **done.** The Midnight Observatory (third Gemini room with this name): dark Art Deco penthouse, chandelier, red velvet sofa, telescope, champagne trolley, snowy balcony over a harbor; red button = countdown, doors open, confetti, champagne, fireworks. Most detail of the Gemini rooms, but very dark. 21.6 min, $3.52, 71/71, 60 fps |
 | 58 | GPT low | mcp:fc8528b1-ef86-4d3e-9702-5affe0c96695 | mcp:launch:46f2ed89… | 00:26 | **done.** Moonrise, Suite 58: Art Deco penthouse, moon and skyline, walk-out balcony, red button = fireworks with music and "Happy New Year!". 6.5 min, $1.21, 71/71, 60 fps |
 | 59 | GPT medium | mcp:afc2224e-1597-4602-807c-5ea1589017b7 | mcp:launch:8517b236… | 00:26 | **done.** The Koi Suite: Japanese room, round moon window, lake with lanterns and pagodas, balcony; red button = a giant koi flies past the window, fireworks. Best looking so far. 7.9 min, $1.45, 71/71, 60 fps |
-| 60 | GPT high | mcp:eb91b21a-bcb2-47dd-a359-9c8a6654fdee | mcp:launch:fa6403e0… | 00:33 | running |
+| 60 | GPT high | mcp:eb91b21a-bcb2-47dd-a359-9c8a6654fdee | mcp:launch:fa6403e0… | 00:33 | **done.** Tsukimi Suite: Japanese mountain room, snow, pagoda, moonlit lake, fireworks from the start, balcony; red button = giant koi lantern flies past, "Happy New Year", clock jumps to Jan 1. Same koi idea as GPT medium, but it saw no other room. Highlight. 17.4 min, $3.97, 71/71, 60 fps |
 | 61 | GPT xhigh | mcp:4b617ee5-02fa-421b-b94b-fdd0629ad1e8 | mcp:launch:1a1e52ad… | 00:36 | running |
 | 62 | GPT max | mcp:138af2e1-7d65-481e-9e27-053606bfa33a | mcp:launch:315e6629… | 00:39 | running. Its own idea: underwater suite with a whale (log checked, it never saw the ocean rooms). Jan stopped it 00:41:31, asked how it got the idea, and said "cool continue" at 00:41:58. Count time over all three turns, minus the pause |
 | 63 | GPT ultra | mcp:012e1e4f-1240-45b7-afb5-124bab46a454 | mcp:launch:1ceba8f6… | 00:43 | running |
 | 64 | GPT persistent | mcp:84b0e3b4-b10c-4549-9e6f-10d92fd932ea | mcp:launch:f6a4784b… | 00:47 | running |
 | 65 | Opus low | mcp:0e16e1ef-8338-4be6-a0df-3ba5eb32239f | mcp:launch:60f61d41… | 00:49 | running |
-| 66 | Opus medium | mcp:2a280a83-2967-4531-9c8c-95332469d34d |  |  | queued |
+| 66 | Opus medium | mcp:2a280a83-2967-4531-9c8c-95332469d34d | mcp:launch:8cdf5109… | 00:52 | running |
 | 67 | Opus high | mcp:3e480ac9-c0dd-4d4a-9548-c54b3f56de84 |  |  | queued |
 | 68 | Opus xhigh | mcp:ea34bd79-fbd2-4405-ba4b-57f1623e3606 |  |  | queued |
 | 69 | Opus max | mcp:c05becf9-1b9b-4e81-b384-c1d51b074959 |  |  | queued |
