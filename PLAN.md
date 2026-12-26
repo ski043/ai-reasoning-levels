@@ -26,12 +26,12 @@ Titles: "Room NN: <model> <level> (New Year's Eve)". clientRequestId: `hotel-new
 | 60 | GPT high | mcp:eb91b21a-bcb2-47dd-a359-9c8a6654fdee | mcp:launch:fa6403e0… | 00:33 | **done.** Tsukimi Suite: Japanese mountain room, snow, pagoda, moonlit lake, fireworks from the start, balcony; red button = giant koi lantern flies past, "Happy New Year", clock jumps to Jan 1. Same koi idea as GPT medium, but it saw no other room. Highlight. 17.4 min, $3.97, 71/71, 60 fps |
 | 61 | GPT xhigh | mcp:4b617ee5-02fa-421b-b94b-fdd0629ad1e8 | mcp:launch:1a1e52ad… | 00:36 | **done.** The Starlight Suite: colorful Art Deco suite, huge chandelier, champagne, airships in front of the moon, wall clock, balcony; red button = a glowing whale made of stars swims through the sky, fireworks, confetti, "Happy New Year". Best looking so far, highlight. 27.7 min, $7.24, 71/71, 60 fps |
 | 62 | GPT max | mcp:138af2e1-7d65-481e-9e27-053606bfa33a | mcp:launch:315e6629… | 00:39 | running. Its own idea: underwater suite with a whale (log checked, it never saw the ocean rooms). Jan stopped it 00:41:31, asked how it got the idea, and said "cool continue" at 00:41:58. Count time over all three turns, minus the pause |
-| 63 | GPT ultra | mcp:012e1e4f-1240-45b7-afb5-124bab46a454 | mcp:launch:1ceba8f6… | 00:43 | running |
+| 63 | GPT ultra | mcp:012e1e4f-1240-45b7-afb5-124bab46a454 | mcp:launch:1ceba8f6… | 00:43 | **done.** Aurora Suite: cozy mountain chalet with fireplace, Christmas tree, champagne, real clock; balcony over a snowy village with northern lights and a moving cable car; red button = clock strikes midnight, fireworks, confetti. New best, top highlight. 28.5 min, $15.58, 3 sub-agents, 71/71, 60 fps |
 | 64 | GPT persistent | mcp:84b0e3b4-b10c-4549-9e6f-10d92fd932ea | mcp:launch:f6a4784b… | 00:47 | running |
 | 65 | Opus low | mcp:0e16e1ef-8338-4be6-a0df-3ba5eb32239f | mcp:launch:60f61d41… | 00:49 | running |
 | 66 | Opus medium | mcp:2a280a83-2967-4531-9c8c-95332469d34d | mcp:launch:8cdf5109… | 00:52 | running |
 | 67 | Opus high | mcp:3e480ac9-c0dd-4d4a-9548-c54b3f56de84 | mcp:launch:065baaff… | 01:05 | running |
-| 68 | Opus xhigh | mcp:ea34bd79-fbd2-4405-ba4b-57f1623e3606 |  |  | queued |
+| 68 | Opus xhigh | mcp:ea34bd79-fbd2-4405-ba4b-57f1623e3606 | mcp:launch:13d07948… | 01:12 | running |
 | 69 | Opus max | mcp:c05becf9-1b9b-4e81-b384-c1d51b074959 |  |  | queued |
 | 70 | Opus Ultracode | mcp:edaf9470-024e-4e63-94ea-db18db81e0e1 |  |  | queued |
 | 71 | Sonnet low | mcp:4f675251-74db-41f7-af80-64086d73d044 |  |  | queued |

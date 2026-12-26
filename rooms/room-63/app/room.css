@@ -1,0 +1,366 @@
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+body {
+  background: #181817;
+  color: #fffaf0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  background: none;
+  padding: 0;
+  border: 0;
+}
+button:focus-visible {
+  outline: 2px solid #ffe3a7;
+  outline-offset: 4px;
+}
+.suite,
+.room,
+.vignette,
+.loading {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.room {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  outline: 0;
+}
+.room:active {
+  cursor: grabbing;
+}
+.vignette {
+  background:
+    linear-gradient(#08050c7a, transparent 18%, transparent 79%, #07030472),
+    radial-gradient(ellipse at 50% 52%, transparent 46%, #140a062c 95%);
+  pointer-events: none;
+}
+.hud {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 30px 36px;
+  pointer-events: none;
+  user-select: none;
+}
+.identity,
+.hud nav,
+.hud button,
+.guide,
+.guide > div,
+.keys,
+.point i,
+.point span,
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.identity {
+  gap: 15px;
+  filter: drop-shadow(0 2px 6px #0c040694);
+}
+.crest {
+  width: 53px;
+  color: #f7da9c;
+}
+.identity h1,
+.loading {
+  margin: 0;
+  font:
+    normal 34px/1.08 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.9px;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 2.05px;
+  font-size: 9px;
+  font-weight: 600;
+  margin-top: 7px;
+  color: #fff7e5;
+  white-space: nowrap;
+}
+.meta span {
+  background: #f6ce86;
+  height: 3px;
+  width: 3px;
+  transform: rotate(45deg);
+}
+.hud nav {
+  gap: 10px;
+  pointer-events: auto;
+}
+.hud button {
+  height: 45px;
+  border-radius: 40px;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+  box-shadow: 0 3px 17px #0002;
+}
+.hud button:hover {
+  transform: translateY(-2px);
+}
+.hud .circle,
+.guide,
+.point span {
+  border: 1px solid #fff5df47;
+  background: #1a161373;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.hud .circle {
+  width: 45px;
+}
+.hud .circle:hover {
+  background: #3c352edb;
+}
+.hud .book {
+  background: #fff8e9;
+  color: #252017;
+  padding: 0 23px;
+  font-weight: 600;
+  font-size: 14px;
+  gap: 10px;
+  margin-left: 5px;
+}
+.hud .book:hover {
+  background: #ffebb9;
+}
+.guide {
+  position: absolute;
+  bottom: 27px;
+  padding: 14px 23px;
+  color: #fffaf3;
+  white-space: nowrap;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 48px;
+  gap: 0;
+  pointer-events: none;
+  user-select: none;
+  font-size: 13px;
+  box-shadow: 0 4px 22px #13040421;
+  background: #15120fc2;
+  border-color: #f6ddac47;
+}
+.guide > div {
+  gap: 9px;
+  height: 17px;
+}
+.guide > div + div {
+  border-left: 1px solid #ffffff44;
+  margin-left: 20px;
+  padding-left: 20px;
+}
+.keys {
+  gap: 3px;
+}
+.suite kbd {
+  display: inline-grid;
+  place-items: center;
+  height: 18px;
+  min-width: 17px;
+  line-height: 1;
+  border: 1px solid #fff9e594;
+  border-radius: 4px;
+  font: 500 10px Arial;
+  color: #fffaf4;
+}
+.point {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  transition: opacity 0.16s;
+}
+.point[hidden],
+.point:not([style]) {
+  display: none;
+}
+.point i {
+  position: relative;
+  width: 29px;
+  height: 29px;
+  border: 1.5px solid #fff7e1e0;
+  border-radius: 50%;
+  box-shadow:
+    0 1px 5px #34160077,
+    inset 0 0 9px #1406003d;
+  transition: transform 0.25s;
+}
+.point i:after {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 6px #1e0d02;
+}
+.point i:before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid #ffedd3ab;
+  border-radius: 50%;
+  animation: pulse 2.7s infinite ease-out;
+}
+.red i {
+  width: 38px;
+  height: 38px;
+}
+.point span {
+  position: absolute;
+  bottom: calc(50% + 30px);
+  font-size: 13px;
+  color: white;
+  border-radius: 30px;
+  padding: 8px 14px;
+  gap: 9px;
+  background: #18130edb;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all 0.2s;
+  pointer-events: none;
+}
+.point:is(:hover, :focus-visible) span {
+  opacity: 1;
+  transform: none;
+}
+.point:is(:hover, :focus-visible) i {
+  transform: scale(1.17);
+}
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  80%,
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+.loading {
+  z-index: 2;
+  flex-direction: column;
+  gap: 18px;
+  background: radial-gradient(ellipse at center, #163336, #0d1718);
+  text-align: center;
+}
+.loading .crest {
+  width: 71px;
+}
+.loading i {
+  display: block;
+  height: 1px;
+  width: 94px;
+  background: #ffe3a8;
+  animation: load 1.8s infinite;
+}
+@keyframes load {
+  0%,
+  100% {
+    transform: scaleX(0.16);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+@media (max-width: 750px) {
+  .hud {
+    padding: 22px 19px;
+  }
+  .identity .crest {
+    width: 40px;
+  }
+  .identity {
+    gap: 8px;
+  }
+  .identity h1 {
+    font-size: 27px;
+  }
+  .meta {
+    font-size: 8px;
+    letter-spacing: 1px;
+    gap: 6px;
+  }
+  .hud button {
+    height: 39px;
+  }
+  .hud .circle {
+    width: 39px;
+  }
+  .hud .book {
+    font-size: 13px;
+    gap: 7px;
+    padding: 0 15px;
+    margin-left: 0;
+  }
+  .guide {
+    font-size: 12px;
+    padding: 12px 17px;
+    bottom: 18px;
+  }
+  .guide > div + div {
+    margin-left: 12px;
+    padding-left: 12px;
+  }
+}
+@media (max-width: 550px) {
+  .hud .fullscreen,
+  .identity .crest,
+  .guide > div:first-child {
+    display: none;
+  }
+  .guide > div:nth-child(2) {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .hud {
+    gap: 3px;
+    padding: 18px 13px;
+  }
+  .identity h1 {
+    font-size: 24px;
+  }
+  .hud nav {
+    gap: 6px;
+  }
+  .hud .book {
+    padding: 0 13px;
+  }
+}
