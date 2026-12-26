@@ -22,6 +22,7 @@ Ultracode means `effort: xhigh` plus `ultracode: true`. Gemini has no max or ult
 **25 Dec 09:40:** the homepage (http://localhost:5170) has an Ocean / Christmas switch with all 46 rooms; a room starts when its page is opened. All 46 were opened once and loaded. Rooms 30 and 31 measured again on a calmer Mac: 60 fps, the earlier low values came from the load. 
 
 **25 Dec, afternoon: ALL 69 RUNS ARE FINISHED AND TESTED.** Final comparison, raw numbers in `results/final/`:
+- **26 Dec:** starting the homepage now starts all 69 rooms and editors with it (about 5 s, 7 GB memory, no CPU while idle). Check with `node tests/homepage-all.mjs`.
 - Homepage now also has the 23 editors (fresh copies in `homepage/editors/`, port 52NN, built with `tests/build-homepage-editors.sh`). All were opened once. 06 and 13 only work in their own tab.
 - Booking test repeated on the built homepage copies of all 46 rooms: 71/71 everywhere.
 - Export of the same 80 s Full HD video, one editor after another (seconds): Opus 01-06: 16, 15, 18, 13, 14, 9. Sonnet 18-23: 21, 19, 13, 18, 24, 16. GPT 07-13: 11, 15, 13, 12, 10, 13, 9. Gemini 14-17: 5, 9, 10, 11. These replace all older export times, which were taken on a busy Mac (load 7-16 during this series; 23 took 16 s at load 4 and at load 16).

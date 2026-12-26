@@ -1,5 +1,6 @@
 // The AI Hotel homepage. Start with: node server.mjs   Opens on http://localhost:5170
-// Rooms (copies in ./rooms, port 51<number>) and video editors (./editors, port 52<number>) start the first time their page is opened.
+// Rooms (copies in ./rooms, port 51<number>) and video editors (./editors, port 52<number>) all start with this server, six at a time.
+// If one stops, opening its page starts it again.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -106,6 +107,7 @@ button:hover,.btn:hover{color:var(--text);background:#222428}
 .info{margin-left:auto;white-space:nowrap}.info b{font-weight:800}.info span{color:var(--dim)}
 @media(max-width:1919px){.info span{display:none}}@media(max-width:1640px){.info{display:none}#toggle{margin-left:auto}header{column-gap:8px}header a,header button{padding-inline:8px}}
 iframe{flex:1;width:100%;border:0;background:#000}
+#wait{position:fixed;inset:50% 0 auto;text-align:center;color:var(--dim);font-size:18px;pointer-events:none}
 #gate{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--dim)}#gate a{background:var(--hit);color:#111;font-weight:700;font-size:20px;padding:14px 22px;border-radius:8px}
 #photos{flex:1;overflow:auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:12px;align-content:start}
 #photos img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}[hidden]{display:none!important}
@@ -116,11 +118,12 @@ iframe{flex:1;width:100%;border:0;background:#000}
 <p class="info"><b>${esc(r.name)}</b> <span>${money(r.usd)}, ${time(r.min)}${r.note ? ` (${r.note})` : ""}, ${r.checks}</span></p>
 <button id="toggle" style="min-width:76px">Photos</button><a class="btn" id="alone" target="_blank">${r.kind === "editor" ? "Editor" : "Room"} only ↗</a></header>
 ${noFrame ? `<p id="gate"><a href="http://localhost:${r.port}/" target="_blank">Open ${esc(r.name)} in its own tab ↗</a><span>This editor only works in its own tab.</span></p>` : ""}
+<p id="wait">Starting ${esc(r.name)}…</p>
 <iframe${noFrame ? " hidden" : ""} title="${esc(r.name)}" allow="autoplay; fullscreen; camera; microphone; display-capture; clipboard-read; clipboard-write"></iframe>
 <div id="photos" hidden>${r.photos.map((f) => `<a href="/photo/${r.id}/${f}" target="_blank"><img loading="lazy" src="/photo/${r.id}/${f}" alt="${f.slice(0, -4)}"></a>`).join("")}</div>
 <script>
 const url="http://"+location.hostname+":${r.port}/",f=document.querySelector("#gate")||document.querySelector("iframe"),p=document.querySelector("#photos"),t=document.querySelector("#toggle");
-document.querySelector("#alone").href=url;f.onload=()=>f.focus();
+document.querySelector("#alone").href=url;const w=document.querySelector("#wait");if(f.id==="gate")w.remove();f.onload=()=>{if(f.src)w.remove();f.focus()};
 (async()=>{for(let i=0;i<60;i++){try{await fetch(url,{mode:"no-cors"});break}catch{await new Promise(r=>setTimeout(r,500))}}f.src=url})();
 t.onclick=()=>{p.hidden=!p.hidden;f.hidden=!p.hidden;t.textContent=p.hidden?"Photos":"${r.kind === "editor" ? "Editor" : "Room"}"};
 </script>`);
@@ -139,6 +142,20 @@ const start = ({ id, kind, nr, port }) => {
   }).on("error", console.error).on("exit", (code) => { running.delete(id); console.log(`${id} stopped (${code}), see logs/${name}.log`); }));
   fs.closeSync(log);
 };
+const ready = async ({ port }) => {
+  for (let i = 0; i < 120; i++) {
+    if (await fetch(`http://127.0.0.1:${port}/`).then(() => true, () => false)) return true;
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  return false;
+};
+const startAll = async () => {
+  const queue = [...ROOMS], failed = [], t = Date.now();
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    for (let r; (r = queue.shift()); ) { start(r); if (!(await ready(r))) failed.push(r.id); }
+  }));
+  console.log(`${ROOMS.length - failed.length} of ${ROOMS.length} are ready after ${Math.round((Date.now() - t) / 1000)} s.${failed.length ? ` Not ready: ${failed.join(", ")}` : ""}`);
+};
 const stop = () => { for (const c of running.values()) try { process.kill(-c.pid); } catch {} process.exit(); };
 for (const s of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(s, stop);
 
@@ -155,4 +172,5 @@ http.createServer((req, res) => {
   fs.createReadStream(path.join(r.results, photo)).pipe(res);
 }).listen(PORT, "127.0.0.1", () => {
   console.log(`The AI Hotel is open: http://localhost:${PORT}\nClose this window to stop it.`);
+  startAll();
 });
