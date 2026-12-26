@@ -34,8 +34,8 @@ Titles: "Room NN: <model> <level> (New Year's Eve)". clientRequestId: `hotel-new
 | 68 | Opus xhigh | mcp:ea34bd79-fbd2-4405-ba4b-57f1623e3606 | mcp:launch:13d07948… | 01:12 | running |
 | 69 | Opus max | mcp:c05becf9-1b9b-4e81-b384-c1d51b074959 | mcp:launch:33d3de0d… | 01:28 | running |
 | 70 | Opus Ultracode | mcp:edaf9470-024e-4e63-94ea-db18db81e0e1 | mcp:launch:b9764499… | 01:33 | running |
-| 71 | Sonnet low | mcp:4f675251-74db-41f7-af80-64086d73d044 | mcp:launch:90c6e1ed… | 02:02 | running |
-| 72 | Sonnet medium | mcp:c8d8fd04-e581-41c2-808d-7ee339fa567a |  |  | queued |
+| 71 | Sonnet low | mcp:4f675251-74db-41f7-af80-64086d73d044 | mcp:launch:90c6e1ed… | 02:02 | **done.** The Midnight Room: warm Art Deco suite, midnight comes by itself after 100 seconds with bells and fireworks, city with clock tower from the balcony. Red button = gravity off, roof slides open to northern lights, a glowing sky whale ("the Old Year") swims over the room (you have to look up). Lights off shows glowing star signs on the ceiling. No Blender, simple city. Highlight for its price. 13.3 min, $1.91, 71/71, 60 fps, other rooms not looked at |
+| 72 | Sonnet medium | mcp:c8d8fd04-e581-41c2-808d-7ee339fa567a | mcp:launch:527ce02c… | 02:17 | running |
 | 73 | Sonnet high | mcp:23647485-9356-46fc-84d4-d9f3d2cc570a |  |  | queued |
 | 74 | Sonnet xhigh | mcp:721b5225-808f-4b5b-9360-2bd7c66ad38f |  |  | queued |
 | 75 | Sonnet max | mcp:3c26868e-50cd-40dc-8488-c04040b8d99d |  |  | queued |
