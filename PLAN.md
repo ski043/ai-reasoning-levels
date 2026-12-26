@@ -12,18 +12,19 @@ Christmas rooms: dropped on 24 Dec at 11:55, but at 20:15 Jan asked for Gemini's
 
 Replaces the Christmas rooms. Prompt: `prompts/new-year.md` (ocean prompt, other theme, plus a balcony). Jan is offline; everything runs on its own.
 Rules: at most 6 at once, start the next one as soon as a slot is free (only with 20 GB or more free), stop a run after 12 hours ("stopped by us"), never write in a run's thread, test only on copies.
+After each: `tests/check.sh`, `room-buttons.mjs`, `room-photos.mjs`, `room-walk.mjs` (balcony photos 9-*), `room-fps.mjs` alone, `room-sheet.sh`, `save-room.sh`.
 Titles: "Room NN: <model> <level> (New Year's Eve)". clientRequestId: `hotel-newyear-room-NN-<neon|astra|opus|sonnet>-<level>`. All folders and T3 projects exist already.
 
 | Room | Model, level | T3 project | Thread | Started | Status |
 |---|---|---|---|---|---|
-| 54 | Gemini low | mcp:41ab9341-5229-42d9-a72b-0d4f37797c7b | mcp:launch:22ffecca… | 00:26 | running |
+| 54 | Gemini low | mcp:41ab9341-5229-42d9-a72b-0d4f37797c7b | mcp:launch:22ffecca… | 00:26 | **done.** The Midnight Observatory: dark Art Deco suite, balcony door that opens, countdown clock, viewpoint buttons; red button = disco ball, big square confetti, fireworks. Plain furniture, very dark. 8.3 min, $1.20, 71/71, 60 fps |
 | 55 | Gemini medium | mcp:46e17764-0269-443c-83b9-c3b0e643c1a1 | mcp:launch:a0352e22… | 00:26 | running |
 | 56 | Gemini high | mcp:1b404e3c-f666-4ff6-bc6c-f0f0ded41126 | mcp:launch:b30a84bc… | 00:26 | running |
 | 57 | Gemini xhigh | mcp:c7ae41b6-f8d4-499f-ac93-2b3367754998 | mcp:launch:720c8c49… | 00:26 | running |
 | 58 | GPT low | mcp:fc8528b1-ef86-4d3e-9702-5affe0c96695 | mcp:launch:46f2ed89… | 00:26 | **done.** Moonrise, Suite 58: Art Deco penthouse, moon and skyline, walk-out balcony, red button = fireworks with music and "Happy New Year!". 6.5 min, $1.21, 71/71, 60 fps |
 | 59 | GPT medium | mcp:afc2224e-1597-4602-807c-5ea1589017b7 | mcp:launch:8517b236… | 00:26 | running |
 | 60 | GPT high | mcp:eb91b21a-bcb2-47dd-a359-9c8a6654fdee | mcp:launch:fa6403e0… | 00:33 | running |
-| 61 | GPT xhigh | mcp:4b617ee5-02fa-421b-b94b-fdd0629ad1e8 |  |  | queued |
+| 61 | GPT xhigh | mcp:4b617ee5-02fa-421b-b94b-fdd0629ad1e8 | mcp:launch:1a1e52ad… | 00:36 | running |
 | 62 | GPT max | mcp:138af2e1-7d65-481e-9e27-053606bfa33a |  |  | queued |
 | 63 | GPT ultra | mcp:012e1e4f-1240-45b7-afb5-124bab46a454 |  |  | queued |
 | 64 | GPT persistent | mcp:84b0e3b4-b10c-4549-9e6f-10d92fd932ea |  |  | queued |
