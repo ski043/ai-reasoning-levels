@@ -28,12 +28,12 @@ Titles: "Room NN: <model> <level> (New Year's Eve)". clientRequestId: `hotel-new
 | 62 | GPT max | mcp:138af2e1-7d65-481e-9e27-053606bfa33a | mcp:launch:315e6629… | 00:39 | **done.** The Blue Hour: underwater Art Deco suite, 42 m below, whale with calf, jellyfish, glass balcony, gramophone; red button = countdown, sea turns purple, underwater fireworks, "Happy New Year" (first and last letter cut off by the window frame from inside). Own idea, top highlight. 30.1 min of work (three turns, because Jan asked a question), $6.62, 71/71, 60 fps |
 | 63 | GPT ultra | mcp:012e1e4f-1240-45b7-afb5-124bab46a454 | mcp:launch:1ceba8f6… | 00:43 | **done.** Aurora Suite: cozy mountain chalet with fireplace, Christmas tree, champagne, real clock; balcony over a snowy village with northern lights and a moving cable car; red button = clock strikes midnight, fireworks, confetti. New best, top highlight. 28.5 min, $15.58, 3 sub-agents, 71/71, 60 fps |
 | 64 | GPT persistent | mcp:84b0e3b4-b10c-4549-9e6f-10d92fd932ea | mcp:launch:f6a4784b… | 00:47 | running |
-| 65 | Opus low | mcp:0e16e1ef-8338-4be6-a0df-3ba5eb32239f | mcp:launch:60f61d41… | 00:49 | running |
+| 65 | Opus low | mcp:0e16e1ef-8338-4be6-a0df-3ba5eb32239f | mcp:launch:60f61d41… | 00:49 | **done.** The Eleven Fifty-Nine: airship that flies west at the speed of midnight, giant clock window stuck at 11:59, northern lights over clouds, balcony with telescope; red button stops the engines = countdown, fireworks, confetti, everything floats (one minute show). Blender-baked light. Highlight for Low. 38.8 min, $7.46, 71/71, 60 fps, other rooms not looked at |
 | 66 | Opus medium | mcp:2a280a83-2967-4531-9c8c-95332469d34d | mcp:launch:8cdf5109… | 00:52 | running |
 | 67 | Opus high | mcp:3e480ac9-c0dd-4d4a-9548-c54b3f56de84 | mcp:launch:065baaff… | 01:05 | running |
 | 68 | Opus xhigh | mcp:ea34bd79-fbd2-4405-ba4b-57f1623e3606 | mcp:launch:13d07948… | 01:12 | running |
 | 69 | Opus max | mcp:c05becf9-1b9b-4e81-b384-c1d51b074959 | mcp:launch:33d3de0d… | 01:28 | running |
-| 70 | Opus Ultracode | mcp:edaf9470-024e-4e63-94ea-db18db81e0e1 |  |  | queued |
+| 70 | Opus Ultracode | mcp:edaf9470-024e-4e63-94ea-db18db81e0e1 | mcp:launch:b9764499… | 01:33 | running |
 | 71 | Sonnet low | mcp:4f675251-74db-41f7-af80-64086d73d044 |  |  | queued |
 | 72 | Sonnet medium | mcp:c8d8fd04-e581-41c2-808d-7ee339fa567a |  |  | queued |
 | 73 | Sonnet high | mcp:23647485-9356-46fc-84d4-d9f3d2cc570a |  |  | queued |
