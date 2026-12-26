@@ -1,8 +1,0 @@
-#!/bin/bash
-# Runs a Blender script headless: tools/bl tools/blender/preview.py -- bed
-# Uses $BLENDER, a private copy in .dev, or the installed one.
-for app in "$BLENDER" "$(dirname "$0")/../.dev/Blender.app/Contents/MacOS/Blender" /Applications/Blender.app/Contents/MacOS/Blender "$(command -v blender)"; do
-  [ -x "$app" ] && exec "$app" -b --factory-startup --python-exit-code 1 -P "$@"
-done
-echo "Blender not found. Set BLENDER to its path." >&2
-exit 1

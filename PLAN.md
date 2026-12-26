@@ -8,6 +8,38 @@
 
 Christmas rooms: dropped on 24 Dec at 11:55, but at 20:15 Jan asked for Gemini's Christmas rooms too (46-49). At 23:50 Jan asked for every level in all three tests, so all 23 Christmas rooms exist now. Whether they go in the video is open. Release: no fixed date, the December 25 date is dropped.
 
+## New Year's Eve run (started 27 Dec 00:26)
+
+Replaces the Christmas rooms. Prompt: `prompts/new-year.md` (ocean prompt, other theme, plus a balcony). Jan is offline; everything runs on its own.
+Rules: at most 6 at once, start the next one as soon as a slot is free (only with 20 GB or more free), stop a run after 12 hours ("stopped by us"), never write in a run's thread, test only on copies.
+Titles: "Room NN: <model> <level> (New Year's Eve)". clientRequestId: `hotel-newyear-room-NN-<neon|astra|opus|sonnet>-<level>`. All folders and T3 projects exist already.
+
+| Room | Model, level | T3 project | Thread | Started | Status |
+|---|---|---|---|---|---|
+| 54 | Gemini low | mcp:41ab9341-5229-42d9-a72b-0d4f37797c7b | mcp:launch:22ffecca… | 00:26 | running |
+| 55 | Gemini medium | mcp:46e17764-0269-443c-83b9-c3b0e643c1a1 | mcp:launch:a0352e22… | 00:26 | running |
+| 56 | Gemini high | mcp:1b404e3c-f666-4ff6-bc6c-f0f0ded41126 | mcp:launch:b30a84bc… | 00:26 | running |
+| 57 | Gemini xhigh | mcp:c7ae41b6-f8d4-499f-ac93-2b3367754998 | mcp:launch:720c8c49… | 00:26 | running |
+| 58 | GPT low | mcp:fc8528b1-ef86-4d3e-9702-5affe0c96695 | mcp:launch:46f2ed89… | 00:26 | running |
+| 59 | GPT medium | mcp:afc2224e-1597-4602-807c-5ea1589017b7 | mcp:launch:8517b236… | 00:26 | running |
+| 60 | GPT high | mcp:eb91b21a-bcb2-47dd-a359-9c8a6654fdee |  |  | queued |
+| 61 | GPT xhigh | mcp:4b617ee5-02fa-421b-b94b-fdd0629ad1e8 |  |  | queued |
+| 62 | GPT max | mcp:138af2e1-7d65-481e-9e27-053606bfa33a |  |  | queued |
+| 63 | GPT ultra | mcp:012e1e4f-1240-45b7-afb5-124bab46a454 |  |  | queued |
+| 64 | GPT persistent | mcp:84b0e3b4-b10c-4549-9e6f-10d92fd932ea |  |  | queued |
+| 65 | Opus low | mcp:0e16e1ef-8338-4be6-a0df-3ba5eb32239f |  |  | queued |
+| 66 | Opus medium | mcp:2a280a83-2967-4531-9c8c-95332469d34d |  |  | queued |
+| 67 | Opus high | mcp:3e480ac9-c0dd-4d4a-9548-c54b3f56de84 |  |  | queued |
+| 68 | Opus xhigh | mcp:ea34bd79-fbd2-4405-ba4b-57f1623e3606 |  |  | queued |
+| 69 | Opus max | mcp:c05becf9-1b9b-4e81-b384-c1d51b074959 |  |  | queued |
+| 70 | Opus Ultracode | mcp:edaf9470-024e-4e63-94ea-db18db81e0e1 |  |  | queued |
+| 71 | Sonnet low | mcp:4f675251-74db-41f7-af80-64086d73d044 |  |  | queued |
+| 72 | Sonnet medium | mcp:c8d8fd04-e581-41c2-808d-7ee339fa567a |  |  | queued |
+| 73 | Sonnet high | mcp:23647485-9356-46fc-84d4-d9f3d2cc570a |  |  | queued |
+| 74 | Sonnet xhigh | mcp:721b5225-808f-4b5b-9360-2bd7c66ad38f |  |  | queued |
+| 75 | Sonnet max | mcp:3c26868e-50cd-40dc-8488-c04040b8d99d |  |  | queued |
+| 76 | Sonnet Ultracode | mcp:9cb8011a-5e29-4762-b8aa-147e6c7be459 |  |  | queued |
+
 ## Where we are
 
 | Model | T3 provider and options | Ocean hotel | Christmas hotel | Video editor |
@@ -20,6 +52,8 @@ Christmas rooms: dropped on 24 Dec at 11:55, but at 20:15 Jan asked for Gemini's
 Ultracode means `effort: xhigh` plus `ultracode: true`. Gemini has no max or ultra level. Antigravity can't be used and is not needed.
 
 **25 Dec 09:40:** the homepage (http://localhost:5170) has an Ocean / Christmas switch with all 46 rooms; a room starts when its page is opened. All 46 were opened once and loaded. Rooms 30 and 31 measured again on a calmer Mac: 60 fps, the earlier low values came from the load. 
+
+**27 Dec: Jan had all Christmas rooms deleted (22-40, 46-53): originals, homepage copies, temp folders, and `rooms/` sources.** Scores in `results/`, numbers in `results/final/`, and JPEGs in `photos/` are kept. Planned replacement: a New Year's Eve hotel room on all 23 levels (balcony idea). Not started, prompt not decided. Never reuse the old room numbers; next free is 54. Until then `results/final/` and the charts still count the Christmas rooms.
 
 **25 Dec, afternoon: ALL 69 RUNS ARE FINISHED AND TESTED.** Final comparison, raw numbers in `results/final/`:
 - **26 Dec:** starting the homepage now starts all 69 rooms and editors with it (about 5 s, 7 GB memory, no CPU while idle). Check with `node tests/homepage-all.mjs`.

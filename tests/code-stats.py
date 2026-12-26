@@ -1,11 +1,11 @@
 # code-stats.py editors|rooms  Size and simple quality signals per run: own source only, no installs, builds, models, or media
 import os,re,sys
-kind=sys.argv[1]; root=os.path.join(os.path.dirname(__file__),"..",kind); ext=(".ts",".tsx",".js",".jsx",".mjs",".mts",".css")
+kind=sys.argv[1]; root=sys.argv[2] if len(sys.argv)>2 else os.path.join(os.path.dirname(__file__),"..",kind); ext=(".ts",".tsx",".js",".jsx",".mjs",".mts",".css")
 print("nr files lines css longest_file(lines) >600 testfiles testlines any ts-ignore emptycatch longlines>160 comments% deps strict")
 for d in sorted(os.listdir(root)):
     n=l=css=big=tf=tl=an=ig=ec=lg=cm=0;mx=(0,"")
     for b,ds,fs in os.walk(os.path.join(root,d)):
-        ds[:]=[x for x in ds if x not in("node_modules","dist","build","models","vendor","public",".git","assets")]
+        ds[:]=[x for x in ds if x not in("node_modules",".next",".tmp","dist","build","models","vendor","public",".git","assets")]
         for f in fs:
             if not f.endswith(ext) or f.endswith((".min.js",".d.ts")):continue
             p=os.path.join(b,f);t=open(p,errors="ignore").read();k=t.count("\n")+1;r=os.path.relpath(p,os.path.join(root,d))

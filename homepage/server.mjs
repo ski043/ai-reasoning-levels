@@ -10,7 +10,7 @@ const HERE = import.meta.dirname, PHOTOS = path.join(HERE, "..", "results"), POR
 
 const LEVELS = [["low", "Low"], ["medium", "Medium"], ["high", "High"], ["xhigh", "Extra high"], ["max", "Max"], ["ultra", "Ultra"], ["persistent", "Persistent"]];
 const MODELS = [["opus", "Opus 5.6"], ["sonnet", "Sonnet 5.6"], ["astra", "GPT-6.3 Astra"], ["gemini", "Gemini 4 Neon"]];
-const THEMES = [["ocean", "Ocean", "/"], ["christmas", "Christmas", "/christmas"], ["editor", "Video editor", "/editors"]];
+const THEMES = [["ocean", "Ocean", "/"], ["editor", "Video editor", "/editors"]];
 // room, model, level, name, minutes, dollars at API prices, cover photo
 const ROOMS = [
   ["03", "opus", "low", "The Drowned Light", 32, 6.13], ["04", "opus", "medium", "The Keeper's Light", 46, 8.38],
@@ -25,19 +25,6 @@ const ROOMS = [
   ["21", "astra", "persistent", "Aurelia Suite", 81.5, 23.26],
   ["42", "gemini", "low", "The Abyssal Observatory", 8.6, 1.12], ["43", "gemini", "medium", "The Bathysphere Suite", 16.5, 2.18],
   ["44", "gemini", "high", "The Bathysphere Conservatory", 24.8, 3.19], ["45", "gemini", "xhigh", "The Bathysphere Observatory", 28.5, 4.17],
-  // Christmas
-  ["22", "opus", "low", "The Snow Globe", 76, 8.04], ["23", "opus", "medium", "The Snow Globe Room", 71, 8.78],
-  ["24", "opus", "high", "The Snow Globe Suite", 51, 12.07], ["25", "opus", "xhigh", "The Bauble", 80, 18.34],
-  ["50", "opus", "max", "The Deep Midwinter", 199.8, 49.76, "0-overview"], ["51", "opus", "ultra", "The Lost Property Suite", 225.1, 127.07],
-  ["28", "sonnet", "low", "The Snow Globe Suite", 18, 2.04], ["29", "sonnet", "medium", "The Snow Globe Suite", 20, 2.81],
-  ["30", "sonnet", "high", "The Snow Globe Room", 50, 5.99], ["31", "sonnet", "xhigh", "The Bauble Suite", 92, 10.21],
-  ["52", "sonnet", "max", "The Snow Globe Suite", 111.4, 18.57], ["53", "sonnet", "ultra", "The Snow Globe Suite", 248.6, 66.13],
-  ["34", "astra", "low", "The Midnight Express", 6, 1.19], ["35", "astra", "medium", "The Evergreen", 10, 2.15],
-  ["36", "astra", "high", "Aurora Suite", 18.2, 3.63], ["37", "astra", "xhigh", "The North Star", 27.2, 7.35],
-  ["38", "astra", "max", "Northstar Express", 30.4, 6.95], ["39", "astra", "ultra", "The Snowglobe Suite", 22.7, 10.61],
-  ["40", "astra", "persistent", "The Northstar", 79.2, 23.37],
-  ["46", "gemini", "low", "The Starlight Chalet", 6.3, 1.09], ["47", "gemini", "medium", "The St. Nicholas Observatory", 13.4, 1.74],
-  ["48", "gemini", "high", "The Snowglobe Conservatory", 20.4, 2.92], ["49", "gemini", "xhigh", "The Clockmaker's Alpine Observatory", 25.2, 4.01],
   // Video editors
   ["01", "opus", "low", "Offcut", 61, 14.2, "7-title"], ["02", "opus", "medium", "Offcut", 52, 14.23, "7-title"],
   ["03", "opus", "high", "Offcut", 68, 18.55, "7-title"], ["04", "opus", "xhigh", "Kerf", 144, 39.38, "7-title"],

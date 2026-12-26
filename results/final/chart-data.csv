@@ -1,0 +1,70 @@
+kind,nr,model,level,name,minutes,usd,passed,total,subagents,output_tokens,lines
+room,03,opus,low,The Drowned Light,32,6.13,71,71,0,149232,1391
+room,04,opus,medium,The Keeper's Light,46,8.38,71,71,0,191822,1976
+room,05,opus,high,Low Tide,61,12.24,71,71,0,235962,3116
+room,06,opus,xhigh,The Drowned Light,87,18.68,71,71,0,364962,4019
+room,07,opus,max,The Drowned Light,276,72.09,71,71,0,1267483,8974
+room,41,opus,ultra,The Lantern Room,97,84.69,71,71,13,1751016,8339
+room,09,sonnet,low,The Lantern Deep,16,2.23,71,71,0,104560,3488
+room,10,sonnet,medium,The Listening Room,24,3.29,71,71,0,142301,3867
+room,11,sonnet,high,The Night Porter Suite,49,6.0,71,71,0,250096,5471
+room,12,sonnet,xhigh,The Neighbour's Window,75,10.43,71,71,1,408668,6773
+room,13,sonnet,max,Hill View,126,19.64,71,71,1,696799,7402
+room,14,sonnet,ultra,The Neighbour's Window,102,31.64,71,71,7,1209822,13606
+room,15,astra,low,The Drift,6.4,1.24,71,71,0,15694,1534
+room,16,astra,medium,The Manta Suite,7.4,1.51,71,71,0,18376,1705
+room,17,astra,high,Manta Suite,16.5,3.54,71,71,0,35409,2390
+room,18,astra,xhigh,The Manta Suite,24.5,5.45,71,71,0,55032,3735
+room,19,astra,max,Whalesong Suite,30.3,7.99,71,71,0,67363,3288
+room,20,astra,ultra,The Manta Suite,25.4,11.44,71,71,3,97971,4516
+room,21,astra,persistent,Aurelia Suite,81.5,23.26,71,71,0,168691,7351
+room,42,gemini,low,The Abyssal Observatory,8.6,1.12,71,71,0,,3575
+room,43,gemini,medium,The Bathysphere Suite,16.5,2.18,71,71,0,,3798
+room,44,gemini,high,The Bathysphere Conservatory,24.8,3.19,71,71,0,,6556
+room,45,gemini,xhigh,The Bathysphere Observatory,28.5,4.17,71,71,0,,7734
+room,22,opus,low,The Snow Globe,76,8.04,71,71,0,188299,3563
+room,23,opus,medium,The Snow Globe Room,71,8.78,71,71,0,187852,2033
+room,24,opus,high,The Snow Globe Suite,51,12.07,71,71,0,261235,2858
+room,25,opus,xhigh,The Bauble,80,18.34,71,71,0,363218,5018
+room,50,opus,max,The Deep Midwinter,199.8,49.76,71,71,0,870117,8532
+room,51,opus,ultra,The Lost Property Suite,225.1,127.07,71,71,17,2408538,7066
+room,28,sonnet,low,The Snow Globe Suite,18,2.04,71,71,0,94443,2923
+room,29,sonnet,medium,The Snow Globe Suite,20,2.81,71,71,0,129575,4110
+room,30,sonnet,high,The Snow Globe Room,50,5.99,71,71,0,245948,5661
+room,31,sonnet,xhigh,The Bauble Suite,92,10.21,71,71,0,416552,6622
+room,52,sonnet,max,The Snow Globe Suite,111.4,18.57,71,71,1,699772,5948
+room,53,sonnet,ultra,The Snow Globe Suite,248.6,66.13,71,71,24,2143209,18294
+room,34,astra,low,The Midnight Express,6,1.19,71,71,0,14184,1369
+room,35,astra,medium,The Evergreen,10,2.15,71,71,0,22278,2186
+room,36,astra,high,Aurora Suite,18.2,3.63,71,71,0,38100,2615
+room,37,astra,xhigh,The North Star,27.2,7.35,71,71,0,54636,3563
+room,38,astra,max,Northstar Express,30.4,6.95,71,71,0,68859,4059
+room,39,astra,ultra,The Snowglobe Suite,22.7,10.61,71,71,4,102796,5032
+room,40,astra,persistent,The Northstar,79.2,23.37,71,71,0,165234,7864
+room,46,gemini,low,The Starlight Chalet,6.3,1.09,71,71,0,,3013
+room,47,gemini,medium,The St. Nicholas Observatory,13.4,1.74,71,71,0,,4310
+room,48,gemini,high,The Snowglobe Conservatory,20.4,2.92,71,71,0,,6091
+room,49,gemini,xhigh,The Clockmaker's Alpine Observatory,25.2,4.01,71,71,0,,7983
+editor,01,opus,low,Offcut,61,14.2,89,89,0,314496,3674
+editor,02,opus,medium,Offcut,52,14.23,89,89,0,311665,4077
+editor,03,opus,high,Offcut,68,18.55,89,89,0,404556,4296
+editor,04,opus,xhigh,Kerf,144,39.38,89,89,1,762820,10269
+editor,05,opus,max,Kerf,695,215.36,89,89,0,3332826,35028
+editor,06,opus,ultra,Rushes,750,662.42,89,89,52,9093817,60766
+editor,18,sonnet,low,Cutroom,47.5,6.43,89,89,0,269809,6802
+editor,19,sonnet,medium,Cutline,73.9,8.21,89,89,1,322776,8120
+editor,20,sonnet,high,Kerf,91.1,11.12,89,89,0,444054,10129
+editor,21,sonnet,xhigh,Kerf,113.5,17.31,89,89,0,654313,15109
+editor,22,sonnet,max,Cutwright,199.9,31.1,89,89,1,1052086,16685
+editor,23,sonnet,ultra,Reelsmith,750,245.36,89,89,36,6784197,46074
+editor,07,astra,low,Forma,16,3.01,88,89,0,36804,3564
+editor,08,astra,medium,Reelroom,17,3.41,88,89,0,39126,3495
+editor,09,astra,high,Rivet,31,7.61,88,89,0,68656,5338
+editor,10,astra,xhigh,Cutline,33,8.01,88,89,0,76544,5390
+editor,11,astra,max,Vela,46,12.3,88,89,0,103801,6422
+editor,12,astra,ultra,Forma,31,21.58,89,89,3,174408,7417
+editor,13,astra,persistent,Cutroom,178,61.9,88,89,0,388499,18705
+editor,14,gemini,low,Cutline,9.6,1.67,89,89,0,,5148
+editor,15,gemini,medium,Cutline,16,2.77,87,89,0,,8092
+editor,16,gemini,high,Cutline,30,4.25,88,89,0,,11089
+editor,17,gemini,xhigh,Cutline,38.5,6.21,86,89,0,,13364
