@@ -1,0 +1,1 @@
+{"parts": [{"name": "head", "vertices": 13400, "indices": 80388, "offset": 0}, {"name": "body", "vertices": 17676, "indices": 106056, "offset": 696752}, {"name": "paw", "vertices": 11208, "indices": 67236, "offset": 1615904}], "eye": [0.20000000298023224, -0.32499998807907104, 0.07000000029802322], "eyeRadius": 0.13}
