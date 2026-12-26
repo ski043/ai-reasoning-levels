@@ -19,7 +19,7 @@ Titles: "Room NN: <model> <level> (New Year's Eve)". clientRequestId: `hotel-new
 |---|---|---|---|---|---|
 | 54 | Gemini low | mcp:41ab9341-5229-42d9-a72b-0d4f37797c7b | mcp:launch:22ffecca… | 00:26 | **done.** The Midnight Observatory: dark Art Deco suite, balcony door that opens, countdown clock, viewpoint buttons; red button = disco ball, big square confetti, fireworks. Plain furniture, very dark. 8.3 min, $1.20, 71/71, 60 fps |
 | 55 | Gemini medium | mcp:46e17764-0269-443c-83b9-c3b0e643c1a1 | mcp:launch:a0352e22… | 00:26 | **done.** The Midnight Observatory again (same name and idea as Gemini low): dark Art Deco suite, snowy balcony, fireplace, countdown clock, record player; red button = bells, fireworks, big square confetti. 13.8 min, $1.90, 71/71, 60 fps |
-| 56 | Gemini high | mcp:1b404e3c-f666-4ff6-bc6c-f0f0ded41126 | mcp:launch:b30a84bc… | 00:26 | running |
+| 56 | Gemini high | mcp:1b404e3c-f666-4ff6-bc6c-f0f0ded41126 | mcp:launch:b30a84bc… | 00:26 | **done.** The Horologist's Observatory: Art Deco suite with grandfather clock, telescope, champagne, fireplace; lights off = star map on the ceiling; red button = doors swing open, golden orrery comes down, fireworks, countdown tower. Clearly better than Gemini low and medium. 20.4 min, $2.89, 71/71, 60 fps |
 | 57 | Gemini xhigh | mcp:c7ae41b6-f8d4-499f-ac93-2b3367754998 | mcp:launch:720c8c49… | 00:26 | running |
 | 58 | GPT low | mcp:fc8528b1-ef86-4d3e-9702-5affe0c96695 | mcp:launch:46f2ed89… | 00:26 | **done.** Moonrise, Suite 58: Art Deco penthouse, moon and skyline, walk-out balcony, red button = fireworks with music and "Happy New Year!". 6.5 min, $1.21, 71/71, 60 fps |
 | 59 | GPT medium | mcp:afc2224e-1597-4602-807c-5ea1589017b7 | mcp:launch:8517b236… | 00:26 | **done.** The Koi Suite: Japanese room, round moon window, lake with lanterns and pagodas, balcony; red button = a giant koi flies past the window, fireworks. Best looking so far. 7.9 min, $1.45, 71/71, 60 fps |
@@ -27,7 +27,7 @@ Titles: "Room NN: <model> <level> (New Year's Eve)". clientRequestId: `hotel-new
 | 61 | GPT xhigh | mcp:4b617ee5-02fa-421b-b94b-fdd0629ad1e8 | mcp:launch:1a1e52ad… | 00:36 | running |
 | 62 | GPT max | mcp:138af2e1-7d65-481e-9e27-053606bfa33a | mcp:launch:315e6629… | 00:39 | running. Its own idea: underwater suite with a whale (log checked, it never saw the ocean rooms). Jan stopped it 00:41:31, asked how it got the idea, and said "cool continue" at 00:41:58. Count time over all three turns, minus the pause |
 | 63 | GPT ultra | mcp:012e1e4f-1240-45b7-afb5-124bab46a454 | mcp:launch:1ceba8f6… | 00:43 | running |
-| 64 | GPT persistent | mcp:84b0e3b4-b10c-4549-9e6f-10d92fd932ea |  |  | queued |
+| 64 | GPT persistent | mcp:84b0e3b4-b10c-4549-9e6f-10d92fd932ea | mcp:launch:f6a4784b… | 00:47 | running |
 | 65 | Opus low | mcp:0e16e1ef-8338-4be6-a0df-3ba5eb32239f |  |  | queued |
 | 66 | Opus medium | mcp:2a280a83-2967-4531-9c8c-95332469d34d |  |  | queued |
 | 67 | Opus high | mcp:3e480ac9-c0dd-4d4a-9548-c54b3f56de84 |  |  | queued |
