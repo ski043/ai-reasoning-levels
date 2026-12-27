@@ -48,6 +48,9 @@ const ROOMS = [
   return { id: `${kind}/${nr}`, port: `${kind === "editor" ? 52 : 53}${nr}`, nr, theme, kind, model, level, name, min, usd, cover, photos, results, note, checks };
 });
 
+// Highlights: these get a small red dot in the list.
+const DOTS = new Set("65 66 59 67 73 68 61 69 64 76 70".split(" ").map((n) => `room/${n}`).concat("01 14 02 19 03 09 16 05 13 23 06".split(" ").map((n) => `editor/${n}`)));
+
 const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 const label = (list, key) => list.find(([k]) => k === key)[1];
 const levelName = (r) => (r.level === "ultra" && r.model !== "astra" ? "Ultracode" : label(LEVELS, r.level));
@@ -74,6 +77,7 @@ h1{font-size:clamp(40px,5vw,76px);font-weight:900;letter-spacing:-.04em;line-hei
 .card{display:block;border-radius:8px}.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#1b1c1f}
 .card:hover img{outline:3px solid var(--hit)}
 .row{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-weight:700;font-size:17px}.meta{color:var(--dim)}
+.dot::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff453a;margin-right:8px}
 `, `<main><h1>${theme === "editor" ? "AI Video Editors" : "The AI Hotel"}</h1>
 <p class="intro">${theme === "editor" ? "Every model built one complete video editor from the same prompt, once per reasoning level. Click an editor to use it." : `Every model built one New Year's Eve hotel room and its booking system from the same prompt, once per reasoning level. Click a room to walk around in it.`}</p>
 <nav aria-label="Theme">${THEMES.map(([k, n, href]) => `<a href="${href}"${k === theme ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav>
@@ -83,7 +87,7 @@ h1{font-size:clamp(40px,5vw,76px);font-weight:900;letter-spacing:-.04em;line-hei
 }).join("")}
 ${LEVELS.map(([l, n]) => `<h3 class="level">${n}</h3>` + MODELS.map(([m, mn]) => {
   const r = find(theme, m, l);
-  return r ? `<a class="card" href="/${r.id}"><img src="/photo/${r.id}/${r.cover}.png" alt="${mn}, ${levelName(r)}: ${esc(r.name)}"><div class="row"><span>${esc(r.name)}</span><span>${money(r.usd)}</span></div><p class="meta">${levelName(r)}, ${time(r.min)}${r.note ? ` (${r.note})` : ""}, ${r.checks}</p></a>` : "<div></div>";
+  return r ? `<a class="card" href="/${r.id}"><img src="/photo/${r.id}/${r.cover}.png" alt="${mn}, ${levelName(r)}: ${esc(r.name)}"><div class="row"><span${DOTS.has(r.id) ? ' class="dot"' : ""}>${esc(r.name)}</span><span>${money(r.usd)}</span></div><p class="meta">${levelName(r)}, ${time(r.min)}${r.note ? ` (${r.note})` : ""}, ${r.checks}</p></a>` : "<div></div>";
 }).join("")).join("")}</div></main>`);
 
 const room = (r) => {
