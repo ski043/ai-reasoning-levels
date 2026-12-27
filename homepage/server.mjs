@@ -10,7 +10,7 @@ const HERE = import.meta.dirname, PHOTOS = path.join(HERE, "..", "results"), POR
 
 const LEVELS = [["low", "Low"], ["medium", "Medium"], ["high", "High"], ["xhigh", "Extra high"], ["max", "Max"], ["ultra", "Ultra"], ["persistent", "Persistent"]];
 const MODELS = [["opus", "Opus 5.6"], ["sonnet", "Sonnet 5.6"], ["astra", "GPT-6.3 Astra"], ["gemini", "Gemini 4 Neon"]];
-const THEMES = [["ocean", "Ocean", "/"], ["editor", "Video editor", "/editors"]];
+const THEMES = [["ocean", "Ocean", "/"], ["newyear", "New Year's Eve", "/new-year"], ["editor", "Video editor", "/editors"]];
 // room, model, level, name, minutes, dollars at API prices, cover photo
 const ROOMS = [
   ["03", "opus", "low", "The Drowned Light", 32, 6.13], ["04", "opus", "medium", "The Keeper's Light", 46, 8.38],
@@ -25,6 +25,19 @@ const ROOMS = [
   ["21", "astra", "persistent", "Aurelia Suite", 81.5, 23.26],
   ["42", "gemini", "low", "The Abyssal Observatory", 8.6, 1.12], ["43", "gemini", "medium", "The Bathysphere Suite", 16.5, 2.18],
   ["44", "gemini", "high", "The Bathysphere Conservatory", 24.8, 3.19], ["45", "gemini", "xhigh", "The Bathysphere Observatory", 28.5, 4.17],
+  // New Year's Eve rooms
+  ["65", "opus", "low", "The Eleven Fifty-Nine", 38.8, 7.46], ["66", "opus", "medium", "The Small Hours", 70.2, 9.26],
+  ["67", "opus", "high", "The Keepsake", 81.2, 12.35], ["68", "opus", "xhigh", "The Last Second", 97.7, 23.01],
+  ["69", "opus", "max", "The Paperweight Suite", 318.8, 77.26], ["70", "opus", "ultra", "The Mitzihorn Suite", 280.8, 193.94],
+  ["71", "sonnet", "low", "The Midnight Room", 13.3, 1.91], ["72", "sonnet", "medium", "The Tidewater Suite", 22, 2.59],
+  ["73", "sonnet", "high", "The Last Minute", 83.7, 8.04], ["74", "sonnet", "xhigh", "The Whale Watch", 109.4, 11.58],
+  ["75", "sonnet", "max", "The Last Minute", 134.9, 16.32], ["76", "sonnet", "ultra", "The Year-Keeper's Suite", 377.2, 88.51],
+  ["58", "astra", "low", "Moonrise Suite", 6.5, 1.21], ["59", "astra", "medium", "The Koi Suite", 7.9, 1.45],
+  ["60", "astra", "high", "Tsukimi Suite", 17.4, 3.97], ["61", "astra", "xhigh", "The Starlight Suite", 27.7, 7.24],
+  ["62", "astra", "max", "The Blue Hour", 30.1, 6.62], ["63", "astra", "ultra", "Aurora Suite", 28.5, 15.58],
+  ["64", "astra", "persistent", "Tsukimi", 100.8, 28.88],
+  ["54", "gemini", "low", "The Midnight Observatory", 8.3, 1.2], ["55", "gemini", "medium", "The Midnight Observatory", 13.8, 1.9],
+  ["56", "gemini", "high", "The Horologist's Observatory", 20.4, 2.89], ["57", "gemini", "xhigh", "The Midnight Observatory", 21.6, 3.52],
   // Video editors
   ["01", "opus", "low", "Offcut", 61, 14.2, "7-title"], ["02", "opus", "medium", "Offcut", 52, 14.23, "7-title"],
   ["03", "opus", "high", "Offcut", 68, 18.55, "7-title"], ["04", "opus", "xhigh", "Kerf", 144, 39.38, "7-title"],
@@ -73,7 +86,7 @@ h1{font-size:clamp(40px,5vw,76px);font-weight:900;letter-spacing:-.04em;line-hei
 .card:hover img{outline:3px solid var(--hit)}
 .row{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-weight:700;font-size:17px}.meta{color:var(--dim)}
 `, `<main><h1>${theme === "editor" ? "AI Video Editors" : "The AI Hotel"}</h1>
-<p class="intro">${theme === "editor" ? "Every model built one complete video editor from the same prompt, once per reasoning level. Click an editor to use it." : `Every model built one ${theme === "ocean" ? "underwater" : "Christmas"} hotel room and its booking system from the same prompt, once per reasoning level. Click a room to walk around in it.`}</p>
+<p class="intro">${theme === "editor" ? "Every model built one complete video editor from the same prompt, once per reasoning level. Click an editor to use it." : `Every model built one ${theme === "ocean" ? "underwater" : "New Year's Eve"} hotel room and its booking system from the same prompt, once per reasoning level. Click a room to walk around in it.`}</p>
 <nav aria-label="Theme">${THEMES.map(([k, n, href]) => `<a href="${href}"${k === theme ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav>
 <div class="grid"><div class="head"></div>${MODELS.map(([m, n]) => {
   const rs = ROOMS.filter((r) => r.theme === theme && r.model === m);

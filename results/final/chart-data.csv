@@ -22,29 +22,29 @@ room,42,gemini,low,The Abyssal Observatory,8.6,1.12,71,71,0,,3575
 room,43,gemini,medium,The Bathysphere Suite,16.5,2.18,71,71,0,,3798
 room,44,gemini,high,The Bathysphere Conservatory,24.8,3.19,71,71,0,,6556
 room,45,gemini,xhigh,The Bathysphere Observatory,28.5,4.17,71,71,0,,7734
-room,22,opus,low,The Snow Globe,76,8.04,71,71,0,188299,3563
-room,23,opus,medium,The Snow Globe Room,71,8.78,71,71,0,187852,2033
-room,24,opus,high,The Snow Globe Suite,51,12.07,71,71,0,261235,2858
-room,25,opus,xhigh,The Bauble,80,18.34,71,71,0,363218,5018
-room,50,opus,max,The Deep Midwinter,199.8,49.76,71,71,0,870117,8532
-room,51,opus,ultra,The Lost Property Suite,225.1,127.07,71,71,17,2408538,7066
-room,28,sonnet,low,The Snow Globe Suite,18,2.04,71,71,0,94443,2923
-room,29,sonnet,medium,The Snow Globe Suite,20,2.81,71,71,0,129575,4110
-room,30,sonnet,high,The Snow Globe Room,50,5.99,71,71,0,245948,5661
-room,31,sonnet,xhigh,The Bauble Suite,92,10.21,71,71,0,416552,6622
-room,52,sonnet,max,The Snow Globe Suite,111.4,18.57,71,71,1,699772,5948
-room,53,sonnet,ultra,The Snow Globe Suite,248.6,66.13,71,71,24,2143209,18294
-room,34,astra,low,The Midnight Express,6,1.19,71,71,0,14184,1369
-room,35,astra,medium,The Evergreen,10,2.15,71,71,0,22278,2186
-room,36,astra,high,Aurora Suite,18.2,3.63,71,71,0,38100,2615
-room,37,astra,xhigh,The North Star,27.2,7.35,71,71,0,54636,3563
-room,38,astra,max,Northstar Express,30.4,6.95,71,71,0,68859,4059
-room,39,astra,ultra,The Snowglobe Suite,22.7,10.61,71,71,4,102796,5032
-room,40,astra,persistent,The Northstar,79.2,23.37,71,71,0,165234,7864
-room,46,gemini,low,The Starlight Chalet,6.3,1.09,71,71,0,,3013
-room,47,gemini,medium,The St. Nicholas Observatory,13.4,1.74,71,71,0,,4310
-room,48,gemini,high,The Snowglobe Conservatory,20.4,2.92,71,71,0,,6091
-room,49,gemini,xhigh,The Clockmaker's Alpine Observatory,25.2,4.01,71,71,0,,7983
+room,65,opus,low,The Eleven Fifty-Nine,38.8,7.46,71,71,0,169470,3282
+room,66,opus,medium,The Small Hours,70.2,9.26,71,71,0,205105,3279
+room,67,opus,high,The Keepsake,81.2,12.35,71,71,0,262449,3132
+room,68,opus,xhigh,The Last Second,97.7,23.01,71,71,0,453778,7086
+room,69,opus,max,The Paperweight Suite,318.8,77.26,71,71,0,1271660,7434
+room,70,opus,ultra,The Mitzihorn Suite,280.8,193.94,71,71,19,2986850,21134
+room,71,sonnet,low,The Midnight Room,13.3,1.91,71,71,0,89149,2928
+room,72,sonnet,medium,The Tidewater Suite,22,2.59,71,71,0,126974,3891
+room,73,sonnet,high,The Last Minute,83.7,8.04,71,71,0,281970,4624
+room,74,sonnet,xhigh,The Whale Watch,109.4,11.58,71,71,0,398042,7079
+room,75,sonnet,max,The Last Minute,134.9,16.32,71,71,1,601151,9968
+room,76,sonnet,ultra,The Year-Keeper's Suite,377.2,88.51,71,71,17,2784446,23888
+room,58,astra,low,Moonrise Suite,6.5,1.21,71,71,0,14222,1288
+room,59,astra,medium,The Koi Suite,7.9,1.45,71,71,0,18553,1733
+room,60,astra,high,Tsukimi Suite,17.4,3.97,71,71,0,40906,2566
+room,61,astra,xhigh,The Starlight Suite,27.7,7.24,71,71,0,62148,3651
+room,62,astra,max,The Blue Hour,30.1,6.62,71,71,0,71392,4269
+room,63,astra,ultra,Aurora Suite,28.5,15.58,71,71,3,123083,5040
+room,64,astra,persistent,Tsukimi,100.8,28.88,71,71,0,209060,7355
+room,54,gemini,low,The Midnight Observatory,8.3,1.2,71,71,0,,3684
+room,55,gemini,medium,The Midnight Observatory,13.8,1.9,71,71,0,,5029
+room,56,gemini,high,The Horologist's Observatory,20.4,2.89,71,71,0,,5824
+room,57,gemini,xhigh,The Midnight Observatory,21.6,3.52,71,71,0,,6950
 editor,01,opus,low,Offcut,61,14.2,89,89,0,314496,3674
 editor,02,opus,medium,Offcut,52,14.23,89,89,0,311665,4077
 editor,03,opus,high,Offcut,68,18.55,89,89,0,404556,4296
