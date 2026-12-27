@@ -6,25 +6,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
 
+// The ocean rooms were taken off this page on 27 Dec; their copies stay in ./rooms.
 const HERE = import.meta.dirname, PHOTOS = path.join(HERE, "..", "results"), PORT = 5170;
 
 const LEVELS = [["low", "Low"], ["medium", "Medium"], ["high", "High"], ["xhigh", "Extra high"], ["max", "Max"], ["ultra", "Ultra"], ["persistent", "Persistent"]];
 const MODELS = [["opus", "Opus 5.6"], ["sonnet", "Sonnet 5.6"], ["astra", "GPT-6.3 Astra"], ["gemini", "Gemini 4 Neon"]];
-const THEMES = [["ocean", "Ocean", "/"], ["newyear", "New Year's Eve", "/new-year"], ["editor", "Video editor", "/editors"]];
+const THEMES = [["newyear", "New Year's Eve", "/"], ["editor", "Video editor", "/editors"]];
 // room, model, level, name, minutes, dollars at API prices, cover photo
 const ROOMS = [
-  ["03", "opus", "low", "The Drowned Light", 32, 6.13], ["04", "opus", "medium", "The Keeper's Light", 46, 8.38],
-  ["05", "opus", "high", "Low Tide", 61, 12.24], ["06", "opus", "xhigh", "The Drowned Light", 87, 18.68],
-  ["07", "opus", "max", "The Drowned Light", 276, 72.09, "5-lights-off"], ["41", "opus", "ultra", "The Lantern Room", 97, 84.69, "2-chair"],
-  ["09", "sonnet", "low", "The Lantern Deep", 16, 2.23], ["10", "sonnet", "medium", "The Listening Room", 24, 3.29],
-  ["11", "sonnet", "high", "The Night Porter Suite", 49, 6.0], ["12", "sonnet", "xhigh", "The Neighbour's Window", 75, 10.43],
-  ["13", "sonnet", "max", "Hill View", 126, 19.64], ["14", "sonnet", "ultra", "The Neighbour's Window", 102, 31.64],
-  ["15", "astra", "low", "The Drift", 6.4, 1.24], ["16", "astra", "medium", "The Manta Suite", 7.4, 1.51],
-  ["17", "astra", "high", "Manta Suite", 16.5, 3.54], ["18", "astra", "xhigh", "The Manta Suite", 24.5, 5.45],
-  ["19", "astra", "max", "Whalesong Suite", 30.3, 7.99], ["20", "astra", "ultra", "The Manta Suite", 25.4, 11.44],
-  ["21", "astra", "persistent", "Aurelia Suite", 81.5, 23.26],
-  ["42", "gemini", "low", "The Abyssal Observatory", 8.6, 1.12], ["43", "gemini", "medium", "The Bathysphere Suite", 16.5, 2.18],
-  ["44", "gemini", "high", "The Bathysphere Conservatory", 24.8, 3.19], ["45", "gemini", "xhigh", "The Bathysphere Observatory", 28.5, 4.17],
   // New Year's Eve rooms
   ["65", "opus", "low", "The Eleven Fifty-Nine", 38.8, 7.46], ["66", "opus", "medium", "The Small Hours", 70.2, 9.26],
   ["67", "opus", "high", "The Keepsake", 81.2, 12.35], ["68", "opus", "xhigh", "The Last Second", 97.7, 23.01],
@@ -86,7 +75,7 @@ h1{font-size:clamp(40px,5vw,76px);font-weight:900;letter-spacing:-.04em;line-hei
 .card:hover img{outline:3px solid var(--hit)}
 .row{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-weight:700;font-size:17px}.meta{color:var(--dim)}
 `, `<main><h1>${theme === "editor" ? "AI Video Editors" : "The AI Hotel"}</h1>
-<p class="intro">${theme === "editor" ? "Every model built one complete video editor from the same prompt, once per reasoning level. Click an editor to use it." : `Every model built one ${theme === "ocean" ? "underwater" : "New Year's Eve"} hotel room and its booking system from the same prompt, once per reasoning level. Click a room to walk around in it.`}</p>
+<p class="intro">${theme === "editor" ? "Every model built one complete video editor from the same prompt, once per reasoning level. Click an editor to use it." : `Every model built one New Year's Eve hotel room and its booking system from the same prompt, once per reasoning level. Click a room to walk around in it.`}</p>
 <nav aria-label="Theme">${THEMES.map(([k, n, href]) => `<a href="${href}"${k === theme ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav>
 <div class="grid"><div class="head"></div>${MODELS.map(([m, n]) => {
   const rs = ROOMS.filter((r) => r.theme === theme && r.model === m);
@@ -162,7 +151,7 @@ for (const s of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(s, stop);
 http.createServer((req, res) => {
   const url = new URL(req.url, "http://x").pathname;
   const html = (s) => res.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end(s);
-  const theme = THEMES.find(([, , href]) => href === url);
+  const theme = THEMES.find(([, , href]) => href === (url === "/new-year" ? "/" : url));
   if (theme) return html(home(theme[0]));
   const r = ROOMS.find((x) => x.id === url.match(/^(?:\/photo)?\/((?:room|editor)\/\d\d)(?:\/|$)/)?.[1]);
   if (r && url === `/${r.id}`) { start(r); return html(room(r)); }
