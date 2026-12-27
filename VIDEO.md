@@ -98,7 +98,7 @@ But with that out of the way, which model and which level should you use? Let's 
 - Moon lamp, pool in the room
 - Show: red button, the sea drains away
 - Tech: built its own models with Blender
-  - Opus does that on almost every level
+  - Opus does that on every level
   - Sonnet mostly from High
   - GPT and Gemini never
 
