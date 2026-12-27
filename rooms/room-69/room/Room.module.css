@@ -1,0 +1,32 @@
+.room {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+  opacity: 0;
+}
+
+/* it fades in, but a picture that was lost has to go at once */
+.picture[data-shown="true"] {
+  opacity: 1;
+  transition: opacity 1.1s ease-out;
+}
+
+.picture[data-over="true"] {
+  cursor: pointer;
+}
+
+.picture:active {
+  cursor: grabbing;
+}

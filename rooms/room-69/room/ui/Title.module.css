@@ -1,0 +1,182 @@
+.title {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  padding: clamp(20px, 5vh, 60px) clamp(22px, 6vw, 110px);
+  color: var(--paper);
+  pointer-events: none;
+  transition: opacity 0.5s ease-out;
+}
+
+.title[data-phase="diving"] {
+  opacity: 0;
+}
+
+/* a shadow for the words, so that they can be read on any picture */
+.title::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(8 12 22 / 0.72) 0%, rgb(8 12 22 / 0.5) 30%, transparent 56%);
+}
+
+.pictures, .pictures img, .pictures::after {
+  position: absolute;
+  inset: 0;
+}
+
+.pictures img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% 50%;
+  opacity: 0;
+  animation: turn 36s linear infinite;
+}
+
+.pictures::after {
+  content: "";
+  background: linear-gradient(90deg, rgb(8 12 22 / 0.86) 0%, rgb(8 12 22 / 0.7) 36%, transparent 68%);
+}
+
+@keyframes turn {
+  4%, 17% { opacity: 1; }
+  21%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pictures img { animation: none; }
+  .pictures img:first-child { opacity: 1; }
+}
+
+.words {
+  position: relative;
+  max-width: min(33rem, 46vw);
+}
+
+.when {
+  font-style: italic;
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+}
+
+.words h1 {
+  margin: 0.14em 0 0.24em -0.03em;
+  font: 600 clamp(3.2rem, min(7.4vw, 15vh), 7.4rem) / 0.86 var(--sign);
+  text-wrap: balance;
+  text-shadow: 0 2px 26px rgb(8 12 22 / 0.55);
+}
+
+.about {
+  max-width: 27rem;
+  font-size: clamp(1.05rem, 1.45vw, 1.3rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: clamp(18px, 3.4vh, 34px);
+  pointer-events: auto;
+}
+
+.title[data-phase="diving"] .choice {
+  pointer-events: none;
+}
+
+.enter, .book {
+  min-width: 10.5rem;
+  padding: 0.72em 1.5em 0.66em;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  transition: transform 0.16s ease-out, background-color 0.2s, color 0.2s;
+}
+
+.enter {
+  --done: calc(var(--full, 1) * 100%);
+  background: linear-gradient(90deg, var(--paper) var(--done), rgb(246 236 216 / 0.55) calc(var(--done) + 1px));
+  color: var(--ink);
+}
+
+.book {
+  box-shadow: inset 0 0 0 2px rgb(246 236 216 / 0.8);
+}
+
+.enter:enabled:hover, .book:hover {
+  transform: translateY(-2px);
+}
+
+.book:hover {
+  background: rgb(246 236 216 / 0.16);
+}
+
+.enter:enabled:active, .book:active {
+  transform: translateY(0);
+}
+
+.hint {
+  max-width: 28rem;
+  margin-top: 1.4em;
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  opacity: 0.86;
+  text-wrap: pretty;
+}
+
+/* The dome of the real globe is 56.8 % of the window high, and stands 36 % of half the width to the right. */
+.globe {
+  position: absolute;
+  left: calc(68% + 6.6vh);
+  top: 47.5%;
+  width: 58.6vh;
+  transform: translate(-50%, -40%);
+  overflow: visible;
+  opacity: 1;
+  transition: opacity 1s ease-out 0.35s;
+}
+
+.title:not([data-phase="loading"]) .globe {
+  opacity: 0;
+}
+
+.glass, .foot {
+  fill: none;
+  stroke: rgb(246 236 216 / 0.75);
+  stroke-width: 1.3;
+}
+
+.snow {
+  fill: var(--paper);
+  transition: transform 0.5s ease-out;
+}
+
+.flakes circle {
+  fill: var(--paper);
+  animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+  from { transform: translate(0, -6px); }
+  to { transform: translate(-14px, 206px); }
+}
+
+@media (max-aspect-ratio: 3/2) {
+  .globe { left: calc(60% + 6.6vh); }
+  .words { max-width: calc(54vw - 22.7vh - 12px); } /* up to the globe */
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .title { align-items: end; }
+  .title::before, .pictures::after { background: linear-gradient(0deg, rgb(8 12 22 / 0.86) 0%, rgb(8 12 22 / 0.6) 40%, transparent 70%); }
+  .globe { left: calc(50% + 6.6vh); }
+  .words { max-width: none; }
+}
+
+@media (max-height: 460px) {
+  .hint { display: none; }
+}

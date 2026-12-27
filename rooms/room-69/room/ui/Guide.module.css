@@ -1,0 +1,106 @@
+.guide {
+  position: absolute;
+  top: 68px;
+  right: 18px;
+  width: min(25rem, calc(100% - 36px));
+  max-height: calc(100% - 92px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 18px 26px 18px;
+  border-radius: 4px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 5px var(--paper), inset 0 0 0 6px var(--line), 0 14px 44px rgb(8 12 22 / 0.5);
+  outline: none;
+  animation: unfold 0.28s ease-out both;
+}
+
+@keyframes unfold {
+  from { opacity: 0; transform: translateY(-10px); }
+}
+
+.guide header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+}
+
+.guide h2 {
+  margin-bottom: 0.3em;
+  font: 600 2rem/1 var(--sign);
+}
+
+.close {
+  width: 34px;
+  height: 34px;
+  margin: -4px -10px 0 0;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.close:hover {
+  background: var(--paper-shade);
+}
+
+.guide li button {
+  width: 100%;
+  text-align: left;
+  border-radius: 3px;
+  text-decoration: underline transparent;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.15s, color 0.15s;
+}
+
+.guide li button:hover {
+  color: var(--fir);
+  text-decoration-color: currentColor;
+}
+
+.first {
+  font-size: 1.16rem;
+  font-weight: 700;
+}
+
+.first button {
+  padding: 0.14em 0;
+}
+
+.then {
+  columns: 2;
+  column-gap: 22px;
+  margin: 8px 0 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  line-height: 1.25;
+}
+
+.then li {
+  break-inside: avoid;
+}
+
+.then button {
+  padding: 0.24em 0;
+}
+
+.guide dl {
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+
+.guide dl div {
+  display: grid;
+  grid-template-columns: 5.6rem 1fr;
+}
+
+.guide dt {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@media (max-width: 420px) {
+  .guide { padding-inline: 20px; }
+  .then { columns: 1; }
+}

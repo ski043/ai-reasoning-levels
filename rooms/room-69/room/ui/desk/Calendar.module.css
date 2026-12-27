@@ -1,0 +1,177 @@
+.calendar {
+  --taken: #b9a88c;
+  --chosen: #e2a24c;
+  --own: #a9c2b0;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.head:has(h3:only-child) {
+  margin-top: 12px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.head h3 {
+  font: 600 1.7rem/1.1 var(--sign);
+}
+
+.head button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.head button:enabled:hover {
+  background: var(--paper-shade);
+}
+
+.head button:disabled {
+  opacity: 0.25;
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.calendar table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.calendar th {
+  padding: 4px 0 6px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-weight: 500;
+  font-style: italic;
+}
+
+.calendar td {
+  padding: 0;
+  border-bottom: 1px solid rgb(201 180 143 / 0.5);
+}
+
+.calendar td button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(36px, 5.6vh, 50px);
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+
+.calendar td button:focus-visible {
+  outline-offset: -3px;
+  border-radius: 6px;
+}
+
+.calendar td button:disabled {
+  color: rgb(102 86 74 / 0.42);
+  font-weight: 500;
+}
+
+.calendar td span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding-top: 1px;
+  border-radius: 50%;
+}
+
+.calendar td button:enabled:hover span {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.calendar td button[data-today] span {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.calendar td button[data-role] span {
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.bar {
+  position: absolute;
+  top: 50%;
+  height: 22px;
+  margin-top: -11px;
+  background: var(--fill);
+}
+
+.bar[data-side="before"] {
+  left: 0;
+  right: 50%;
+}
+
+.bar[data-side="after"] {
+  left: 50%;
+  right: 0;
+}
+
+/* a free half next to a bar makes room for its round end */
+.bar[data-side="before"]:not(:has(+ .bar)) {
+  border-radius: 0 11px 11px 0;
+  right: calc(50% - 8px);
+}
+
+.calendar td button > .bar[data-side="after"]:first-child {
+  border-radius: 11px 0 0 11px;
+  left: calc(50% - 8px);
+}
+
+.bar[data-kind="taken"], .legend i[data-kind="taken"] {
+  --fill: repeating-linear-gradient(-58deg, var(--taken) 0 2.5px, transparent 2.5px 6px), rgb(185 168 140 / 0.32);
+}
+
+.bar[data-kind="chosen"], .legend i[data-kind="chosen"] {
+  --fill: var(--chosen);
+}
+
+.bar[data-kind="own"], .legend i[data-kind="own"] {
+  --fill: var(--own);
+}
+
+.bar[data-kind="clash"] {
+  --fill: repeating-linear-gradient(-58deg, rgb(43 35 32 / 0.5) 0 2.5px, transparent 2.5px 6px), var(--chosen);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 12px;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend i {
+  width: 30px;
+  height: 13px;
+  border-radius: 7px;
+  background: var(--fill);
+}
