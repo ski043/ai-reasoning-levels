@@ -4,6 +4,8 @@ import {createRequire} from "module";const {chromium}=createRequire(process.cwd(
 const [,,port,out,steps]=process.argv;
 const b=await chromium.launch({channel:"chrome",headless:true,args:["--use-angle=metal","--enable-gpu","--ignore-gpu-blocklist"]});
 const p=await b.newPage({viewport:{width:1920,height:1080}});p.setDefaultTimeout(8000);p.on("pageerror",e=>console.log("PAGEERR",String(e).slice(0,300)));
+p.on("console",m=>/PICTURE/.test(m.text())&&console.log(new Date().toTimeString().slice(0,8),out.split("/").pop(),m.text()));
+await p.addInitScript(()=>{for(const [e,n] of [["webglcontextlost","LOST"],["webglcontextrestored","BACK"]])addEventListener(e,()=>console.log("PICTURE "+n),true)});
 await p.goto("http://localhost:"+port);await p.waitForTimeout(4000);
 const wait=ms=>p.waitForTimeout(ms);
 const run={click:async s=>s[0]==="@"?p.mouse.click(...s.slice(1).split(",").map(Number)):p.locator(s).first().click(),
