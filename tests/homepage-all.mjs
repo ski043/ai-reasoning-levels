@@ -5,9 +5,9 @@ import fs from "node:fs";
 
 const home = new URL("../homepage/", import.meta.url);
 const list = (dir, base) => fs.readdirSync(new URL(dir, home)).filter((n) => /-\d\d$/.test(n)).map((n) => ({ name: n, port: base + Number(n.slice(-2)) }));
-const all = [...list("rooms/", 5100), ...list("editors/", 5200)];
+const all = [...list("rooms/", 5300), ...list("editors/", 5200)];
 const t = Date.now();
-const status = async ({ port }) => fetch(`http://localhost:${port}/`, { signal: AbortSignal.timeout(10000) }).then((r) => r.status, () => 0);
+const status = async ({ port }) => fetch(`http://localhost:${port}/`, { signal: AbortSignal.timeout(10000) }).then(async (r) => ((await r.text()).includes("<title>The AI Hotel</title>") ? 0 : r.status), () => 0); // the homepage itself doesn't count
 
 let open = all;
 while (open.length && Date.now() - t < 90000) {

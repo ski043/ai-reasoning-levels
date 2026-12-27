@@ -1,5 +1,5 @@
 // The AI Hotel homepage. Start with: node server.mjs   Opens on http://localhost:5170
-// Rooms (copies in ./rooms, port 51<number>) and video editors (./editors, port 52<number>) all start with this server, six at a time.
+// Rooms (copies in ./rooms, port 53<number>) and video editors (./editors, port 52<number>) all start with this server, six at a time.
 // If one stops, opening its page starts it again.
 import http from "node:http";
 import fs from "node:fs";
@@ -56,7 +56,7 @@ const ROOMS = [
   const t = JSON.parse(fs.readFileSync(`${results}.json`, "utf8"));
   const photos = fs.readdirSync(results).filter((f) => f.endsWith(".png")).sort();
   const checks = `${t.passed}/${t.total} ${kind === "editor" ? "" : "booking "}checks`;
-  return { id: `${kind}/${nr}`, port: `${kind === "editor" ? 52 : 51}${nr}`, nr, theme, kind, model, level, name, min, usd, cover, photos, results, note, checks };
+  return { id: `${kind}/${nr}`, port: `${kind === "editor" ? 52 : 53}${nr}`, nr, theme, kind, model, level, name, min, usd, cover, photos, results, note, checks };
 });
 
 const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
