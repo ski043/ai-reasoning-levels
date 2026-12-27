@@ -1,0 +1,173 @@
+/* "Your stays": slips of paper in a row under the hotel. */
+
+.stays {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding-top: 14px;
+  border-top: 1px solid rgb(199 154 75 / 0.4);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 30px;
+  margin-bottom: 14px;
+}
+
+.header h3 {
+  margin: 0;
+  color: var(--cream-light);
+  font: 400 26px/1.2 var(--display);
+  scroll-margin-top: 12px;
+}
+
+.header h3:focus {
+  outline: none;
+}
+
+.find {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  color: #d5cbb4;
+  scroll-margin: 10px;
+}
+
+.find input {
+  width: 220px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #8c7447;
+  border-radius: 3px;
+  background: rgb(0 0 0 / 0.25);
+  color: var(--cream-light);
+  font: inherit;
+}
+
+.find input::placeholder {
+  color: #a59c86;
+  font-style: italic;
+  opacity: 1;
+}
+
+.find input[aria-invalid] {
+  border-color: #e88f9b;
+}
+
+.findButton {
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--brass);
+  border-radius: 3px;
+  background: none;
+  color: var(--cream-light);
+  font: inherit;
+  cursor: pointer;
+}
+
+.findButton:hover {
+  background: rgb(199 154 75 / 0.16);
+}
+
+/* The note takes the width of the form without stretching it. */
+.find p {
+  width: 0;
+  min-width: 100%;
+  margin: 0;
+  border-left-color: #e88f9b;
+  color: #f6c3c8;
+}
+
+.nothing {
+  margin: 0;
+  color: #cfc6b1;
+  font-style: italic;
+}
+
+.slips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0 0 6px;
+  list-style: none;
+}
+
+.slip {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 18px 16px;
+}
+
+.slip > * {
+  flex: none;
+}
+
+/* It takes over the focus when a button on it has done its work. */
+.slip:focus {
+  outline: none;
+}
+
+.slip:focus-visible {
+  outline: 2px solid var(--cream-light);
+  outline-offset: 3px;
+}
+
+.top {
+  display: flow-root;
+  container-type: inline-size;
+}
+
+/* A long name flows around the stamp and then on below it. */
+.stamp {
+  float: right;
+  height: 36px;
+  margin: 0 -4px 6px 14px;
+}
+
+.name {
+  margin: 0;
+  color: #1c2f57;
+  font: 27px/1.4 var(--hand);
+  font-size: clamp(20px, (100cqi - 150px) / (var(--letters) * 0.47), 27px);
+  overflow-wrap: anywhere;
+}
+
+.dates {
+  margin: 4px 0 0;
+  font-size: 18px;
+}
+
+.price {
+  margin: 0;
+}
+
+.news {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.foot {
+  margin-top: auto;
+}
+
+.moving {
+  margin: 12px 0 0;
+  color: var(--burgundy);
+  font-style: italic;
+}
+
+.slip[data-closed] {
+  background-color: #d9cfb9;
+}
+
+.slip[data-closed] :is(.name, .dates, .price) {
+  color: #594a3a;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}

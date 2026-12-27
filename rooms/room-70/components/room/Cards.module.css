@@ -1,0 +1,320 @@
+.card {
+  --ink: #2a1f17;
+  --ink-soft: #5b4a3a;
+  --burgundy: #7a1b2e;
+  --display: "Federo", "Gill Sans", "Trebuchet MS", sans-serif;
+
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: clamp(10px, 3vmin, 40px);
+  overflow: auto;
+  border: 0;
+  background: rgb(5 12 11 / 0.6);
+  color: var(--ink);
+  font: 18px / 1.35 "Sorts Mill Goudy", "Goudy Old Style", Georgia, serif;
+  animation: dim 0.22s ease-out;
+}
+
+.card::backdrop {
+  background: none;
+}
+
+.paper {
+  position: relative;
+  box-sizing: border-box;
+  width: min(520px, 100%);
+  padding: clamp(22px, 3.4vmin, 38px);
+  background: #e8dcc0;
+  box-shadow: 0 24px 70px rgb(0 0 0 / 0.6), inset 0 0 0 7px #e8dcc0, inset 0 0 0 8px rgb(42 31 23 / 0.35);
+  animation: lay 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+[data-wide] > .paper {
+  width: min(880px, 100%);
+}
+
+.paper h2 {
+  margin: 0 0 16px;
+  font: 400 clamp(28px, 2vw + 12px, 38px) / 1.05 var(--display);
+}
+
+.close {
+  display: block;
+  min-height: 42px;
+  margin: 22px 0 0;
+  padding: 0 22px;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: none;
+  color: var(--ink);
+  font: 17px / 1 var(--display);
+  cursor: pointer;
+}
+
+.cross {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.cross svg {
+  display: block;
+}
+
+.cross:hover {
+  background: rgb(122 27 46 / 0.12);
+}
+
+.close:hover {
+  background: var(--ink);
+  color: #f3ead3;
+}
+
+.card button:focus-visible,
+.calm input:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 2px;
+}
+
+/* ---- the plan */
+
+.plan {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(18px, 3vw, 40px);
+  align-items: center;
+}
+
+.map {
+  position: relative;
+}
+
+.map svg {
+  display: block;
+  width: 100%;
+}
+
+.map button {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  translate: -50% -50%;
+  border: 0;
+  border-radius: 50%;
+  background: var(--burgundy);
+  color: #fbf3e0;
+  font: 16px / 30px var(--display);
+  cursor: pointer;
+  transition: scale 0.15s;
+}
+
+.map button:hover {
+  scale: 1.18;
+}
+
+.places {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: place;
+}
+
+.places li {
+  counter-increment: place;
+  border-bottom: 1px solid rgb(42 31 23 / 0.22);
+}
+
+.places li:last-child {
+  border-bottom: 0;
+}
+
+.places button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: clamp(3px, 0.8vh, 8px) 8px clamp(4px, 0.9vh, 9px) 38px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+
+.places button::before {
+  content: counter(place);
+  position: absolute;
+  left: 8px;
+  color: var(--burgundy);
+  font-family: var(--display);
+}
+
+.places button:hover {
+  background: rgb(122 27 46 / 0.09);
+}
+
+.places strong {
+  display: block;
+  font: 400 18px / 1.2 var(--display);
+}
+
+.places span {
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+
+/* ---- help */
+
+.controls {
+  margin: 0;
+}
+
+.controls div {
+  display: grid;
+  grid-template-columns: 7.4em 1fr;
+  gap: 12px;
+  padding: 5px 0;
+  border-bottom: 1px solid rgb(42 31 23 / 0.16);
+}
+
+.controls dt {
+  font-family: var(--display);
+  color: var(--burgundy);
+}
+
+.controls dd {
+  margin: 0;
+}
+
+.calm {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin-top: 18px;
+  cursor: pointer;
+}
+
+.calm input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  translate: 0 2px;
+  accent-color: var(--burgundy);
+}
+
+/* ---- pictures */
+
+[data-bare] > .paper {
+  display: grid;
+  justify-items: center;
+  width: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.picture {
+  max-width: 100%;
+  max-height: calc(100vh - 150px);
+  box-shadow: 0 24px 70px rgb(0 0 0 / 0.65);
+}
+
+[data-bare] .close:focus-visible {
+  outline-color: #fbf3e0;
+}
+
+[data-bare] .close {
+  border-color: #c79a4b;
+  background: rgb(11 31 28 / 0.86);
+  color: #fbf3e0;
+}
+
+@keyframes dim {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes lay {
+  from {
+    translate: 0 14px;
+    rotate: 0.6deg;
+  }
+}
+
+/* a low window, such as a small frame in the hotel's page */
+@media (max-height: 700px) {
+  .paper {
+    padding: 18px 26px;
+  }
+
+  .paper h2 {
+    margin-bottom: 8px;
+    font-size: 27px;
+  }
+
+  .cross {
+    top: 9px;
+  }
+
+  .places button {
+    padding-block: 2px;
+  }
+
+  .places strong {
+    font-size: 17px;
+  }
+
+  .places span {
+    font-size: 15px;
+  }
+
+  .controls div {
+    padding: 2px 0;
+  }
+
+  .calm,
+  .close {
+    margin-top: 11px;
+  }
+
+  .map {
+    max-width: 330px;
+  }
+}
+
+@media (max-width: 720px) {
+  .plan {
+    grid-template-columns: 1fr;
+  }
+
+  .map {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .paper {
+    animation: none;
+  }
+}

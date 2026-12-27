@@ -1,0 +1,291 @@
+/* The desk itself: the dialog, its header and the places where the hotel front and the papers lie. */
+
+.dialog {
+  --deep-pine: #0b1f1c;
+  --pine: #12302b;
+  --brass: #c79a4b;
+  --brass-light: #e2bd78;
+  --cream: #eadfc8;
+  --cream-light: #fbf3e0;
+  --ink: #2a1f17;
+  --ink-soft: #5b4a3a;
+  --burgundy: #7a1b2e;
+  --display: "Federo", "Gill Sans", "Trebuchet MS", sans-serif;
+  --text: "Sorts Mill Goudy", "Goudy Old Style", Georgia, serif;
+  --hand: "La Belle Aurore", "Snell Roundhand", cursive;
+
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  overflow: hidden;
+  margin: 0;
+  padding: clamp(0px, 2.4vmin, 28px);
+  border: 0;
+  background: rgb(5 12 11 / 0.66);
+  color: var(--cream);
+  font: clamp(17px, 0.5vw + 10px, 19px) / 1.4 var(--text);
+  animation: dim 0.25s;
+}
+
+.dialog::backdrop {
+  background: none;
+}
+
+.dialog *,
+.dialog *::before,
+.dialog *::after {
+  box-sizing: border-box;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(1660px, 100%);
+  height: min(1000px, 100%);
+  border: 1px solid var(--brass);
+  border-radius: 4px;
+  background: var(--deep-pine);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.6);
+  animation: arrive 0.35s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+/* The second, finer brass line of every respectable hotel sign. */
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgb(199 154 75 / 0.34);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 20px;
+  padding: 18px clamp(18px, 2.4vw, 36px) 6px;
+}
+
+.header h2 {
+  margin: 0;
+  color: var(--cream-light);
+  font: 400 clamp(26px, 2.2vw, 34px) / 1.1 var(--display);
+}
+
+.header p {
+  flex: 1;
+  margin: 0;
+  padding-top: 7px;
+  color: #d5cbb4;
+  font-size: clamp(16px, 1.25vw, 19px);
+  font-style: italic;
+}
+
+.jump,
+.close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  /* Goudy sits high on its line, so all labels in frames get a little more room above. */
+  padding: 3px 12px 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: none;
+  color: var(--cream);
+  font: inherit;
+  cursor: pointer;
+}
+
+.jump {
+  text-decoration: underline;
+  text-decoration-color: rgb(199 154 75 / 0.7);
+  text-underline-offset: 4px;
+}
+
+.hold {
+  padding-top: 7px;
+  color: #d5cbb4;
+  font-size: 16px;
+}
+
+.hold b {
+  display: inline-block;
+  min-width: 2.9em;
+  color: var(--brass-light);
+  font: 19px/1 var(--display);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+@media (max-width: 1080px) {
+  .hold span {
+    display: none;
+  }
+}
+
+/* On narrow screens the running time is worth more than the motto. */
+@media (max-width: 760px) {
+  .header:has(.hold) p {
+    display: none;
+  }
+
+  .header:has(.hold) h2 {
+    margin-right: auto;
+  }
+}
+
+.close {
+  border-color: rgb(199 154 75 / 0.55);
+}
+
+.jump:hover,
+.close:hover {
+  background: rgb(199 154 75 / 0.16);
+  color: var(--cream-light);
+}
+
+.close svg {
+  width: 13px;
+  margin-top: -3px;
+  fill: none;
+  stroke: var(--brass-light);
+  stroke-width: 1.8;
+}
+
+.dialog :is(button, input):focus-visible {
+  outline: 2px solid var(--focus, var(--cream-light));
+  outline-offset: 2px;
+}
+
+.scroller {
+  flex: 1;
+  min-height: 0;
+  margin: 0 6px 6px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  /* Whatever scrolls away fades out instead of being cut off. What has the focus stays clear of the fading edges. */
+  mask-image: linear-gradient(transparent, #000 14px calc(100% - 22px), transparent);
+  scroll-padding-block: 18px 30px;
+  scrollbar-color: rgb(199 154 75 / 0.55) transparent;
+  scrollbar-width: thin;
+}
+
+/* A note instead of the desk, should it ever break. */
+.closedDesk {
+  max-width: 430px;
+  padding: 26px 30px 28px;
+  text-align: center;
+}
+
+.closedDesk h2 {
+  margin: 0;
+  font: 400 26px/1.2 var(--display);
+}
+
+.closedDesk p {
+  margin: 10px 0 18px;
+}
+
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(336px, 31%, 480px);
+  gap: clamp(18px, 2.2vw, 36px);
+  align-items: start;
+  padding: 12px clamp(12px, 2vw, 30px) clamp(24px, 2.4vw, 36px);
+}
+
+@media (max-width: 899px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .dialog {
+    padding: 0;
+  }
+
+  .panel {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .panel::after {
+    display: none;
+  }
+
+  .header {
+    padding: 14px 16px 8px;
+    gap: 2px 8px;
+  }
+
+  .header h2 {
+    flex: 1;
+  }
+
+  /* Only the cross; the word is still read out. */
+  .close {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .close svg {
+    margin: 0;
+  }
+
+  .close span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .header p,
+  .hold {
+    order: 1;
+    padding: 0;
+    flex-basis: 100%;
+  }
+
+  .scroller {
+    margin: 0;
+  }
+}
+
+@keyframes dim {
+  from {
+    background-color: transparent;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog,
+  .panel {
+    animation: none;
+  }
+
+  .scroller {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,372 @@
+/* One window of the hotel front. Layers are always in the drawing; the state only shows and hides them,
+   so that lamps go on softly and curtains are really drawn. */
+
+.window {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.window:disabled,
+.window[aria-disabled] {
+  cursor: default;
+}
+
+.window:focus {
+  outline: none;
+}
+
+.window:focus-visible {
+  z-index: 2;
+  border-radius: 7px 7px 2px 2px;
+  outline: 2px solid var(--cream-light);
+  outline-offset: 2px;
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.paint {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* The light that falls out of the window onto the wall. */
+.window::before {
+  content: "";
+  position: absolute;
+  inset: 4% 6% 8%;
+  border-radius: 40% 40% 0 0;
+  box-shadow: 0 0 16px 3px rgb(255 178 84 / 0.34);
+  opacity: 0;
+  transition: opacity 0.4s var(--lamp-delay);
+}
+
+.window[data-look="free"]::before {
+  opacity: 1;
+}
+
+.window[data-look="free"][data-chosen]::before,
+.window[data-look="free"][data-previewed]::before {
+  box-shadow: 0 0 14px 2px rgb(214 72 96 / 0.4);
+}
+
+.surround {
+  fill: #35564e;
+}
+
+.sill {
+  fill: #46685f;
+}
+
+.night {
+  fill: #0a1c19;
+}
+
+/* Everything that is only seen by lamp light */
+.lit {
+  opacity: 0;
+  transition: opacity 0.35s var(--lamp-delay);
+}
+
+.glazingBar {
+  fill: none;
+  stroke: #3a2212;
+  stroke-width: 1.3;
+}
+
+.snow {
+  fill: #dfe9e8;
+}
+
+.number {
+  font-family: var(--display);
+  font-size: 20px;
+  fill: #9fb1a9;
+}
+
+.darkNumber {
+  fill: #2e1508;
+}
+
+.today {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  color: #7c1c30;
+}
+
+/* Curtains */
+
+.openCurtains {
+  fill: #b8622b;
+}
+
+.tieBack {
+  fill: none;
+  stroke: #7a3a17;
+  stroke-width: 1.4;
+}
+
+.leftCurtain,
+.rightCurtain {
+  transition: transform 0.28s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.leftCurtain {
+  transform: translateX(-17px);
+}
+
+.rightCurtain {
+  transform: translateX(17px);
+}
+
+.cloth {
+  fill: #a03049;
+}
+
+.foldShade {
+  fill: none;
+  stroke: #7e2036;
+  stroke-width: 2;
+}
+
+.foldLight {
+  fill: none;
+  stroke: #bb4b62;
+  stroke-width: 1.2;
+}
+
+.key {
+  fill: none;
+  stroke: #f2cd86;
+  stroke-width: 1.7;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+/* Shutters */
+
+.shutters {
+  opacity: 0;
+}
+
+.shutterLeaf {
+  fill: #29463f;
+}
+
+.slats {
+  fill: none;
+  stroke: #203a34;
+  stroke-width: 1.2;
+}
+
+.hearts {
+  fill: #0c1f1c;
+}
+
+/* Past nights: bricked up */
+
+.brickedOpening {
+  fill: #15302b;
+}
+
+.mortar {
+  fill: none;
+  stroke: #213f39;
+  stroke-width: 0.8;
+}
+
+[data-look="past"] .sill {
+  fill: #213f39;
+}
+
+[data-look="past"] .number {
+  fill: #8aa098;
+}
+
+[data-look="past"] .today {
+  color: #7f958d;
+}
+
+/* Free */
+
+[data-look="free"] .lit {
+  opacity: 1;
+}
+
+[data-look="free"]:not([data-chosen], [data-previewed]) .frontNumber {
+  opacity: 0;
+}
+
+/* Taken */
+
+[data-look="taken"] .shutters {
+  opacity: 1;
+}
+
+[data-look="taken"] .glazingBar,
+[data-look="unknown"] .glazingBar {
+  opacity: 0;
+}
+
+[data-look="taken"] .surround,
+[data-look="unknown"] .surround {
+  fill: #2c4a43;
+}
+
+[data-look="taken"] .sill,
+[data-look="unknown"] .sill {
+  fill: #36554d;
+}
+
+[data-look="taken"] .snow,
+[data-look="yours"] .snow {
+  fill: #a9bdba;
+}
+
+[data-look="unknown"] .snow {
+  fill: #6d8782;
+}
+
+[data-look="taken"] .frontNumber {
+  fill: #b4c4bc;
+}
+
+[data-look="taken"] .today {
+  color: #b4c4bc;
+}
+
+/* The guest's own nights: green curtains are drawn, somebody sleeps well */
+
+[data-look="yours"] .key {
+  opacity: 1;
+}
+
+[data-look="yours"] .cloth {
+  fill: #3a7563;
+}
+
+[data-look="yours"] .foldShade {
+  stroke: #2b5b4c;
+}
+
+[data-look="yours"] .foldLight {
+  stroke: #4d8a77;
+}
+
+[data-look="yours"] .glazingBar {
+  opacity: 0;
+}
+
+[data-look="yours"] .leftCurtain,
+[data-look="yours"] .rightCurtain {
+  transform: none;
+}
+
+[data-look="yours"] .frontNumber {
+  fill: #fff6e2;
+}
+
+[data-look="yours"] .today {
+  color: #fff6e2;
+}
+
+/* Chosen, or about to be */
+
+[data-look="free"]:is([data-chosen], [data-previewed]) .leftCurtain,
+[data-look="free"]:is([data-chosen], [data-previewed]) .rightCurtain {
+  transform: none;
+}
+
+[data-look="free"]:is([data-chosen], [data-previewed]) .glazingBar {
+  opacity: 0;
+}
+
+[data-look="free"]:is([data-chosen], [data-previewed]) .frontNumber {
+  fill: #fff3dc;
+}
+
+[data-look="free"]:is([data-chosen], [data-previewed]) .today {
+  color: #fff3dc;
+}
+
+[data-look="free"][data-previewed]:not([data-chosen]) .cloth {
+  fill: #b5485e;
+}
+
+[data-chosen] .key {
+  opacity: 1;
+}
+
+[data-look="taken"]:is([data-chosen], [data-previewed]) .shutterLeaf {
+  fill: #6d2636;
+}
+
+[data-look="taken"]:is([data-chosen], [data-previewed]) .slats {
+  stroke: #571b2a;
+}
+
+[data-look="taken"]:is([data-chosen], [data-previewed]) .hearts {
+  fill: #2b0c14;
+}
+
+[data-look="taken"]:is([data-chosen], [data-previewed]) .frontNumber {
+  fill: #f6dfd6;
+}
+
+[data-look="taken"] .key {
+  opacity: 0;
+}
+
+/* The old nights of a stay that is being moved */
+
+[data-old] .surround {
+  fill: #f0cd86;
+  stroke: #f0cd86;
+  stroke-width: 1.6;
+}
+
+[data-old] .sill {
+  fill: #f0cd86;
+}
+
+/* "arrive" and "leave" hang from the sill like little brass plates. */
+
+.tag {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: -8px;
+  padding: 0 5px 1px;
+  border-radius: 2px;
+  background: #ecd3a0;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
+  color: #35200f;
+  font: 14px/15px var(--text);
+  transform: translateX(-50%);
+}
+
+@media (min-width: 900px) and (max-width: 1080px) {
+  .tag {
+    padding: 0 2px 1px;
+    font-size: 11.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window::before,
+  .window * {
+    transition: none;
+  }
+}

@@ -1,0 +1,145 @@
+/* Stamp, hold clock, booking number and the actions of a stay. */
+
+.ink {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.stamp {
+  --tilt: -9deg;
+
+  color: #8c1c33;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transform: rotate(var(--tilt));
+}
+
+.stamp rect {
+  fill: none;
+  stroke: currentColor;
+}
+
+.stamp text {
+  fill: currentColor;
+  font: 36px var(--display);
+}
+
+.stamp[data-status="held"],
+.stamp[data-status="waiting"] {
+  --tilt: -6deg;
+}
+
+.stamp[data-status="cancelled"],
+.stamp[data-status="expired"] {
+  --tilt: -4deg;
+
+  color: #6a5a52;
+}
+
+.landing {
+  animation: land 0.34s 0.12s backwards;
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: rotate(calc(var(--tilt) - 7deg)) scale(2);
+    animation-timing-function: cubic-bezier(0.6, 0, 1, 0.7);
+  }
+
+  55% {
+    opacity: 1;
+    transform: rotate(var(--tilt)) scale(0.95);
+    animation-timing-function: ease-out;
+  }
+}
+
+.hold {
+  margin: 10px 0 0;
+}
+
+.time {
+  margin-right: 2px;
+  font: 24px/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+.hold[data-tight] {
+  color: #98192f;
+}
+
+.number {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.numberLabel {
+  display: block;
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.numberValue {
+  margin-right: 6px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin: 8px 0 0;
+  padding-left: 10px;
+  border-left: 3px solid #98192f;
+  color: #84152a;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.note[data-tone="mild"] {
+  border-left-color: #a98246;
+  color: var(--ink);
+}
+
+.note[data-tone="good"] {
+  border-left-color: #2f6d57;
+  color: #1f5342;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.question {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #b9a584;
+}
+
+.question:focus {
+  outline: none;
+}
+
+.question p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.question p + p {
+  margin-top: 8px;
+}
+
+.question strong {
+  display: block;
+  font: 400 19px/1.3 var(--display);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing {
+    animation: none;
+  }
+}

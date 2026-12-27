@@ -1,0 +1,273 @@
+.room {
+  --deep-pine: #0b1f1c;
+  --pine: #12302b;
+  --brass: #c79a4b;
+  --brass-light: #e2bd78;
+  --cream: #eadfc8;
+  --cream-light: #fbf3e0;
+  --display: "Federo", "Gill Sans", "Trebuchet MS", sans-serif;
+  --text: "Sorts Mill Goudy", "Goudy Old Style", Georgia, serif;
+
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  font: 18px / 1.35 var(--text);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+}
+
+.canvas[data-ring]:focus-visible {
+  outline: 2px solid var(--brass-light);
+  outline-offset: -5px;
+}
+
+/* ---- while the graphics card is away */
+
+.dark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  background: #05090c;
+  color: var(--cream);
+  font-style: italic;
+  animation: dark 0.5s 0.4s backwards;
+}
+
+@keyframes dark {
+  from {
+    color: transparent;
+  }
+}
+
+/* ---- what is under the pointer */
+
+.pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.pointer[data-centred] {
+  top: 50%;
+  left: 50%;
+  translate: 0 0 !important;
+}
+
+.label {
+  position: absolute;
+  top: 20px;
+  left: 16px;
+  padding: 5px 12px 6px;
+  border: 1px solid rgb(199 154 75 / 0.55);
+  border-radius: 3px;
+  background: rgb(11 31 28 / 0.86);
+  color: var(--cream-light);
+  white-space: nowrap;
+  animation: appear 0.16s ease-out;
+}
+
+.pointer[data-flip-x]:not([data-centred]) .label {
+  right: 16px;
+  left: auto;
+}
+
+.pointer[data-flip-y]:not([data-centred]) .label {
+  top: auto;
+  bottom: 16px;
+}
+
+.label kbd {
+  margin-right: 9px;
+  padding: 0 7px;
+  border: 1px solid rgb(199 154 75 / 0.7);
+  border-radius: 3px;
+  color: var(--brass-light);
+  font: 16px / 1.3 var(--display);
+}
+
+.dot {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgb(251 243 224 / 0.75);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+  transition: scale 0.15s;
+}
+
+.dot[data-usable] {
+  scale: 2;
+  background: var(--brass-light);
+}
+
+/* ---- a line of text, as in a silent film */
+
+.caption {
+  position: absolute;
+  right: 0;
+  bottom: clamp(84px, 13vh, 130px);
+  left: 0;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: min(720px, 86vw);
+  padding: 14px 60px 15px;
+  background: radial-gradient(closest-side, rgb(4 9 9 / 0.62), rgb(4 9 9 / 0.34) 62%, transparent);
+  color: var(--cream-light);
+  font-size: clamp(20px, 1.1vw + 9px, 27px);
+  font-style: italic;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 0 3px rgb(0 0 0 / 0.9), 0 1px 14px rgb(0 0 0 / 0.8), 0 0 40px rgb(0 0 0 / 0.6);
+  pointer-events: none;
+  animation: appear 0.5s ease-out;
+}
+
+/* ---- the few permanent buttons */
+
+.hud {
+  position: absolute;
+  bottom: clamp(12px, 2.4vh, 26px);
+  left: clamp(12px, 1.6vw, 28px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: appear 1.2s 0.8s ease-out backwards;
+}
+
+.hud button,
+.stepBack {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid rgb(199 154 75 / 0.6);
+  border-radius: 3px;
+  background: rgb(11 31 28 / 0.78);
+  color: var(--cream);
+  font: 17px / 1 var(--display);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+
+.hud button:hover,
+.stepBack:hover {
+  border-color: var(--brass-light);
+  background: var(--pine);
+  color: var(--cream-light);
+}
+
+.hud button:active,
+.stepBack:active {
+  translate: 0 1px;
+}
+
+.hud button:focus-visible,
+.stepBack:focus-visible {
+  outline: 2px solid var(--brass-light);
+  outline-offset: 2px;
+}
+
+.hud .primary {
+  position: relative;
+  border-color: var(--brass);
+  background: var(--brass);
+  color: #1c1208;
+}
+
+.hud .primary:hover {
+  border-color: var(--brass-light);
+  background: var(--brass-light);
+  color: #1c1208;
+}
+
+/* The time that is left of a hold, on a little dark plate */
+.hold {
+  margin: 0 -10px 0 12px;
+  padding: 5px 9px 6px;
+  border-radius: 2px;
+  background: #1c1208;
+  color: var(--cream);
+  font-size: 15px;
+}
+
+.hold b {
+  display: inline-block;
+  /* so that the buttons do not twitch with every second */
+  min-width: 2.75em;
+  color: var(--brass-light);
+  font: 17px / 1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+/* No room for it inside the button: it stands on top. */
+@media (max-width: 520px) {
+  .hold {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: -1px;
+    margin: 0;
+    white-space: nowrap;
+  }
+}
+
+.unread {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid #0b1f1c;
+  border-radius: 50%;
+  background: #d8231f;
+}
+
+.hud .round {
+  width: 42px;
+  padding: 0;
+}
+
+.round svg {
+  width: 22px;
+  height: 22px;
+}
+
+.stepBack {
+  position: absolute;
+  right: 0;
+  bottom: clamp(18px, 4vh, 40px);
+  left: 0;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caption,
+  .label,
+  .hud {
+    animation: none;
+  }
+}

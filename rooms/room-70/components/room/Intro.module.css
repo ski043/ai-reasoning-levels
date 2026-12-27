@@ -1,0 +1,115 @@
+.intro {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  background: radial-gradient(ellipse at 50% 42%, #14322d 0%, #0b1a19 48%, #050a0a 100%);
+  color: #eadfc8;
+  transition: opacity 1.5s cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+.intro[data-leaving] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card {
+  box-sizing: border-box;
+  width: min(820px, 100%);
+  padding: 24px;
+  text-align: center;
+}
+
+.globe {
+  display: block;
+  width: clamp(120px, 24vh, 190px);
+  margin: 0 auto clamp(14px, 3.2vh, 30px);
+  overflow: visible;
+}
+
+.snow {
+  transition: translate 0.9s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.flakes circle {
+  animation: fall 6s linear infinite;
+}
+
+@keyframes fall {
+  to {
+    translate: 9px 146px;
+  }
+}
+
+.card h1 {
+  margin: 0;
+  color: #fbf3e0;
+  font: 400 clamp(38px, 4.2vw + 14px, 68px) / 1.02 "Federo", "Gill Sans", "Trebuchet MS", sans-serif;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.card p {
+  margin: 16px auto 0;
+  max-width: 30em;
+  font: clamp(18px, 0.6vw + 11px, 21px) / 1.42 "Sorts Mill Goudy", "Goudy Old Style", Georgia, serif;
+  text-wrap: pretty;
+}
+
+.card .small {
+  margin-top: 14px;
+  color: #b7ab92;
+  font-size: 16px;
+  font-style: italic;
+}
+
+.enter {
+  min-width: 214px;
+  min-height: 52px;
+  margin-top: clamp(20px, 3.6vh, 34px);
+  padding: 0 30px;
+  border: 1px solid #c79a4b;
+  border-radius: 3px;
+  background: #c79a4b;
+  color: #1c1208;
+  font: 20px / 1 "Federo", "Gill Sans", "Trebuchet MS", sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.enter:hover {
+  border-color: #e2bd78;
+  background: #e2bd78;
+}
+
+.enter:active {
+  translate: 0 1px;
+}
+
+.enter:focus-visible {
+  outline: 2px solid #fbf3e0;
+  outline-offset: 3px;
+}
+
+.enter:disabled {
+  border-color: rgb(199 154 75 / 0.4);
+  background: none;
+  color: #cbbd9f;
+  cursor: default;
+}
+
+/* The buttons bring their own distance to the text above. */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flakes circle {
+    animation: none;
+  }
+}
